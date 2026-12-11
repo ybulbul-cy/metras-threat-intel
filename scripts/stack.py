@@ -120,12 +120,34 @@ def _bindable(port: int) -> bool:
             return False
 
 
+def save_cfg(cfg: dict) -> None:
+    tmp = SECRETS.with_suffix(".tmp")
+    fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    with os.fdopen(fd, "w") as fh:
+        json.dump(cfg, fh, indent=1)
+    os.replace(tmp, SECRETS)
+
+
+def ensure_fixture_cfg(cfg: dict) -> dict:
+    """Test-only adapter fixtures: random ports and a random bearer key, created on first test run."""
+    if "fixtures" not in cfg:
+        cfg["fixtures"] = {"port": free_port(), "canary_port": free_port(), "key": secrets.token_urlsafe(32)}
+        save_cfg(cfg)
+    return cfg
+
+
 def fix_ports(cfg: dict, running: dict) -> tuple[dict, set]:
     """Moves a stopped component off a port that is now taken or inside the ephemeral range."""
     eph = _ephemeral_start()
     changed = False
     moved = set()
     slots = [("redis", cfg["redis"]), ("smtp", cfg["smtp"])] + list(cfg["services"].items())
+    if "fixtures" in cfg:
+        slots.append(("fixtures", cfg["fixtures"]))
+        if not ("fixtures" in running and alive(running["fixtures"])) and not _bindable(cfg["fixtures"]["canary_port"]):
+            cfg["fixtures"]["canary_port"] = free_port()
+            changed = True
+            moved.add("fixtures")
     for name, slot in slots:
         if name in running and alive(running[name]):
             continue
@@ -134,11 +156,7 @@ def fix_ports(cfg: dict, running: dict) -> tuple[dict, set]:
             changed = True
             moved.add(name)
     if changed:
-        tmp = SECRETS.with_suffix(".tmp")
-        fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
-        with os.fdopen(fd, "w") as fh:
-            json.dump(cfg, fh, indent=1)
-        os.replace(tmp, SECRETS)
+        save_cfg(cfg)
     return cfg, moved
 
 
@@ -362,6 +380,11 @@ def service_env(cfg: dict, name: str, mode: str = "test") -> dict:
     if name == "gateway" and mode == "test":
         # Tests act as a load balancer on loopback and send X-Forwarded-For to simulate distinct clients.
         env["MTR_TRUSTED_PROXIES"] = json.dumps(["127.0.0.1/32"])
+    if name == "url_intel" and mode == "test" and "fixtures" in cfg:
+        endpoint = f"http://127.0.0.77:{cfg['fixtures']['port']}"
+        env["MTR_URL_ADAPTERS"] = json.dumps({k: {"endpoint": endpoint, "key": cfg["fixtures"]["key"], "timeout": 3,
+                                                  "licence": "fixture-only synthetic test data"}
+                                              for k in ("dns", "rdap", "cert", "reputation")})
     if name == "integrations":
         env["MTR_WEBHOOK_KEY"] = cfg["webhook_key"]
     if name == "compliance":
@@ -400,6 +423,8 @@ def up(mode: str = "test") -> None:
     provision(cfg)
     migrate(cfg)
     running = pids()
+    if mode == "test":
+        cfg = ensure_fixture_cfg(cfg)
     cfg, moved = fix_ports(cfg, running)
     if moved:
         # Every service is started with the others' addresses; a moved port makes those stale, so restart them.
@@ -420,6 +445,13 @@ def up(mode: str = "test") -> None:
     maildir.mkdir(mode=0o700, exist_ok=True)
     spawn("smtp", [PY, str(ROOT / "scripts" / "smtp_sandbox.py"), str(cfg["smtp"]["port"]), str(maildir)],
           dict(os.environ), running)
+    if mode == "test":
+        fdir = VAR / "state" / "fixtures"
+        fdir.mkdir(mode=0o700, parents=True, exist_ok=True)
+        fenv = {"PATH": os.environ.get("PATH", "/usr/bin:/bin"), "LANG": "C.UTF-8",
+                "MTR_FIXTURE_KEY": cfg["fixtures"]["key"]}
+        spawn("fixtures", [PY, str(ROOT / "scripts" / "adapter_fixtures.py"), str(cfg["fixtures"]["port"]),
+                           str(cfg["fixtures"]["canary_port"]), str(fdir)], fenv, running)
     started = []
     for name, (directory, app, _) in SERVICES.items():
         if not present(name):

@@ -192,6 +192,12 @@ def reviewer(st) -> dict:
     return create_platform_user(st, ["platform_admin", "intel_reviewer"])
 
 
+@pytest.fixture(scope="session")
+def reviewer2(st) -> dict:
+    """A second reviewer, for changes that need four eyes."""
+    return create_platform_user(st, ["intel_reviewer"])
+
+
 def idem() -> dict:
     return {"Idempotency-Key": "k-" + secrets.token_hex(12)}
 

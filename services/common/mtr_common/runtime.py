@@ -3,7 +3,8 @@ from __future__ import annotations
 
 import base64
 import json
-from datetime import datetime
+from datetime import date, datetime
+from decimal import Decimal
 
 from fastapi import Depends, Request
 
@@ -86,6 +87,10 @@ def jsonable(row: dict | None, *, drop: tuple = ()) -> dict | None:
             continue
         if isinstance(v, datetime):
             out[k] = iso(v)
+        elif isinstance(v, date):
+            out[k] = v.isoformat()
+        elif isinstance(v, Decimal):
+            out[k] = float(v)
         elif isinstance(v, (bytes, memoryview)):
             continue
         elif hasattr(v, "hex") and type(v).__name__ == "UUID":

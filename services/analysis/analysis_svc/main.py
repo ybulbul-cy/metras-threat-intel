@@ -500,12 +500,16 @@ def process(job: dict) -> None:
                             json.dumps(res["explanations"], ensure_ascii=False), json.dumps(res["partial_reasons"])))
             level, label = res["risk_level"], res["label"]
         else:
+            details = {k: res.get(k) for k in ("host", "host_unicode", "registrable_domain_unicode", "public_suffix",
+                                                 "psl_version", "network", "assessment", "note")}
             n = db.execute(conn, """INSERT INTO url_results (submission_id, org_id, normalized_domain, display_url, signals,
-                    source_status, score, risk_level, version, partial_reasons) VALUES (%s,%s,%s,%s,%s::jsonb,%s::jsonb,%s,%s,%s,%s::jsonb)
+                    source_status, score, risk_level, version, partial_reasons, details)
+                    VALUES (%s,%s,%s,%s,%s::jsonb,%s::jsonb,%s,%s,%s,%s::jsonb,%s::jsonb)
                     ON CONFLICT (submission_id) DO NOTHING""",
                            (sid, org, res.get("registrable_domain"), res.get("display_url"),
                             json.dumps(res["signals"], ensure_ascii=False), json.dumps(res["sources"]), res.get("score"),
-                            res.get("risk_level"), res["version"], json.dumps(res.get("partial_reasons", []))))
+                            res.get("risk_level"), res["version"], json.dumps(res.get("partial_reasons", [])),
+                            json.dumps(details, ensure_ascii=False)))
             level, label = res.get("risk_level"), None
         db.execute(conn, "UPDATE submissions SET status=%s, updated_at=now() WHERE id=%s", (res["status"], sid))
         if n == 1:
