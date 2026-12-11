@@ -1,0 +1,19 @@
+{
+ "dataset": "metras-synthetic",
+ "dataset_version": "synthetic-v1",
+ "dataset_train_sha256": "416b712e8fdd7b403d84a7091557e9760343a419d0fb9c3ed31cadfc3e58dda5",
+ "licensed_real_world": false,
+ "trained_rows": 1221,
+ "algorithm": "LogisticRegression(C=4.0, class_weight=balanced)",
+ "version": "baseline-syn-v1",
+ "labels": [
+  "legitimate",
+  "suspicious",
+  "phishing",
+  "scam"
+ ],
+ "n_features": 262144,
+ "features": "char_wb 2-5 hashing l2",
+ "weights_file": "baseline-syn-v1.npz",
+ "weights_sha256": "31ea9d599729c2a6ae2fe37b69a8b62df6033b37ddfb721606d00d586818ac88"
+}

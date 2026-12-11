@@ -1,0 +1,179 @@
+{
+ "model": "baseline-syn-v1",
+ "model_weights_sha256": "31ea9d599729c2a6ae2fe37b69a8b62df6033b37ddfb721606d00d586818ac88",
+ "dataset": "metras-synthetic",
+ "dataset_version": "synthetic-v1",
+ "split": "val",
+ "split_sha256": "aad5056f3d6b2818e176d9ca7b6811013265cd15f4102bef1deb13fcbf298a7e",
+ "examples": 228,
+ "licensed_real_world": false,
+ "model_only": {
+  "macro_f1": 0.8762,
+  "per_class": {
+   "legitimate": {
+    "precision": 0.9677,
+    "recall": 1.0,
+    "f1": 0.9836,
+    "support": 60
+   },
+   "suspicious": {
+    "precision": 0.7,
+    "recall": 1.0,
+    "f1": 0.8235,
+    "support": 56
+   },
+   "phishing": {
+    "precision": 1.0,
+    "recall": 0.5357,
+    "f1": 0.6977,
+    "support": 56
+   },
+   "scam": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 56
+   }
+  },
+  "confusion_matrix": {
+   "labels": [
+    "legitimate",
+    "suspicious",
+    "phishing",
+    "scam"
+   ],
+   "rows_true_cols_pred": [
+    [
+     60,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     56,
+     0,
+     0
+    ],
+    [
+     2,
+     24,
+     30,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     56
+    ]
+   ]
+  },
+  "ece_10bin": 0.2256,
+  "per_dialect": {
+   "en": {
+    "examples": 20,
+    "macro_f1": 1.0,
+    "accuracy": 1.0
+   },
+   "gulf": {
+    "examples": 26,
+    "macro_f1": 1.0,
+    "accuracy": 1.0
+   },
+   "msa": {
+    "examples": 182,
+    "macro_f1": 0.833,
+    "accuracy": 0.8571
+   }
+  }
+ },
+ "rules_only": {
+  "macro_f1": 0.6704,
+  "per_class": {
+   "legitimate": {
+    "precision": 0.5172,
+    "recall": 1.0,
+    "f1": 0.6818,
+    "support": 60
+   },
+   "suspicious": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "support": 56
+   },
+   "phishing": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 56
+   },
+   "scam": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 56
+   }
+  },
+  "confusion_matrix": [
+   [
+    60,
+    0,
+    0,
+    0
+   ],
+   [
+    56,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    56,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    56
+   ]
+  ]
+ },
+ "binary_threshold_0.30": {
+  "model_risk": {
+   "precision": 1.0,
+   "recall": 1.0
+  },
+  "rules_risk": {
+   "precision": 1.0,
+   "recall": 0.6667
+  },
+  "combined_risk_0.7_0.3": {
+   "precision": 1.0,
+   "recall": 1.0
+  }
+ },
+ "gate": {
+  "criteria": {
+   "min_test_examples": 500,
+   "min_macro_f1": 0.75,
+   "min_recall_phishing": 0.8,
+   "min_recall_scam": 0.8,
+   "requires_licensed_real_world": true
+  },
+  "checks": {
+   "test_examples>=500": false,
+   "macro_f1>=0.75": true,
+   "recall_phishing>=0.80": false,
+   "recall_scam>=0.80": true,
+   "licensed_real_world_data": false,
+   "independent_split": false
+  },
+  "accepted": false,
+  "status": "experimental"
+ }
+}

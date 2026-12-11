@@ -1,0 +1,63 @@
+{
+ "dataset": "metras-synthetic",
+ "version": "synthetic-v1",
+ "seed": 20261211,
+ "licence": "CC0-1.0 (synthetic, repository-generated)",
+ "real_data": false,
+ "licensed_real_world": false,
+ "labels": [
+  "legitimate",
+  "suspicious",
+  "phishing",
+  "scam"
+ ],
+ "split_strategy": "by campaign family",
+ "val_families": [
+  "advance_fee_loan",
+  "card_update",
+  "store_promo",
+  "survey_reward"
+ ],
+ "test_families": [
+  "app_update",
+  "customs_fee",
+  "fake_login",
+  "gov_reminder",
+  "job_deposit",
+  "job_offer",
+  "tax_refund",
+  "work_message"
+ ],
+ "files": {
+  "train.jsonl": {
+   "sha256": "416b712e8fdd7b403d84a7091557e9760343a419d0fb9c3ed31cadfc3e58dda5",
+   "rows": 1221,
+   "labels": {
+    "legitimate": 478,
+    "scam": 265,
+    "phishing": 291,
+    "suspicious": 187
+   }
+  },
+  "val.jsonl": {
+   "sha256": "aad5056f3d6b2818e176d9ca7b6811013265cd15f4102bef1deb13fcbf298a7e",
+   "rows": 228,
+   "labels": {
+    "scam": 56,
+    "legitimate": 60,
+    "suspicious": 56,
+    "phishing": 56
+   }
+  },
+  "test.jsonl": {
+   "sha256": "3cd27522119683ad18e67d88c15e3fd00efc86b55b184d2c3e3f88255b753c43",
+   "rows": 514,
+   "labels": {
+    "scam": 108,
+    "suspicious": 134,
+    "phishing": 134,
+    "legitimate": 138
+   }
+  }
+ }
+}

@@ -1,0 +1,514 @@
+{"text": "لديك شحنة دولية بانتظار الرسوم. حول 50 ريال وإلا سيتم إتلاف الشحنة.", "label": "scam", "dialect": "msa", "family": "customs_fee", "language": "ar", "id": "syn-test-00000"}
+{"text": "شغل من البيت ومرتب حلو, كلمنا واتس.", "label": "suspicious", "dialect": "egypt", "family": "job_offer", "language": "ar", "id": "syn-test-00001"}
+{"text": "لديك استرداد ضريبي بقيمة 120 جنيه من وزارة الخدمات التجريبية. للمطالبة أدخل بياناتك هنا secure-acct-check.example/login", "label": "phishing", "dialect": "msa", "family": "tax_refund", "language": "ar", "id": "syn-test-00002"}
+{"text": "تم نقل اجتماع الفريق إلى يوم الإثنين الساعة الرابعة في القاعة الثانية.", "label": "legitimate", "dialect": "msa", "family": "work_message", "language": "ar", "id": "syn-test-00003"}
+{"text": "تنبيه أمني: تم اختراق حسابك، غير كلمة المرور فوراً من خلال gift-claim.test", "label": "phishing", "dialect": "msa", "family": "fake_login", "language": "ar", "id": "syn-test-00004"}
+{"text": "طردك محتجز لدى هيئة المثال للخدمات، ادفع رسوم جمركية 75 درهم عبر حوالة لتحريره اليوم.", "label": "scam", "dialect": "msa", "family": "customs_fee", "language": "ar", "id": "syn-test-00005"}
+{"text": "تم نقل اجتماع الفريق إلى يوم الثلاثاء الساعة الرابعة في القاعة الثانية.", "label": "legitimate", "dialect": "msa", "family": "work_message", "language": "ar", "id": "syn-test-00006"}
+{"text": "مرحباً، فرصة عمل جزئي بدخل ممتاز، أرسل سيرتك الذاتية إلى hr@jobs-fast.example", "label": "suspicious", "dialect": "msa", "family": "job_offer", "language": "ar", "id": "syn-test-00007"}
+{"text": "تذكير من وزارة الخدمات التجريبية: موعد تجديد الوثيقة بعد ثلاثين يوماً. يمكنك التجديد عبر التطبيق الرسمي أو زيارة أقرب فرع ...", "label": "legitimate", "dialect": "msa", "family": "gov_reminder", "language": "ar", "id": "syn-test-00008"}
+{"text": "يرجى مراجعة مسودة التقرير وإرسال ملاحظاتك قبل نهاية الأسبوع.", "label": "legitimate", "dialect": "msa", "family": "work_message", "language": "ar", "id": "syn-test-00009"}
+{"text": "تم قبولك في الوظيفة براتب 50 دينار. ادفع تأمين الزي والتدريب 50 دينار لتأكيد الحجز.", "label": "scam", "dialect": "msa", "family": "job_deposit", "language": "ar", "id": "syn-test-00010"}
+{"text": "تعويض مالي مستحق لك من مكتب الجمارك الافتراضي, أكمل البيانات خلال 24 ساعة: gift-claim.test/verify?id=307592", "label": "phishing", "dialect": "msa", "family": "tax_refund", "language": "ar", "id": "syn-test-00011"}
+{"text": "طردك محتجز لدى وزارة الخدمات التجريبية، ادفع رسوم جمركية ٧٥ دينار عبر حوالة لتحريره اليوم.", "label": "scam", "dialect": "msa", "family": "customs_fee", "language": "ar", "id": "syn-test-00012"}
+{"text": "لديك استرداد ضريبي بقيمة ١٠٠٠٠٠ جنيه من مكتب الجمارك الافتراضي. للمطالبة أدخل بياناتك هنا bank-verify.example", "label": "phishing", "dialect": "msa", "family": "tax_refund", "language": "ar", "id": "syn-test-00013"}
+{"text": "شغل من البيت ومرتب حلو، كلمنا واتس.", "label": "suspicious", "dialect": "egypt", "family": "job_offer", "language": "ar", "id": "syn-test-00014"}
+{"text": "محاولة دخول غير معتادة إلى بريدك. تحقق من هويتك بإدخال كلمة المرور هنا: gift-claim.test", "label": "phishing", "dialect": "msa", "family": "fake_login", "language": "ar", "id": "syn-test-00015"}
+{"text": "مرحباً, محاولة دخول غير معتادة إلى بريدك. تحقق من هويتك بإدخال كلمة المرور هنا: verify-now.test/verify?id=155280", "label": "phishing", "dialect": "msa", "family": "fake_login", "language": "ar", "id": "syn-test-00016"}
+{"text": "نسخة جديدة من التطبيق متوفرة، حملها من هنا parcel-hold.test/verify?id=980319", "label": "suspicious", "dialect": "msa", "family": "app_update", "language": "ar", "id": "syn-test-00017"}
+{"text": "يا جماعة الاجتماع صار الساعة التاسعة بدل العشرة.", "label": "legitimate", "dialect": "levant", "family": "work_message", "language": "ar", "id": "syn-test-00018"}
+{"text": "تم استلام طلبك رقم 44611 لدى مكتب الجمارك الافتراضي وجاري معالجته.", "label": "legitimate", "dialect": "msa", "family": "gov_reminder", "language": "ar", "id": "syn-test-00019"}
+{"text": "يا جماعة الاجتماع صار الساعة ٧:٣٠ بدل العشرة ...", "label": "legitimate", "dialect": "levant", "family": "work_message", "language": "ar", "id": "syn-test-00020"}
+{"text": "شغل من البيت ومرتب حلو, كلمنا واتس.", "label": "suspicious", "dialect": "egypt", "family": "job_offer", "language": "ar", "id": "syn-test-00021"}
+{"text": "السلام عليكم، تذكير من وزارة الخدمات التجريبية: موعد تجديد الوثيقة بعد ثلاثين يوماً. يمكنك التجديد عبر التطبيق الرسمي أو زيارة أقرب فرع.", "label": "legitimate", "dialect": "msa", "family": "gov_reminder", "language": "ar", "id": "syn-test-00022"}
+{"text": "Is this you in the photo? secure-acct-check.example/verify?id=241072", "label": "suspicious", "dialect": "en", "family": "en_suspicious", "language": "en", "id": "syn-test-00023"}
+{"text": "تنبيه: حدّث تطبيقك لتجنب توقف الخدمة: secure-acct-check.example/login", "label": "suspicious", "dialect": "msa", "family": "app_update", "language": "ar", "id": "syn-test-00024"}
+{"text": "تعويض مالي مستحق لك من مكتب الجمارك الافتراضي، أكمل البيانات خلال 24 ساعة: secure-acct-check.example/verify?id=174004 ...", "label": "phishing", "dialect": "msa", "family": "tax_refund", "language": "ar", "id": "syn-test-00025"}
+{"text": "مطلوب موظفين للعمل من المنزل براتب 3000 دينار يومياً دون خبرة. تواصل معنا على واتساب.", "label": "suspicious", "dialect": "msa", "family": "job_offer", "language": "ar", "id": "syn-test-00026"}
+{"text": "محاولة دخول غير معتادة إلى بريدك. تحقق من هويتك بإدخال كلمة المرور هنا: gift-claim.test/login", "label": "phishing", "dialect": "msa", "family": "fake_login", "language": "ar", "id": "syn-test-00027"}
+{"text": "كاين واحد بغا يدخل لحسابك، دخل كلمة السر ديالك هنا gift-claim.test/login ...", "label": "phishing", "dialect": "maghreb", "family": "fake_login", "language": "ar", "id": "syn-test-00028"}
+{"text": "تم استلام طلبك رقم 445488 لدى هيئة المثال للخدمات وجاري معالجته.", "label": "legitimate", "dialect": "msa", "family": "gov_reminder", "language": "ar", "id": "syn-test-00029"}
+{"text": "تم قبولك في الوظيفة براتب 75 ريال. ادفع تأمين الزي والتدريب 75 ريال لتأكيد الحجز.", "label": "scam", "dialect": "msa", "family": "job_deposit", "language": "ar", "id": "syn-test-00030"}
+{"text": "حدّث تطبيقك لتجنب توقف الخدمة: bank-verify.example/login", "label": "suspicious", "dialect": "msa", "family": "app_update", "language": "ar", "id": "syn-test-00031"}
+{"text": "السلام عليكم, يرجى مراجعة مسودة التقرير وإرسال ملاحظاتك قبل نهاية الأسبوع.", "label": "legitimate", "dialect": "msa", "family": "work_message", "language": "ar", "id": "syn-test-00032"}
+{"text": "مبروك تم اختيارك للعمل في الخارج، حول رسوم التأشيرة ٥٠٠ ريال اليوم.", "label": "scam", "dialect": "msa", "family": "job_deposit", "language": "ar", "id": "syn-test-00033"}
+{"text": "تم استلام طلبك رقم 827040 لدى مكتب الجمارك الافتراضي وجاري معالجته.", "label": "legitimate", "dialect": "msa", "family": "gov_reminder", "language": "ar", "id": "syn-test-00034"}
+{"text": "محاولة دخول غير معتادة إلى بريدك. تحقق من هويتك بإدخال كلمة المرور هنا: refund-portal.example", "label": "phishing", "dialect": "msa", "family": "fake_login", "language": "ar", "id": "syn-test-00035"}
+{"text": "مرحباً، تعويض مالي مستحق لك من وزارة الخدمات التجريبية، أكمل البيانات خلال ٢٤ ساعة: verify-now.test/login", "label": "phishing", "dialect": "msa", "family": "tax_refund", "language": "ar", "id": "syn-test-00036"}
+{"text": "لديك استرداد ضريبي بقيمة 1500 درهم من وزارة الخدمات التجريبية. للمطالبة أدخل بياناتك هنا refund-portal.example/login", "label": "phishing", "dialect": "msa", "family": "tax_refund", "language": "ar", "id": "syn-test-00037"}
+{"text": "مرحباً، شغل من البيت ومرتب حلو، كلمنا واتس.", "label": "suspicious", "dialect": "egypt", "family": "job_offer", "language": "ar", "id": "syn-test-00038"}
+{"text": "تذكير من هيئة المثال للخدمات: موعد تجديد الوثيقة بعد ثلاثين يوماً. يمكنك التجديد عبر التطبيق الرسمي أو زيارة أقرب فرع.", "label": "legitimate", "dialect": "msa", "family": "gov_reminder", "language": "ar", "id": "syn-test-00039"}
+{"text": "تنبيه: لديك استرداد ضريبي بقيمة ١٠٠٠٠٠ جنيه من هيئة المثال للخدمات. للمطالبة أدخل بياناتك هنا refund-portal.example/verify?id=١٩٥٦٣٩", "label": "phishing", "dialect": "msa", "family": "tax_refund", "language": "ar", "id": "syn-test-00040"}
+{"text": "حدّث تطبيقك لتجنب توقف الخدمة: parcel-hold.test/login", "label": "suspicious", "dialect": "msa", "family": "app_update", "language": "ar", "id": "syn-test-00041"}
+{"text": "فرصة عمل جزئي بدخل ممتاز، أرسل سيرتك الذاتية إلى hr@jobs-fast.example", "label": "suspicious", "dialect": "msa", "family": "job_offer", "language": "ar", "id": "syn-test-00042"}
+{"text": "تم استلام طلبك رقم ٥١٤٢١٣ لدى مكتب الجمارك الافتراضي وجاري معالجته !!", "label": "legitimate", "dialect": "msa", "family": "gov_reminder", "language": "ar", "id": "syn-test-00043"}
+{"text": "لديك شحنة دولية بانتظار الرسوم. حول 120 جنيه وإلا سيتم إتلاف الشحنة.", "label": "scam", "dialect": "msa", "family": "customs_fee", "language": "ar", "id": "syn-test-00044"}
+{"text": "تنبيه أمني: تم اختراق حسابك، غير كلمة المرور فوراً من خلال verify-now.test/login", "label": "phishing", "dialect": "msa", "family": "fake_login", "language": "ar", "id": "syn-test-00045"}
+{"text": "مرحباً، طردك محتجز لدى مكتب الجمارك الافتراضي، ادفع رسوم جمركية 25000 جنيه عبر حوالة لتحريره اليوم.", "label": "scam", "dialect": "msa", "family": "customs_fee", "language": "ar", "id": "syn-test-00046"}
+{"text": "السلام عليكم، مطلوب موظفين للعمل من المنزل براتب ٢٥٠٠٠ جنيه يومياً دون خبرة. تواصل معنا على واتساب.", "label": "suspicious", "dialect": "msa", "family": "job_offer", "language": "ar", "id": "syn-test-00047"}
+{"text": "كاين واحد بغا يدخل لحسابك، دخل كلمة السر ديالك هنا acct-review.invalid/verify?id=408372", "label": "phishing", "dialect": "maghreb", "family": "fake_login", "language": "ar", "id": "syn-test-00048"}
+{"text": "تنبيه أمني: تم اختراق حسابك، غير كلمة المرور فوراً من خلال login-update.invalid", "label": "phishing", "dialect": "msa", "family": "fake_login", "language": "ar", "id": "syn-test-00049"}
+{"text": "لديك استرداد ضريبي بقيمة 75 دينار من وزارة الخدمات التجريبية. للمطالبة أدخل بياناتك هنا gift-claim.test/login", "label": "phishing", "dialect": "msa", "family": "tax_refund", "language": "ar", "id": "syn-test-00050"}
+{"text": "لديك شحنة دولية بانتظار الرسوم. حول ٢٥٠ درهم وإلا سيتم إتلاف الشحنة.", "label": "scam", "dialect": "msa", "family": "customs_fee", "language": "ar", "id": "syn-test-00051"}
+{"text": "لديك استرداد ضريبي بقيمة ١٠٠٠٠٠ ريال من وزارة الخدمات التجريبية. للمطالبة أدخل بياناتك هنا acct-review.invalid", "label": "phishing", "dialect": "msa", "family": "tax_refund", "language": "ar", "id": "syn-test-00052"}
+{"text": "تنبيه: تم نقل اجتماع الفريق إلى يوم الأحد الساعة 10 في القاعة الثانية.", "label": "legitimate", "dialect": "msa", "family": "work_message", "language": "ar", "id": "syn-test-00053"}
+{"text": "طردك محتجز لدى هيئة المثال للخدمات، ادفع رسوم جمركية 25000 درهم عبر حوالة لتحريره اليوم.", "label": "scam", "dialect": "msa", "family": "customs_fee", "language": "ar", "id": "syn-test-00054"}
+{"text": "تم نقل اجتماع الفريق إلى يوم السبت الساعة 10 في القاعة الثانية !!", "label": "legitimate", "dialect": "msa", "family": "work_message", "language": "ar", "id": "syn-test-00055"}
+{"text": "تنبيه أمني: تم اختراق حسابك, غير كلمة المرور فوراً من خلال login-update.invalid/login", "label": "phishing", "dialect": "msa", "family": "fake_login", "language": "ar", "id": "syn-test-00056"}
+{"text": "لديك شحنة دولية بانتظار الرسوم. حول 1500 ريال وإلا سيتم إتلاف الشحنة.", "label": "scam", "dialect": "msa", "family": "customs_fee", "language": "ar", "id": "syn-test-00057"}
+{"text": "Reminder: your appointment is on الأحد at التاسعة.", "label": "legitimate", "dialect": "en", "family": "en_legitimate", "language": "en", "id": "syn-test-00058"}
+{"text": "تعويض مالي مستحق لك من هيئة المثال للخدمات، أكمل البيانات خلال 24 ساعة: secure-acct-check.example/login", "label": "phishing", "dialect": "msa", "family": "tax_refund", "language": "ar", "id": "syn-test-00059"}
+{"text": "تنبيه أمني: تم اختراق حسابك، غير كلمة المرور فوراً من خلال gift-claim.test/login", "label": "phishing", "dialect": "msa", "family": "fake_login", "language": "ar", "id": "syn-test-00060"}
+{"text": "تذكير من مكتب الجمارك الافتراضي: موعد تجديد الوثيقة بعد ثلاثين يوماً. يمكنك التجديد عبر التطبيق الرسمي أو زيارة أقرب فرع.", "label": "legitimate", "dialect": "msa", "family": "gov_reminder", "language": "ar", "id": "syn-test-00061"}
+{"text": "شغل من البيت ومرتب حلو, كلمنا واتس.", "label": "suspicious", "dialect": "egypt", "family": "job_offer", "language": "ar", "id": "syn-test-00062"}
+{"text": "لديك استرداد ضريبي بقيمة ٢٥٠٠٠ درهم من وزارة الخدمات التجريبية. للمطالبة أدخل بياناتك هنا refund-portal.example/login", "label": "phishing", "dialect": "msa", "family": "tax_refund", "language": "ar", "id": "syn-test-00063"}
+{"text": "السلام عليكم, تنبيه أمني: تم اختراق حسابك, غير كلمة المرور فوراً من خلال parcel-hold.test/login", "label": "phishing", "dialect": "msa", "family": "fake_login", "language": "ar", "id": "syn-test-00064"}
+{"text": "مبروك تم اختيارك للعمل في الخارج، حول رسوم التأشيرة 1500 ريال اليوم.", "label": "scam", "dialect": "msa", "family": "job_deposit", "language": "ar", "id": "syn-test-00065"}
+{"text": "يرجى مراجعة مسودة التقرير وإرسال ملاحظاتك قبل نهاية الأسبوع.", "label": "legitimate", "dialect": "msa", "family": "work_message", "language": "ar", "id": "syn-test-00066"}
+{"text": "طردك محتجز لدى مكتب الجمارك الافتراضي، ادفع رسوم جمركية 500 ريال عبر حوالة لتحريره اليوم.", "label": "scam", "dialect": "msa", "family": "customs_fee", "language": "ar", "id": "syn-test-00067"}
+{"text": "فرصة عمل جزئي بدخل ممتاز، أرسل سيرتك الذاتية إلى hr@jobs-fast.example", "label": "suspicious", "dialect": "msa", "family": "job_offer", "language": "ar", "id": "syn-test-00068"}
+{"text": "شغل من البيت ومرتب حلو, كلمنا واتس.", "label": "suspicious", "dialect": "egypt", "family": "job_offer", "language": "ar", "id": "syn-test-00069"}
+{"text": "مطلوب موظفين للعمل من المنزل براتب ١٠٠٠٠٠ درهم يومياً دون خبرة. تواصل معنا على واتساب.", "label": "suspicious", "dialect": "msa", "family": "job_offer", "language": "ar", "id": "syn-test-00070"}
+{"text": "يرجى مراجعة مسودة التقرير وإرسال ملاحظاتك قبل نهاية الأسبوع.", "label": "legitimate", "dialect": "msa", "family": "work_message", "language": "ar", "id": "syn-test-00071"}
+{"text": "تنبيه: محاولة دخول غير معتادة إلى بريدك. تحقق من هويتك بإدخال كلمة المرور هنا: bank-verify.example/verify?id=336866", "label": "phishing", "dialect": "msa", "family": "fake_login", "language": "ar", "id": "syn-test-00072"}
+{"text": "تنبيه: تذكير من وزارة الخدمات التجريبية: موعد تجديد الوثيقة بعد ثلاثين يوماً. يمكنك التجديد عبر التطبيق الرسمي أو زيارة أقرب فرع ...", "label": "legitimate", "dialect": "msa", "family": "gov_reminder", "language": "ar", "id": "syn-test-00073"}
+{"text": "محاولة دخول غير معتادة إلى بريدك. تحقق من هويتك بإدخال كلمة المرور هنا: verify-now.test/login", "label": "phishing", "dialect": "msa", "family": "fake_login", "language": "ar", "id": "syn-test-00074"}
+{"text": "مطلوب موظفين للعمل من المنزل براتب 25000 جنيه يومياً دون خبرة. تواصل معنا على واتساب.", "label": "suspicious", "dialect": "msa", "family": "job_offer", "language": "ar", "id": "syn-test-00075"}
+{"text": "مبروك تم اختيارك للعمل في الخارج، حول رسوم التأشيرة ١٠٠٠٠٠ دينار اليوم.", "label": "scam", "dialect": "msa", "family": "job_deposit", "language": "ar", "id": "syn-test-00076"}
+{"text": "شغل من البيت ومرتب حلو، كلمنا واتس.", "label": "suspicious", "dialect": "egypt", "family": "job_offer", "language": "ar", "id": "syn-test-00077"}
+{"text": "مرحباً، مبروك تم اختيارك للعمل في الخارج، حول رسوم التأشيرة 100000 درهم اليوم.", "label": "scam", "dialect": "msa", "family": "job_deposit", "language": "ar", "id": "syn-test-00078"}
+{"text": "تنبيه: محاولة دخول غير معتادة إلى بريدك. تحقق من هويتك بإدخال كلمة المرور هنا: refund-portal.example/verify?id=756262", "label": "phishing", "dialect": "msa", "family": "fake_login", "language": "ar", "id": "syn-test-00079"}
+{"text": "تم استلام طلبك رقم ٦٦٠٧٢٤ لدى هيئة المثال للخدمات وجاري معالجته.", "label": "legitimate", "dialect": "msa", "family": "gov_reminder", "language": "ar", "id": "syn-test-00080"}
+{"text": "فرصة عمل جزئي بدخل ممتاز، أرسل سيرتك الذاتية إلى hr@jobs-fast.example", "label": "suspicious", "dialect": "msa", "family": "job_offer", "language": "ar", "id": "syn-test-00081"}
+{"text": "Your verification code is 501745. Never share it with anyone.", "label": "legitimate", "dialect": "en", "family": "en_legitimate", "language": "en", "id": "syn-test-00082"}
+{"text": "لديك شحنة دولية بانتظار الرسوم. حول 50 ريال وإلا سيتم إتلاف الشحنة.", "label": "scam", "dialect": "msa", "family": "customs_fee", "language": "ar", "id": "syn-test-00083"}
+{"text": "تعويض مالي مستحق لك من هيئة المثال للخدمات، أكمل البيانات خلال ٢٤ ساعة: acct-review.invalid", "label": "phishing", "dialect": "msa", "family": "tax_refund", "language": "ar", "id": "syn-test-00084"}
+{"text": "كاين واحد بغا يدخل لحسابك، دخل كلمة السر ديالك هنا bank-verify.example/login", "label": "phishing", "dialect": "maghreb", "family": "fake_login", "language": "ar", "id": "syn-test-00085"}
+{"text": "تذكير من مكتب الجمارك الافتراضي: موعد تجديد الوثيقة بعد ثلاثين يوماً. يمكنك التجديد عبر التطبيق الرسمي أو زيارة أقرب فرع !!", "label": "legitimate", "dialect": "msa", "family": "gov_reminder", "language": "ar", "id": "syn-test-00086"}
+{"text": "تم نقل اجتماع الفريق إلى يوم السبت الساعة 7:30 في القاعة الثانية.", "label": "legitimate", "dialect": "msa", "family": "work_message", "language": "ar", "id": "syn-test-00087"}
+{"text": "نسخة جديدة من التطبيق متوفرة، حملها من هنا secure-acct-check.example", "label": "suspicious", "dialect": "msa", "family": "app_update", "language": "ar", "id": "syn-test-00088"}
+{"text": "كاين واحد بغا يدخل لحسابك، دخل كلمة السر ديالك هنا secure-acct-check.example/login", "label": "phishing", "dialect": "maghreb", "family": "fake_login", "language": "ar", "id": "syn-test-00089"}
+{"text": "فرصة عمل جزئي بدخل ممتاز، أرسل سيرتك الذاتية إلى hr@jobs-fast.example !!", "label": "suspicious", "dialect": "msa", "family": "job_offer", "language": "ar", "id": "syn-test-00090"}
+{"text": "تم استلام طلبك رقم 87454 لدى هيئة المثال للخدمات وجاري معالجته.", "label": "legitimate", "dialect": "msa", "family": "gov_reminder", "language": "ar", "id": "syn-test-00091"}
+{"text": "لديك شحنة دولية بانتظار الرسوم. حول 25000 درهم وإلا سيتم إتلاف الشحنة.", "label": "scam", "dialect": "msa", "family": "customs_fee", "language": "ar", "id": "syn-test-00092"}
+{"text": "السلام عليكم, محاولة دخول غير معتادة إلى بريدك. تحقق من هويتك بإدخال كلمة المرور هنا: refund-portal.example/verify?id=3196", "label": "phishing", "dialect": "msa", "family": "fake_login", "language": "ar", "id": "syn-test-00093"}
+{"text": "نسخة جديدة من التطبيق متوفرة، حملها من هنا refund-portal.example/login", "label": "suspicious", "dialect": "msa", "family": "app_update", "language": "ar", "id": "syn-test-00094"}
+{"text": "مطلوب موظفين للعمل من المنزل براتب 250 درهم يومياً دون خبرة. تواصل معنا على واتساب.", "label": "suspicious", "dialect": "msa", "family": "job_offer", "language": "ar", "id": "syn-test-00095"}
+{"text": "مبروك تم اختيارك للعمل في الخارج، حول رسوم التأشيرة ٧٥ درهم اليوم.", "label": "scam", "dialect": "msa", "family": "job_deposit", "language": "ar", "id": "syn-test-00096"}
+{"text": "مبروك تم اختيارك للعمل في الخارج، حول رسوم التأشيرة ٣٠٠٠ ريال اليوم.", "label": "scam", "dialect": "msa", "family": "job_deposit", "language": "ar", "id": "syn-test-00097"}
+{"text": "طردك محتجز لدى وزارة الخدمات التجريبية، ادفع رسوم جمركية 25000 جنيه عبر حوالة لتحريره اليوم.", "label": "scam", "dialect": "msa", "family": "customs_fee", "language": "ar", "id": "syn-test-00098"}
+{"text": "كاين واحد بغا يدخل لحسابك، دخل كلمة السر ديالك هنا acct-review.invalid/login", "label": "phishing", "dialect": "maghreb", "family": "fake_login", "language": "ar", "id": "syn-test-00099"}
+{"text": "Reminder: your appointment is on الخميس at 7:30.", "label": "legitimate", "dialect": "en", "family": "en_legitimate", "language": "en", "id": "syn-test-00100"}
+{"text": "تذكير من هيئة المثال للخدمات: موعد تجديد الوثيقة بعد ثلاثين يوماً. يمكنك التجديد عبر التطبيق الرسمي أو زيارة أقرب فرع.", "label": "legitimate", "dialect": "msa", "family": "gov_reminder", "language": "ar", "id": "syn-test-00101"}
+{"text": "يا جماعة الاجتماع صار الساعة التاسعة بدل العشرة.", "label": "legitimate", "dialect": "levant", "family": "work_message", "language": "ar", "id": "syn-test-00102"}
+{"text": "Congratulations, you won 3000 ريال! Pay a fee to claim your prize.", "label": "scam", "dialect": "en", "family": "en_scam", "language": "en", "id": "syn-test-00103"}
+{"text": "مطلوب موظفين للعمل من المنزل براتب 50 جنيه يومياً دون خبرة. تواصل معنا على واتساب.", "label": "suspicious", "dialect": "msa", "family": "job_offer", "language": "ar", "id": "syn-test-00104"}
+{"text": "يرجى مراجعة مسودة التقرير وإرسال ملاحظاتك قبل نهاية الأسبوع.", "label": "legitimate", "dialect": "msa", "family": "work_message", "language": "ar", "id": "syn-test-00105"}
+{"text": "مطلوب موظفين للعمل من المنزل براتب 250 درهم يومياً دون خبرة. تواصل معنا على واتساب.", "label": "suspicious", "dialect": "msa", "family": "job_offer", "language": "ar", "id": "syn-test-00106"}
+{"text": "تم استلام طلبك رقم 510565 لدى وزارة الخدمات التجريبية وجاري معالجته.", "label": "legitimate", "dialect": "msa", "family": "gov_reminder", "language": "ar", "id": "syn-test-00107"}
+{"text": "مرحباً، تم استلام طلبك رقم 538120 لدى هيئة المثال للخدمات وجاري معالجته.", "label": "legitimate", "dialect": "msa", "family": "gov_reminder", "language": "ar", "id": "syn-test-00108"}
+{"text": "تعويض مالي مستحق لك من مكتب الجمارك الافتراضي، أكمل البيانات خلال 24 ساعة: refund-portal.example/verify?id=103633 !!", "label": "phishing", "dialect": "msa", "family": "tax_refund", "language": "ar", "id": "syn-test-00109"}
+{"text": "تنبيه: تم قبولك في الوظيفة براتب ٥٠٠ درهم. ادفع تأمين الزي والتدريب ٥٠٠ درهم لتأكيد الحجز.", "label": "scam", "dialect": "msa", "family": "job_deposit", "language": "ar", "id": "syn-test-00110"}
+{"text": "السلام عليكم، محاولة دخول غير معتادة إلى بريدك. تحقق من هويتك بإدخال كلمة المرور هنا: login-update.invalid", "label": "phishing", "dialect": "msa", "family": "fake_login", "language": "ar", "id": "syn-test-00111"}
+{"text": "يرجى مراجعة مسودة التقرير وإرسال ملاحظاتك قبل نهاية الأسبوع.", "label": "legitimate", "dialect": "msa", "family": "work_message", "language": "ar", "id": "syn-test-00112"}
+{"text": "تم قبولك في الوظيفة براتب 120 دينار. ادفع تأمين الزي والتدريب 120 دينار لتأكيد الحجز.", "label": "scam", "dialect": "msa", "family": "job_deposit", "language": "ar", "id": "syn-test-00113"}
+{"text": "السلام عليكم, تنبيه أمني: تم اختراق حسابك, غير كلمة المرور فوراً من خلال verify-now.test/login", "label": "phishing", "dialect": "msa", "family": "fake_login", "language": "ar", "id": "syn-test-00114"}
+{"text": "لديك استرداد ضريبي بقيمة 1500 دينار من وزارة الخدمات التجريبية. للمطالبة أدخل بياناتك هنا secure-acct-check.example", "label": "phishing", "dialect": "msa", "family": "tax_refund", "language": "ar", "id": "syn-test-00115"}
+{"text": "شغل من البيت ومرتب حلو، كلمنا واتس.", "label": "suspicious", "dialect": "egypt", "family": "job_offer", "language": "ar", "id": "syn-test-00116"}
+{"text": "Reminder: your appointment is on السبت at 7:30.", "label": "legitimate", "dialect": "en", "family": "en_legitimate", "language": "en", "id": "syn-test-00117"}
+{"text": "يا جماعة الاجتماع صار الساعة ١٠ بدل العشرة.", "label": "legitimate", "dialect": "levant", "family": "work_message", "language": "ar", "id": "syn-test-00118"}
+{"text": "مطلوب موظفين للعمل من المنزل براتب 1500 جنيه يومياً دون خبرة. تواصل معنا على واتساب.", "label": "suspicious", "dialect": "msa", "family": "job_offer", "language": "ar", "id": "syn-test-00119"}
+{"text": "كاين واحد بغا يدخل لحسابك، دخل كلمة السر ديالك هنا gift-claim.test/verify?id=584597", "label": "phishing", "dialect": "maghreb", "family": "fake_login", "language": "ar", "id": "syn-test-00120"}
+{"text": "مرحباً، لديك شحنة دولية بانتظار الرسوم. حول 25000 جنيه وإلا سيتم إتلاف الشحنة.", "label": "scam", "dialect": "msa", "family": "customs_fee", "language": "ar", "id": "syn-test-00121"}
+{"text": "تم استلام طلبك رقم 161817 لدى مكتب الجمارك الافتراضي وجاري معالجته.", "label": "legitimate", "dialect": "msa", "family": "gov_reminder", "language": "ar", "id": "syn-test-00122"}
+{"text": "تنبيه أمني: تم اختراق حسابك، غير كلمة المرور فوراً من خلال parcel-hold.test/verify?id=473475", "label": "phishing", "dialect": "msa", "family": "fake_login", "language": "ar", "id": "syn-test-00123"}
+{"text": "كاين واحد بغا يدخل لحسابك، دخل كلمة السر ديالك هنا parcel-hold.test/login", "label": "phishing", "dialect": "maghreb", "family": "fake_login", "language": "ar", "id": "syn-test-00124"}
+{"text": "Your account will be suspended within 24 hours. Update your details at parcel-hold.test/verify?id=407213", "label": "phishing", "dialect": "en", "family": "en_phishing", "language": "en", "id": "syn-test-00125"}
+{"text": "تنبيه: يا جماعة الاجتماع صار الساعة التاسعة بدل العشرة.", "label": "legitimate", "dialect": "levant", "family": "work_message", "language": "ar", "id": "syn-test-00126"}
+{"text": "طردك محتجز لدى هيئة المثال للخدمات، ادفع رسوم جمركية 500 دينار عبر حوالة لتحريره اليوم.", "label": "scam", "dialect": "msa", "family": "customs_fee", "language": "ar", "id": "syn-test-00127"}
+{"text": "طردك محتجز لدى مكتب الجمارك الافتراضي، ادفع رسوم جمركية ٢٥٠ جنيه عبر حوالة لتحريره اليوم.", "label": "scam", "dialect": "msa", "family": "customs_fee", "language": "ar", "id": "syn-test-00128"}
+{"text": "تنبيه أمني: تم اختراق حسابك، غير كلمة المرور فوراً من خلال secure-acct-check.example/verify?id=٣٦٧٠١٦ !!", "label": "phishing", "dialect": "msa", "family": "fake_login", "language": "ar", "id": "syn-test-00129"}
+{"text": "يرجى مراجعة مسودة التقرير وإرسال ملاحظاتك قبل نهاية الأسبوع.", "label": "legitimate", "dialect": "msa", "family": "work_message", "language": "ar", "id": "syn-test-00130"}
+{"text": "حدّث تطبيقك لتجنب توقف الخدمة: acct-review.invalid/login", "label": "suspicious", "dialect": "msa", "family": "app_update", "language": "ar", "id": "syn-test-00131"}
+{"text": "كاين واحد بغا يدخل لحسابك، دخل كلمة السر ديالك هنا acct-review.invalid", "label": "phishing", "dialect": "maghreb", "family": "fake_login", "language": "ar", "id": "syn-test-00132"}
+{"text": "تم نقل اجتماع الفريق إلى يوم السبت الساعة 7:30 في القاعة الثانية.", "label": "legitimate", "dialect": "msa", "family": "work_message", "language": "ar", "id": "syn-test-00133"}
+{"text": "فرصة عمل جزئي بدخل ممتاز، أرسل سيرتك الذاتية إلى hr@jobs-fast.example", "label": "suspicious", "dialect": "msa", "family": "job_offer", "language": "ar", "id": "syn-test-00134"}
+{"text": "السلام عليكم، حدّث تطبيقك لتجنب توقف الخدمة: bank-verify.example/verify?id=237692", "label": "suspicious", "dialect": "msa", "family": "app_update", "language": "ar", "id": "syn-test-00135"}
+{"text": "تنبيه: شغل من البيت ومرتب حلو, كلمنا واتس.", "label": "suspicious", "dialect": "egypt", "family": "job_offer", "language": "ar", "id": "syn-test-00136"}
+{"text": "تذكير من هيئة المثال للخدمات: موعد تجديد الوثيقة بعد ثلاثين يوماً. يمكنك التجديد عبر التطبيق الرسمي أو زيارة أقرب فرع ...", "label": "legitimate", "dialect": "msa", "family": "gov_reminder", "language": "ar", "id": "syn-test-00137"}
+{"text": "مرحباً، طردك محتجز لدى مكتب الجمارك الافتراضي، ادفع رسوم جمركية 250 درهم عبر حوالة لتحريره اليوم.", "label": "scam", "dialect": "msa", "family": "customs_fee", "language": "ar", "id": "syn-test-00138"}
+{"text": "السلام عليكم، تذكير من وزارة الخدمات التجريبية: موعد تجديد الوثيقة بعد ثلاثين يوماً. يمكنك التجديد عبر التطبيق الرسمي أو زيارة أقرب فرع.", "label": "legitimate", "dialect": "msa", "family": "gov_reminder", "language": "ar", "id": "syn-test-00139"}
+{"text": "السلام عليكم، لديك شحنة دولية بانتظار الرسوم. حول ٧٥ ريال وإلا سيتم إتلاف الشحنة.", "label": "scam", "dialect": "msa", "family": "customs_fee", "language": "ar", "id": "syn-test-00140"}
+{"text": "تذكير من هيئة المثال للخدمات: موعد تجديد الوثيقة بعد ثلاثين يوماً. يمكنك التجديد عبر التطبيق الرسمي أو زيارة أقرب فرع.", "label": "legitimate", "dialect": "msa", "family": "gov_reminder", "language": "ar", "id": "syn-test-00141"}
+{"text": "تنبيه أمني: تم اختراق حسابك، غير كلمة المرور فوراً من خلال bank-verify.example/verify?id=6516", "label": "phishing", "dialect": "msa", "family": "fake_login", "language": "ar", "id": "syn-test-00142"}
+{"text": "لديك شحنة دولية بانتظار الرسوم. حول 500 درهم وإلا سيتم إتلاف الشحنة.", "label": "scam", "dialect": "msa", "family": "customs_fee", "language": "ar", "id": "syn-test-00143"}
+{"text": "لديك استرداد ضريبي بقيمة 1500 درهم من وزارة الخدمات التجريبية. للمطالبة أدخل بياناتك هنا acct-review.invalid", "label": "phishing", "dialect": "msa", "family": "tax_refund", "language": "ar", "id": "syn-test-00144"}
+{"text": "لديك شحنة دولية بانتظار الرسوم. حول 50 جنيه وإلا سيتم إتلاف الشحنة.", "label": "scam", "dialect": "msa", "family": "customs_fee", "language": "ar", "id": "syn-test-00145"}
+{"text": "فرصة عمل جزئي بدخل ممتاز، أرسل سيرتك الذاتية إلى hr@jobs-fast.example", "label": "suspicious", "dialect": "msa", "family": "job_offer", "language": "ar", "id": "syn-test-00146"}
+{"text": "تم استلام طلبك رقم 90815 لدى وزارة الخدمات التجريبية وجاري معالجته ...", "label": "legitimate", "dialect": "msa", "family": "gov_reminder", "language": "ar", "id": "syn-test-00147"}
+{"text": "طردك محتجز لدى هيئة المثال للخدمات، ادفع رسوم جمركية 120 دينار عبر حوالة لتحريره اليوم.", "label": "scam", "dialect": "msa", "family": "customs_fee", "language": "ar", "id": "syn-test-00148"}
+{"text": "تم استلام طلبك رقم 725962 لدى مكتب الجمارك الافتراضي وجاري معالجته.", "label": "legitimate", "dialect": "msa", "family": "gov_reminder", "language": "ar", "id": "syn-test-00149"}
+{"text": "نسخة جديدة من التطبيق متوفرة، حملها من هنا parcel-hold.test", "label": "suspicious", "dialect": "msa", "family": "app_update", "language": "ar", "id": "syn-test-00150"}
+{"text": "مرحباً، مبروك تم اختيارك للعمل في الخارج، حول رسوم التأشيرة ٥٠٠ جنيه اليوم.", "label": "scam", "dialect": "msa", "family": "job_deposit", "language": "ar", "id": "syn-test-00151"}
+{"text": "يا جماعة الاجتماع صار الساعة التاسعة بدل العشرة !!", "label": "legitimate", "dialect": "levant", "family": "work_message", "language": "ar", "id": "syn-test-00152"}
+{"text": "مرحباً، تعويض مالي مستحق لك من وزارة الخدمات التجريبية، أكمل البيانات خلال 24 ساعة: gift-claim.test/login", "label": "phishing", "dialect": "msa", "family": "tax_refund", "language": "ar", "id": "syn-test-00153"}
+{"text": "تنبيه: تنبيه أمني: تم اختراق حسابك, غير كلمة المرور فوراً من خلال refund-portal.example/verify?id=22522", "label": "phishing", "dialect": "msa", "family": "fake_login", "language": "ar", "id": "syn-test-00154"}
+{"text": "تنبيه أمني: تم اختراق حسابك، غير كلمة المرور فوراً من خلال refund-portal.example/verify?id=477449", "label": "phishing", "dialect": "msa", "family": "fake_login", "language": "ar", "id": "syn-test-00155"}
+{"text": "لديك استرداد ضريبي بقيمة ٥٠ جنيه من مكتب الجمارك الافتراضي. للمطالبة أدخل بياناتك هنا refund-portal.example/login", "label": "phishing", "dialect": "msa", "family": "tax_refund", "language": "ar", "id": "syn-test-00156"}
+{"text": "السلام عليكم, مبروك تم اختيارك للعمل في الخارج, حول رسوم التأشيرة ٥٠٠ ريال اليوم !!", "label": "scam", "dialect": "msa", "family": "job_deposit", "language": "ar", "id": "syn-test-00157"}
+{"text": "تنبيه: لديك استرداد ضريبي بقيمة 75 دينار من وزارة الخدمات التجريبية. للمطالبة أدخل بياناتك هنا gift-claim.test", "label": "phishing", "dialect": "msa", "family": "tax_refund", "language": "ar", "id": "syn-test-00158"}
+{"text": "يرجى مراجعة مسودة التقرير وإرسال ملاحظاتك قبل نهاية الأسبوع.", "label": "legitimate", "dialect": "msa", "family": "work_message", "language": "ar", "id": "syn-test-00159"}
+{"text": "شغل من البيت ومرتب حلو، كلمنا واتس !!", "label": "suspicious", "dialect": "egypt", "family": "job_offer", "language": "ar", "id": "syn-test-00160"}
+{"text": "تم نقل اجتماع الفريق إلى يوم الثلاثاء الساعة 7:30 في القاعة الثانية.", "label": "legitimate", "dialect": "msa", "family": "work_message", "language": "ar", "id": "syn-test-00161"}
+{"text": "تم استلام طلبك رقم 637675 لدى وزارة الخدمات التجريبية وجاري معالجته.", "label": "legitimate", "dialect": "msa", "family": "gov_reminder", "language": "ar", "id": "syn-test-00162"}
+{"text": "السلام عليكم, تم نقل اجتماع الفريق إلى يوم الإثنين الساعة الرابعة في القاعة الثانية.", "label": "legitimate", "dialect": "msa", "family": "work_message", "language": "ar", "id": "syn-test-00163"}
+{"text": "تم نقل اجتماع الفريق إلى يوم الخميس الساعة التاسعة في القاعة الثانية.", "label": "legitimate", "dialect": "msa", "family": "work_message", "language": "ar", "id": "syn-test-00164"}
+{"text": "السلام عليكم، كاين واحد بغا يدخل لحسابك، دخل كلمة السر ديالك هنا refund-portal.example", "label": "phishing", "dialect": "maghreb", "family": "fake_login", "language": "ar", "id": "syn-test-00165"}
+{"text": "يا جماعة الاجتماع صار الساعة 7:30 بدل العشرة.", "label": "legitimate", "dialect": "levant", "family": "work_message", "language": "ar", "id": "syn-test-00166"}
+{"text": "محاولة دخول غير معتادة إلى بريدك. تحقق من هويتك بإدخال كلمة المرور هنا: acct-review.invalid/login", "label": "phishing", "dialect": "msa", "family": "fake_login", "language": "ar", "id": "syn-test-00167"}
+{"text": "مبروك تم اختيارك للعمل في الخارج، حول رسوم التأشيرة ١٠٠٠٠٠ دينار اليوم.", "label": "scam", "dialect": "msa", "family": "job_deposit", "language": "ar", "id": "syn-test-00168"}
+{"text": "السلام عليكم، يا جماعة الاجتماع صار الساعة الرابعة بدل العشرة.", "label": "legitimate", "dialect": "levant", "family": "work_message", "language": "ar", "id": "syn-test-00169"}
+{"text": "نسخة جديدة من التطبيق متوفرة، حملها من هنا login-update.invalid/login", "label": "suspicious", "dialect": "msa", "family": "app_update", "language": "ar", "id": "syn-test-00170"}
+{"text": "طردك محتجز لدى مكتب الجمارك الافتراضي، ادفع رسوم جمركية ١٥٠٠ ريال عبر حوالة لتحريره اليوم.", "label": "scam", "dialect": "msa", "family": "customs_fee", "language": "ar", "id": "syn-test-00171"}
+{"text": "تنبيه أمني: تم اختراق حسابك, غير كلمة المرور فوراً من خلال secure-acct-check.example/login", "label": "phishing", "dialect": "msa", "family": "fake_login", "language": "ar", "id": "syn-test-00172"}
+{"text": "مطلوب موظفين للعمل من المنزل براتب ٥٠٠ ريال يومياً دون خبرة. تواصل معنا على واتساب.", "label": "suspicious", "dialect": "msa", "family": "job_offer", "language": "ar", "id": "syn-test-00173"}
+{"text": "تذكير من هيئة المثال للخدمات: موعد تجديد الوثيقة بعد ثلاثين يوماً. يمكنك التجديد عبر التطبيق الرسمي أو زيارة أقرب فرع.", "label": "legitimate", "dialect": "msa", "family": "gov_reminder", "language": "ar", "id": "syn-test-00174"}
+{"text": "تذكير من وزارة الخدمات التجريبية: موعد تجديد الوثيقة بعد ثلاثين يوماً. يمكنك التجديد عبر التطبيق الرسمي أو زيارة أقرب فرع.", "label": "legitimate", "dialect": "msa", "family": "gov_reminder", "language": "ar", "id": "syn-test-00175"}
+{"text": "شغل من البيت ومرتب حلو، كلمنا واتس.", "label": "suspicious", "dialect": "egypt", "family": "job_offer", "language": "ar", "id": "syn-test-00176"}
+{"text": "تنبيه أمني: تم اختراق حسابك, غير كلمة المرور فوراً من خلال login-update.invalid !!", "label": "phishing", "dialect": "msa", "family": "fake_login", "language": "ar", "id": "syn-test-00177"}
+{"text": "يا جماعة الاجتماع صار الساعة 7:30 بدل العشرة.", "label": "legitimate", "dialect": "levant", "family": "work_message", "language": "ar", "id": "syn-test-00178"}
+{"text": "السلام عليكم, طردك محتجز لدى مكتب الجمارك الافتراضي, ادفع رسوم جمركية 100000 جنيه عبر حوالة لتحريره اليوم.", "label": "scam", "dialect": "msa", "family": "customs_fee", "language": "ar", "id": "syn-test-00179"}
+{"text": "مطلوب موظفين للعمل من المنزل براتب 50 درهم يومياً دون خبرة. تواصل معنا على واتساب.", "label": "suspicious", "dialect": "msa", "family": "job_offer", "language": "ar", "id": "syn-test-00180"}
+{"text": "تنبيه أمني: تم اختراق حسابك، غير كلمة المرور فوراً من خلال gift-claim.test/login", "label": "phishing", "dialect": "msa", "family": "fake_login", "language": "ar", "id": "syn-test-00181"}
+{"text": "تنبيه: تنبيه أمني: تم اختراق حسابك، غير كلمة المرور فوراً من خلال gift-claim.test", "label": "phishing", "dialect": "msa", "family": "fake_login", "language": "ar", "id": "syn-test-00182"}
+{"text": "تم استلام طلبك رقم 615887 لدى مكتب الجمارك الافتراضي وجاري معالجته.", "label": "legitimate", "dialect": "msa", "family": "gov_reminder", "language": "ar", "id": "syn-test-00183"}
+{"text": "تنبيه: فرصة عمل جزئي بدخل ممتاز, أرسل سيرتك الذاتية إلى hr@jobs-fast.example", "label": "suspicious", "dialect": "msa", "family": "job_offer", "language": "ar", "id": "syn-test-00184"}
+{"text": "تنبيه: حدّث تطبيقك لتجنب توقف الخدمة: secure-acct-check.example/verify?id=991187", "label": "suspicious", "dialect": "msa", "family": "app_update", "language": "ar", "id": "syn-test-00185"}
+{"text": "حدّث تطبيقك لتجنب توقف الخدمة: bank-verify.example/verify?id=415233", "label": "suspicious", "dialect": "msa", "family": "app_update", "language": "ar", "id": "syn-test-00186"}
+{"text": "تم قبولك في الوظيفة براتب 3000 درهم. ادفع تأمين الزي والتدريب 3000 درهم لتأكيد الحجز !!", "label": "scam", "dialect": "msa", "family": "job_deposit", "language": "ar", "id": "syn-test-00187"}
+{"text": "السلام عليكم، مبروك تم اختيارك للعمل في الخارج، حول رسوم التأشيرة 25000 دينار اليوم.", "label": "scam", "dialect": "msa", "family": "job_deposit", "language": "ar", "id": "syn-test-00188"}
+{"text": "فرصة عمل جزئي بدخل ممتاز، أرسل سيرتك الذاتية إلى hr@jobs-fast.example", "label": "suspicious", "dialect": "msa", "family": "job_offer", "language": "ar", "id": "syn-test-00189"}
+{"text": "كاين واحد بغا يدخل لحسابك، دخل كلمة السر ديالك هنا gift-claim.test/verify?id=409760", "label": "phishing", "dialect": "maghreb", "family": "fake_login", "language": "ar", "id": "syn-test-00190"}
+{"text": "يرجى مراجعة مسودة التقرير وإرسال ملاحظاتك قبل نهاية الأسبوع.", "label": "legitimate", "dialect": "msa", "family": "work_message", "language": "ar", "id": "syn-test-00191"}
+{"text": "لديك استرداد ضريبي بقيمة 100000 جنيه من مكتب الجمارك الافتراضي. للمطالبة أدخل بياناتك هنا login-update.invalid/login ...", "label": "phishing", "dialect": "msa", "family": "tax_refund", "language": "ar", "id": "syn-test-00192"}
+{"text": "حدّث تطبيقك لتجنب توقف الخدمة: login-update.invalid", "label": "suspicious", "dialect": "msa", "family": "app_update", "language": "ar", "id": "syn-test-00193"}
+{"text": "تنبيه أمني: تم اختراق حسابك، غير كلمة المرور فوراً من خلال gift-claim.test", "label": "phishing", "dialect": "msa", "family": "fake_login", "language": "ar", "id": "syn-test-00194"}
+{"text": "Congratulations, you won 120 دينار! Pay a fee to claim your prize.", "label": "scam", "dialect": "en", "family": "en_scam", "language": "en", "id": "syn-test-00195"}
+{"text": "Is this you in the photo? secure-acct-check.example/verify?id=714195", "label": "suspicious", "dialect": "en", "family": "en_suspicious", "language": "en", "id": "syn-test-00196"}
+{"text": "السلام عليكم, تم استلام طلبك رقم 710107 لدى هيئة المثال للخدمات وجاري معالجته.", "label": "legitimate", "dialect": "msa", "family": "gov_reminder", "language": "ar", "id": "syn-test-00197"}
+{"text": "نسخة جديدة من التطبيق متوفرة، حملها من هنا parcel-hold.test/login", "label": "suspicious", "dialect": "msa", "family": "app_update", "language": "ar", "id": "syn-test-00198"}
+{"text": "مطلوب موظفين للعمل من المنزل براتب 50 دينار يومياً دون خبرة. تواصل معنا على واتساب ...", "label": "suspicious", "dialect": "msa", "family": "job_offer", "language": "ar", "id": "syn-test-00199"}
+{"text": "تعويض مالي مستحق لك من مكتب الجمارك الافتراضي, أكمل البيانات خلال ٢٤ ساعة: acct-review.invalid/login", "label": "phishing", "dialect": "msa", "family": "tax_refund", "language": "ar", "id": "syn-test-00200"}
+{"text": "تم قبولك في الوظيفة براتب ١٥٠٠ جنيه. ادفع تأمين الزي والتدريب ١٥٠٠ جنيه لتأكيد الحجز.", "label": "scam", "dialect": "msa", "family": "job_deposit", "language": "ar", "id": "syn-test-00201"}
+{"text": "تذكير من هيئة المثال للخدمات: موعد تجديد الوثيقة بعد ثلاثين يوماً. يمكنك التجديد عبر التطبيق الرسمي أو زيارة أقرب فرع.", "label": "legitimate", "dialect": "msa", "family": "gov_reminder", "language": "ar", "id": "syn-test-00202"}
+{"text": "نسخة جديدة من التطبيق متوفرة، حملها من هنا bank-verify.example", "label": "suspicious", "dialect": "msa", "family": "app_update", "language": "ar", "id": "syn-test-00203"}
+{"text": "تنبيه: نسخة جديدة من التطبيق متوفرة, حملها من هنا acct-review.invalid/login", "label": "suspicious", "dialect": "msa", "family": "app_update", "language": "ar", "id": "syn-test-00204"}
+{"text": "تعويض مالي مستحق لك من هيئة المثال للخدمات, أكمل البيانات خلال 24 ساعة: login-update.invalid/login", "label": "phishing", "dialect": "msa", "family": "tax_refund", "language": "ar", "id": "syn-test-00205"}
+{"text": "تم قبولك في الوظيفة براتب 500 درهم. ادفع تأمين الزي والتدريب 500 درهم لتأكيد الحجز.", "label": "scam", "dialect": "msa", "family": "job_deposit", "language": "ar", "id": "syn-test-00206"}
+{"text": "تم قبولك في الوظيفة براتب 75 درهم. ادفع تأمين الزي والتدريب 75 درهم لتأكيد الحجز.", "label": "scam", "dialect": "msa", "family": "job_deposit", "language": "ar", "id": "syn-test-00207"}
+{"text": "تم قبولك في الوظيفة براتب 250 ريال. ادفع تأمين الزي والتدريب 250 ريال لتأكيد الحجز.", "label": "scam", "dialect": "msa", "family": "job_deposit", "language": "ar", "id": "syn-test-00208"}
+{"text": "طردك محتجز لدى وزارة الخدمات التجريبية, ادفع رسوم جمركية 75 درهم عبر حوالة لتحريره اليوم.", "label": "scam", "dialect": "msa", "family": "customs_fee", "language": "ar", "id": "syn-test-00209"}
+{"text": "نسخة جديدة من التطبيق متوفرة، حملها من هنا verify-now.test/verify?id=734631", "label": "suspicious", "dialect": "msa", "family": "app_update", "language": "ar", "id": "syn-test-00210"}
+{"text": "لديك استرداد ضريبي بقيمة 1500 درهم من هيئة المثال للخدمات. للمطالبة أدخل بياناتك هنا secure-acct-check.example/login", "label": "phishing", "dialect": "msa", "family": "tax_refund", "language": "ar", "id": "syn-test-00211"}
+{"text": "نسخة جديدة من التطبيق متوفرة, حملها من هنا acct-review.invalid", "label": "suspicious", "dialect": "msa", "family": "app_update", "language": "ar", "id": "syn-test-00212"}
+{"text": "يرجى مراجعة مسودة التقرير وإرسال ملاحظاتك قبل نهاية الأسبوع.", "label": "legitimate", "dialect": "msa", "family": "work_message", "language": "ar", "id": "syn-test-00213"}
+{"text": "مرحباً، كاين واحد بغا يدخل لحسابك، دخل كلمة السر ديالك هنا secure-acct-check.example/verify?id=678827", "label": "phishing", "dialect": "maghreb", "family": "fake_login", "language": "ar", "id": "syn-test-00214"}
+{"text": "فرصة عمل جزئي بدخل ممتاز, أرسل سيرتك الذاتية إلى hr@jobs-fast.example", "label": "suspicious", "dialect": "msa", "family": "job_offer", "language": "ar", "id": "syn-test-00215"}
+{"text": "تم قبولك في الوظيفة براتب ٢٥٠٠٠ جنيه. ادفع تأمين الزي والتدريب ٢٥٠٠٠ جنيه لتأكيد الحجز.", "label": "scam", "dialect": "msa", "family": "job_deposit", "language": "ar", "id": "syn-test-00216"}
+{"text": "طردك محتجز لدى وزارة الخدمات التجريبية، ادفع رسوم جمركية 500 جنيه عبر حوالة لتحريره اليوم.", "label": "scam", "dialect": "msa", "family": "customs_fee", "language": "ar", "id": "syn-test-00217"}
+{"text": "لديك شحنة دولية بانتظار الرسوم. حول 250 جنيه وإلا سيتم إتلاف الشحنة.", "label": "scam", "dialect": "msa", "family": "customs_fee", "language": "ar", "id": "syn-test-00218"}
+{"text": "يا جماعة الاجتماع صار الساعة 7:30 بدل العشرة.", "label": "legitimate", "dialect": "levant", "family": "work_message", "language": "ar", "id": "syn-test-00219"}
+{"text": "مرحباً، شغل من البيت ومرتب حلو، كلمنا واتس.", "label": "suspicious", "dialect": "egypt", "family": "job_offer", "language": "ar", "id": "syn-test-00220"}
+{"text": "نسخة جديدة من التطبيق متوفرة، حملها من هنا secure-acct-check.example", "label": "suspicious", "dialect": "msa", "family": "app_update", "language": "ar", "id": "syn-test-00221"}
+{"text": "تنبيه: يرجى مراجعة مسودة التقرير وإرسال ملاحظاتك قبل نهاية الأسبوع.", "label": "legitimate", "dialect": "msa", "family": "work_message", "language": "ar", "id": "syn-test-00222"}
+{"text": "حدّث تطبيقك لتجنب توقف الخدمة: login-update.invalid/verify?id=778742", "label": "suspicious", "dialect": "msa", "family": "app_update", "language": "ar", "id": "syn-test-00223"}
+{"text": "كاين واحد بغا يدخل لحسابك، دخل كلمة السر ديالك هنا secure-acct-check.example/verify?id=781505", "label": "phishing", "dialect": "maghreb", "family": "fake_login", "language": "ar", "id": "syn-test-00224"}
+{"text": "تعويض مالي مستحق لك من وزارة الخدمات التجريبية، أكمل البيانات خلال 24 ساعة: bank-verify.example/verify?id=345907", "label": "phishing", "dialect": "msa", "family": "tax_refund", "language": "ar", "id": "syn-test-00225"}
+{"text": "حدّث تطبيقك لتجنب توقف الخدمة: verify-now.test/login", "label": "suspicious", "dialect": "msa", "family": "app_update", "language": "ar", "id": "syn-test-00226"}
+{"text": "حدّث تطبيقك لتجنب توقف الخدمة: acct-review.invalid/verify?id=993445", "label": "suspicious", "dialect": "msa", "family": "app_update", "language": "ar", "id": "syn-test-00227"}
+{"text": "مرحباً، تذكير من وزارة الخدمات التجريبية: موعد تجديد الوثيقة بعد ثلاثين يوماً. يمكنك التجديد عبر التطبيق الرسمي أو زيارة أقرب فرع.", "label": "legitimate", "dialect": "msa", "family": "gov_reminder", "language": "ar", "id": "syn-test-00228"}
+{"text": "يا جماعة الاجتماع صار الساعة 7:30 بدل العشرة.", "label": "legitimate", "dialect": "levant", "family": "work_message", "language": "ar", "id": "syn-test-00229"}
+{"text": "كاين واحد بغا يدخل لحسابك، دخل كلمة السر ديالك هنا refund-portal.example.", "label": "phishing", "dialect": "maghreb", "family": "fake_login", "language": "ar", "id": "syn-test-00230"}
+{"text": "لديك شحنة دولية بانتظار الرسوم. حول ١٥٠٠ جنيه وإلا سيتم إتلاف الشحنة.", "label": "scam", "dialect": "msa", "family": "customs_fee", "language": "ar", "id": "syn-test-00231"}
+{"text": "يا جماعة الاجتماع صار الساعة 10 بدل العشرة !!", "label": "legitimate", "dialect": "levant", "family": "work_message", "language": "ar", "id": "syn-test-00232"}
+{"text": "السلام عليكم، نسخة جديدة من التطبيق متوفرة، حملها من هنا verify-now.test", "label": "suspicious", "dialect": "msa", "family": "app_update", "language": "ar", "id": "syn-test-00233"}
+{"text": "لديك استرداد ضريبي بقيمة ١٠٠٠٠٠ ريال من مكتب الجمارك الافتراضي. للمطالبة أدخل بياناتك هنا refund-portal.example/login ...", "label": "phishing", "dialect": "msa", "family": "tax_refund", "language": "ar", "id": "syn-test-00234"}
+{"text": "نسخة جديدة من التطبيق متوفرة، حملها من هنا secure-acct-check.example/login", "label": "suspicious", "dialect": "msa", "family": "app_update", "language": "ar", "id": "syn-test-00235"}
+{"text": "تعويض مالي مستحق لك من مكتب الجمارك الافتراضي، أكمل البيانات خلال 24 ساعة: gift-claim.test/verify?id=19292.", "label": "phishing", "dialect": "msa", "family": "tax_refund", "language": "ar", "id": "syn-test-00236"}
+{"text": "كاين واحد بغا يدخل لحسابك, دخل كلمة السر ديالك هنا refund-portal.example/verify?id=٣٤٣٥١٦", "label": "phishing", "dialect": "maghreb", "family": "fake_login", "language": "ar", "id": "syn-test-00237"}
+{"text": "محاولة دخول غير معتادة إلى بريدك. تحقق من هويتك بإدخال كلمة المرور هنا: parcel-hold.test", "label": "phishing", "dialect": "msa", "family": "fake_login", "language": "ar", "id": "syn-test-00238"}
+{"text": "تنبيه: تنبيه أمني: تم اختراق حسابك، غير كلمة المرور فوراً من خلال parcel-hold.test/login", "label": "phishing", "dialect": "msa", "family": "fake_login", "language": "ar", "id": "syn-test-00239"}
+{"text": "تم قبولك في الوظيفة براتب 3000 درهم. ادفع تأمين الزي والتدريب 3000 درهم لتأكيد الحجز.", "label": "scam", "dialect": "msa", "family": "job_deposit", "language": "ar", "id": "syn-test-00240"}
+{"text": "فرصة عمل جزئي بدخل ممتاز، أرسل سيرتك الذاتية إلى hr@jobs-fast.example", "label": "suspicious", "dialect": "msa", "family": "job_offer", "language": "ar", "id": "syn-test-00241"}
+{"text": "مبروك تم اختيارك للعمل في الخارج، حول رسوم التأشيرة 120 دينار اليوم.", "label": "scam", "dialect": "msa", "family": "job_deposit", "language": "ar", "id": "syn-test-00242"}
+{"text": "كاين واحد بغا يدخل لحسابك، دخل كلمة السر ديالك هنا acct-review.invalid/verify?id=157251", "label": "phishing", "dialect": "maghreb", "family": "fake_login", "language": "ar", "id": "syn-test-00243"}
+{"text": "يرجى مراجعة مسودة التقرير وإرسال ملاحظاتك قبل نهاية الأسبوع.", "label": "legitimate", "dialect": "msa", "family": "work_message", "language": "ar", "id": "syn-test-00244"}
+{"text": "لديك استرداد ضريبي بقيمة ١٢٠ درهم من مكتب الجمارك الافتراضي. للمطالبة أدخل بياناتك هنا parcel-hold.test/verify?id=٥٩٩٧٣٣", "label": "phishing", "dialect": "msa", "family": "tax_refund", "language": "ar", "id": "syn-test-00245"}
+{"text": "مرحباً، تم نقل اجتماع الفريق إلى يوم الأحد الساعة الرابعة في القاعة الثانية ...", "label": "legitimate", "dialect": "msa", "family": "work_message", "language": "ar", "id": "syn-test-00246"}
+{"text": "يرجى مراجعة مسودة التقرير وإرسال ملاحظاتك قبل نهاية الأسبوع ...", "label": "legitimate", "dialect": "msa", "family": "work_message", "language": "ar", "id": "syn-test-00247"}
+{"text": "لديك استرداد ضريبي بقيمة 3000 ريال من وزارة الخدمات التجريبية. للمطالبة أدخل بياناتك هنا secure-acct-check.example/verify?id=695472", "label": "phishing", "dialect": "msa", "family": "tax_refund", "language": "ar", "id": "syn-test-00248"}
+{"text": "طردك محتجز لدى وزارة الخدمات التجريبية، ادفع رسوم جمركية 50 درهم عبر حوالة لتحريره اليوم.", "label": "scam", "dialect": "msa", "family": "customs_fee", "language": "ar", "id": "syn-test-00249"}
+{"text": "تم نقل اجتماع الفريق إلى يوم السبت الساعة ٧:٣٠ في القاعة الثانية.", "label": "legitimate", "dialect": "msa", "family": "work_message", "language": "ar", "id": "syn-test-00250"}
+{"text": "نسخة جديدة من التطبيق متوفرة، حملها من هنا secure-acct-check.example/verify?id=93580", "label": "suspicious", "dialect": "msa", "family": "app_update", "language": "ar", "id": "syn-test-00251"}
+{"text": "تم قبولك في الوظيفة براتب 25000 ريال. ادفع تأمين الزي والتدريب 25000 ريال لتأكيد الحجز.", "label": "scam", "dialect": "msa", "family": "job_deposit", "language": "ar", "id": "syn-test-00252"}
+{"text": "لديك استرداد ضريبي بقيمة 50 درهم من وزارة الخدمات التجريبية. للمطالبة أدخل بياناتك هنا parcel-hold.test/login", "label": "phishing", "dialect": "msa", "family": "tax_refund", "language": "ar", "id": "syn-test-00253"}
+{"text": "لديك استرداد ضريبي بقيمة 120 جنيه من وزارة الخدمات التجريبية. للمطالبة أدخل بياناتك هنا acct-review.invalid/verify?id=630557", "label": "phishing", "dialect": "msa", "family": "tax_refund", "language": "ar", "id": "syn-test-00254"}
+{"text": "يرجى مراجعة مسودة التقرير وإرسال ملاحظاتك قبل نهاية الأسبوع.", "label": "legitimate", "dialect": "msa", "family": "work_message", "language": "ar", "id": "syn-test-00255"}
+{"text": "طردك محتجز لدى هيئة المثال للخدمات, ادفع رسوم جمركية 100000 ريال عبر حوالة لتحريره اليوم.", "label": "scam", "dialect": "msa", "family": "customs_fee", "language": "ar", "id": "syn-test-00256"}
+{"text": "تم قبولك في الوظيفة براتب ٥٠ درهم. ادفع تأمين الزي والتدريب ٥٠ درهم لتأكيد الحجز ...", "label": "scam", "dialect": "msa", "family": "job_deposit", "language": "ar", "id": "syn-test-00257"}
+{"text": "تنبيه أمني: تم اختراق حسابك، غير كلمة المرور فوراً من خلال gift-claim.test/login", "label": "phishing", "dialect": "msa", "family": "fake_login", "language": "ar", "id": "syn-test-00258"}
+{"text": "تم قبولك في الوظيفة براتب 75 جنيه. ادفع تأمين الزي والتدريب 75 جنيه لتأكيد الحجز.", "label": "scam", "dialect": "msa", "family": "job_deposit", "language": "ar", "id": "syn-test-00259"}
+{"text": "شغل من البيت ومرتب حلو، كلمنا واتس.", "label": "suspicious", "dialect": "egypt", "family": "job_offer", "language": "ar", "id": "syn-test-00260"}
+{"text": "مرحباً، نسخة جديدة من التطبيق متوفرة، حملها من هنا bank-verify.example", "label": "suspicious", "dialect": "msa", "family": "app_update", "language": "ar", "id": "syn-test-00261"}
+{"text": "تنبيه: طردك محتجز لدى مكتب الجمارك الافتراضي، ادفع رسوم جمركية ١٢٠ جنيه عبر حوالة لتحريره اليوم.", "label": "scam", "dialect": "msa", "family": "customs_fee", "language": "ar", "id": "syn-test-00262"}
+{"text": "يا جماعة الاجتماع صار الساعة الرابعة بدل العشرة.", "label": "legitimate", "dialect": "levant", "family": "work_message", "language": "ar", "id": "syn-test-00263"}
+{"text": "مرحباً، تم نقل اجتماع الفريق إلى يوم الأحد الساعة ١٠ في القاعة الثانية.", "label": "legitimate", "dialect": "msa", "family": "work_message", "language": "ar", "id": "syn-test-00264"}
+{"text": "تنبيه: محاولة دخول غير معتادة إلى بريدك. تحقق من هويتك بإدخال كلمة المرور هنا: login-update.invalid/verify?id=976813", "label": "phishing", "dialect": "msa", "family": "fake_login", "language": "ar", "id": "syn-test-00265"}
+{"text": "تنبيه أمني: تم اختراق حسابك, غير كلمة المرور فوراً من خلال secure-acct-check.example/login.", "label": "phishing", "dialect": "msa", "family": "fake_login", "language": "ar", "id": "syn-test-00266"}
+{"text": "يرجى مراجعة مسودة التقرير وإرسال ملاحظاتك قبل نهاية الأسبوع.", "label": "legitimate", "dialect": "msa", "family": "work_message", "language": "ar", "id": "syn-test-00267"}
+{"text": "تذكير من هيئة المثال للخدمات: موعد تجديد الوثيقة بعد ثلاثين يوماً. يمكنك التجديد عبر التطبيق الرسمي أو زيارة أقرب فرع.", "label": "legitimate", "dialect": "msa", "family": "gov_reminder", "language": "ar", "id": "syn-test-00268"}
+{"text": "السلام عليكم، تم قبولك في الوظيفة براتب 250 درهم. ادفع تأمين الزي والتدريب 250 درهم لتأكيد الحجز.", "label": "scam", "dialect": "msa", "family": "job_deposit", "language": "ar", "id": "syn-test-00269"}
+{"text": "Is this you in the photo? acct-review.invalid/verify?id=781957", "label": "suspicious", "dialect": "en", "family": "en_suspicious", "language": "en", "id": "syn-test-00270"}
+{"text": "Your account will be suspended within 24 hours. Update your details at parcel-hold.test/verify?id=55293", "label": "phishing", "dialect": "en", "family": "en_phishing", "language": "en", "id": "syn-test-00271"}
+{"text": "لديك استرداد ضريبي بقيمة 25000 ريال من مكتب الجمارك الافتراضي. للمطالبة أدخل بياناتك هنا parcel-hold.test/login.", "label": "phishing", "dialect": "msa", "family": "tax_refund", "language": "ar", "id": "syn-test-00272"}
+{"text": "لديك استرداد ضريبي بقيمة 50 دينار من وزارة الخدمات التجريبية. للمطالبة أدخل بياناتك هنا secure-acct-check.example/login", "label": "phishing", "dialect": "msa", "family": "tax_refund", "language": "ar", "id": "syn-test-00273"}
+{"text": "مطلوب موظفين للعمل من المنزل براتب 250 دينار يومياً دون خبرة. تواصل معنا على واتساب.", "label": "suspicious", "dialect": "msa", "family": "job_offer", "language": "ar", "id": "syn-test-00274"}
+{"text": "تم قبولك في الوظيفة براتب 250 ريال. ادفع تأمين الزي والتدريب 250 ريال لتأكيد الحجز.", "label": "scam", "dialect": "msa", "family": "job_deposit", "language": "ar", "id": "syn-test-00275"}
+{"text": "نسخة جديدة من التطبيق متوفرة, حملها من هنا refund-portal.example/login", "label": "suspicious", "dialect": "msa", "family": "app_update", "language": "ar", "id": "syn-test-00276"}
+{"text": "Your verification code is 209246. Never share it with anyone.", "label": "legitimate", "dialect": "en", "family": "en_legitimate", "language": "en", "id": "syn-test-00277"}
+{"text": "تذكير من هيئة المثال للخدمات: موعد تجديد الوثيقة بعد ثلاثين يوماً. يمكنك التجديد عبر التطبيق الرسمي أو زيارة أقرب فرع.", "label": "legitimate", "dialect": "msa", "family": "gov_reminder", "language": "ar", "id": "syn-test-00278"}
+{"text": "تعويض مالي مستحق لك من مكتب الجمارك الافتراضي، أكمل البيانات خلال 24 ساعة: bank-verify.example.", "label": "phishing", "dialect": "msa", "family": "tax_refund", "language": "ar", "id": "syn-test-00279"}
+{"text": "Your verification code is 472353. Never share it with anyone.", "label": "legitimate", "dialect": "en", "family": "en_legitimate", "language": "en", "id": "syn-test-00280"}
+{"text": "تنبيه: شغل من البيت ومرتب حلو، كلمنا واتس.", "label": "suspicious", "dialect": "egypt", "family": "job_offer", "language": "ar", "id": "syn-test-00281"}
+{"text": "السلام عليكم، مبروك تم اختيارك للعمل في الخارج، حول رسوم التأشيرة 500 جنيه اليوم.", "label": "scam", "dialect": "msa", "family": "job_deposit", "language": "ar", "id": "syn-test-00282"}
+{"text": "فرصة عمل جزئي بدخل ممتاز، أرسل سيرتك الذاتية إلى hr@jobs-fast.example", "label": "suspicious", "dialect": "msa", "family": "job_offer", "language": "ar", "id": "syn-test-00283"}
+{"text": "تم نقل اجتماع الفريق إلى يوم الخميس الساعة ١٠ في القاعة الثانية.", "label": "legitimate", "dialect": "msa", "family": "work_message", "language": "ar", "id": "syn-test-00284"}
+{"text": "مرحباً، لديك شحنة دولية بانتظار الرسوم. حول ٥٠ دينار وإلا سيتم إتلاف الشحنة.", "label": "scam", "dialect": "msa", "family": "customs_fee", "language": "ar", "id": "syn-test-00285"}
+{"text": "شغل من البيت ومرتب حلو، كلمنا واتس.", "label": "suspicious", "dialect": "egypt", "family": "job_offer", "language": "ar", "id": "syn-test-00286"}
+{"text": "فرصة عمل جزئي بدخل ممتاز، أرسل سيرتك الذاتية إلى hr@jobs-fast.example.", "label": "suspicious", "dialect": "msa", "family": "job_offer", "language": "ar", "id": "syn-test-00287"}
+{"text": "لديك شحنة دولية بانتظار الرسوم. حول ٥٠ جنيه وإلا سيتم إتلاف الشحنة.", "label": "scam", "dialect": "msa", "family": "customs_fee", "language": "ar", "id": "syn-test-00288"}
+{"text": "يا جماعة الاجتماع صار الساعة 10 بدل العشرة.", "label": "legitimate", "dialect": "levant", "family": "work_message", "language": "ar", "id": "syn-test-00289"}
+{"text": "يرجى مراجعة مسودة التقرير وإرسال ملاحظاتك قبل نهاية الأسبوع.", "label": "legitimate", "dialect": "msa", "family": "work_message", "language": "ar", "id": "syn-test-00290"}
+{"text": "كاين واحد بغا يدخل لحسابك، دخل كلمة السر ديالك هنا verify-now.test/verify?id=78466", "label": "phishing", "dialect": "maghreb", "family": "fake_login", "language": "ar", "id": "syn-test-00291"}
+{"text": "السلام عليكم، حدّث تطبيقك لتجنب توقف الخدمة: refund-portal.example/verify?id=134023", "label": "suspicious", "dialect": "msa", "family": "app_update", "language": "ar", "id": "syn-test-00292"}
+{"text": "حدّث تطبيقك لتجنب توقف الخدمة: secure-acct-check.example/verify?id=862363", "label": "suspicious", "dialect": "msa", "family": "app_update", "language": "ar", "id": "syn-test-00293"}
+{"text": "يرجى مراجعة مسودة التقرير وإرسال ملاحظاتك قبل نهاية الأسبوع.", "label": "legitimate", "dialect": "msa", "family": "work_message", "language": "ar", "id": "syn-test-00294"}
+{"text": "مرحباً، مطلوب موظفين للعمل من المنزل براتب 50 جنيه يومياً دون خبرة. تواصل معنا على واتساب !!", "label": "suspicious", "dialect": "msa", "family": "job_offer", "language": "ar", "id": "syn-test-00295"}
+{"text": "يا جماعة الاجتماع صار الساعة 7:30 بدل العشرة.", "label": "legitimate", "dialect": "levant", "family": "work_message", "language": "ar", "id": "syn-test-00296"}
+{"text": "يا جماعة الاجتماع صار الساعة التاسعة بدل العشرة.", "label": "legitimate", "dialect": "levant", "family": "work_message", "language": "ar", "id": "syn-test-00297"}
+{"text": "يا جماعة الاجتماع صار الساعة التاسعة بدل العشرة.", "label": "legitimate", "dialect": "levant", "family": "work_message", "language": "ar", "id": "syn-test-00298"}
+{"text": "كاين واحد بغا يدخل لحسابك، دخل كلمة السر ديالك هنا bank-verify.example/verify?id=258043", "label": "phishing", "dialect": "maghreb", "family": "fake_login", "language": "ar", "id": "syn-test-00299"}
+{"text": "لديك شحنة دولية بانتظار الرسوم. حول 1500 ريال وإلا سيتم إتلاف الشحنة !!", "label": "scam", "dialect": "msa", "family": "customs_fee", "language": "ar", "id": "syn-test-00300"}
+{"text": "مطلوب موظفين للعمل من المنزل براتب 120 درهم يومياً دون خبرة. تواصل معنا على واتساب.", "label": "suspicious", "dialect": "msa", "family": "job_offer", "language": "ar", "id": "syn-test-00301"}
+{"text": "حدّث تطبيقك لتجنب توقف الخدمة: bank-verify.example/verify?id=188566", "label": "suspicious", "dialect": "msa", "family": "app_update", "language": "ar", "id": "syn-test-00302"}
+{"text": "محاولة دخول غير معتادة إلى بريدك. تحقق من هويتك بإدخال كلمة المرور هنا: parcel-hold.test/login", "label": "phishing", "dialect": "msa", "family": "fake_login", "language": "ar", "id": "syn-test-00303"}
+{"text": "السلام عليكم، تم استلام طلبك رقم ٥١٦١٤٨ لدى هيئة المثال للخدمات وجاري معالجته.", "label": "legitimate", "dialect": "msa", "family": "gov_reminder", "language": "ar", "id": "syn-test-00304"}
+{"text": "تنبيه أمني: تم اختراق حسابك، غير كلمة المرور فوراً من خلال bank-verify.example/login", "label": "phishing", "dialect": "msa", "family": "fake_login", "language": "ar", "id": "syn-test-00305"}
+{"text": "فرصة عمل جزئي بدخل ممتاز، أرسل سيرتك الذاتية إلى hr@jobs-fast.example", "label": "suspicious", "dialect": "msa", "family": "job_offer", "language": "ar", "id": "syn-test-00306"}
+{"text": "يرجى مراجعة مسودة التقرير وإرسال ملاحظاتك قبل نهاية الأسبوع.", "label": "legitimate", "dialect": "msa", "family": "work_message", "language": "ar", "id": "syn-test-00307"}
+{"text": "محاولة دخول غير معتادة إلى بريدك. تحقق من هويتك بإدخال كلمة المرور هنا: gift-claim.test/login", "label": "phishing", "dialect": "msa", "family": "fake_login", "language": "ar", "id": "syn-test-00308"}
+{"text": "محاولة دخول غير معتادة إلى بريدك. تحقق من هويتك بإدخال كلمة المرور هنا: secure-acct-check.example/verify?id=79373", "label": "phishing", "dialect": "msa", "family": "fake_login", "language": "ar", "id": "syn-test-00309"}
+{"text": "مبروك تم اختيارك للعمل في الخارج، حول رسوم التأشيرة 1500 جنيه اليوم.", "label": "scam", "dialect": "msa", "family": "job_deposit", "language": "ar", "id": "syn-test-00310"}
+{"text": "السلام عليكم، مبروك تم اختيارك للعمل في الخارج، حول رسوم التأشيرة 1500 دينار اليوم.", "label": "scam", "dialect": "msa", "family": "job_deposit", "language": "ar", "id": "syn-test-00311"}
+{"text": "يرجى مراجعة مسودة التقرير وإرسال ملاحظاتك قبل نهاية الأسبوع.", "label": "legitimate", "dialect": "msa", "family": "work_message", "language": "ar", "id": "syn-test-00312"}
+{"text": "مبروك تم اختيارك للعمل في الخارج، حول رسوم التأشيرة 100000 درهم اليوم.", "label": "scam", "dialect": "msa", "family": "job_deposit", "language": "ar", "id": "syn-test-00313"}
+{"text": "حدّث تطبيقك لتجنب توقف الخدمة: verify-now.test/verify?id=٤٩٩٥٨٩", "label": "suspicious", "dialect": "msa", "family": "app_update", "language": "ar", "id": "syn-test-00314"}
+{"text": "مطلوب موظفين للعمل من المنزل براتب 250 ريال يومياً دون خبرة. تواصل معنا على واتساب ...", "label": "suspicious", "dialect": "msa", "family": "job_offer", "language": "ar", "id": "syn-test-00315"}
+{"text": "يا جماعة الاجتماع صار الساعة ١٠ بدل العشرة.", "label": "legitimate", "dialect": "levant", "family": "work_message", "language": "ar", "id": "syn-test-00316"}
+{"text": "تم قبولك في الوظيفة براتب 1500 جنيه. ادفع تأمين الزي والتدريب 1500 جنيه لتأكيد الحجز.", "label": "scam", "dialect": "msa", "family": "job_deposit", "language": "ar", "id": "syn-test-00317"}
+{"text": "تنبيه: تذكير من وزارة الخدمات التجريبية: موعد تجديد الوثيقة بعد ثلاثين يوماً. يمكنك التجديد عبر التطبيق الرسمي أو زيارة أقرب فرع !!", "label": "legitimate", "dialect": "msa", "family": "gov_reminder", "language": "ar", "id": "syn-test-00318"}
+{"text": "فرصة عمل جزئي بدخل ممتاز، أرسل سيرتك الذاتية إلى hr@jobs-fast.example", "label": "suspicious", "dialect": "msa", "family": "job_offer", "language": "ar", "id": "syn-test-00319"}
+{"text": "يرجى مراجعة مسودة التقرير وإرسال ملاحظاتك قبل نهاية الأسبوع.", "label": "legitimate", "dialect": "msa", "family": "work_message", "language": "ar", "id": "syn-test-00320"}
+{"text": "يا جماعة الاجتماع صار الساعة ١٠ بدل العشرة.", "label": "legitimate", "dialect": "levant", "family": "work_message", "language": "ar", "id": "syn-test-00321"}
+{"text": "طردك محتجز لدى هيئة المثال للخدمات, ادفع رسوم جمركية 75 درهم عبر حوالة لتحريره اليوم.", "label": "scam", "dialect": "msa", "family": "customs_fee", "language": "ar", "id": "syn-test-00322"}
+{"text": "فرصة عمل جزئي بدخل ممتاز، أرسل سيرتك الذاتية إلى hr@jobs-fast.example", "label": "suspicious", "dialect": "msa", "family": "job_offer", "language": "ar", "id": "syn-test-00323"}
+{"text": "تم قبولك في الوظيفة براتب 75 ريال. ادفع تأمين الزي والتدريب 75 ريال لتأكيد الحجز.", "label": "scam", "dialect": "msa", "family": "job_deposit", "language": "ar", "id": "syn-test-00324"}
+{"text": "لديك استرداد ضريبي بقيمة 75 جنيه من مكتب الجمارك الافتراضي. للمطالبة أدخل بياناتك هنا secure-acct-check.example/verify?id=926069", "label": "phishing", "dialect": "msa", "family": "tax_refund", "language": "ar", "id": "syn-test-00325"}
+{"text": "تم استلام طلبك رقم ٨٨٥٢٢٨ لدى هيئة المثال للخدمات وجاري معالجته.", "label": "legitimate", "dialect": "msa", "family": "gov_reminder", "language": "ar", "id": "syn-test-00326"}
+{"text": "حدّث تطبيقك لتجنب توقف الخدمة: login-update.invalid/login", "label": "suspicious", "dialect": "msa", "family": "app_update", "language": "ar", "id": "syn-test-00327"}
+{"text": "تذكير من هيئة المثال للخدمات: موعد تجديد الوثيقة بعد ثلاثين يوماً. يمكنك التجديد عبر التطبيق الرسمي أو زيارة أقرب فرع.", "label": "legitimate", "dialect": "msa", "family": "gov_reminder", "language": "ar", "id": "syn-test-00328"}
+{"text": "تعويض مالي مستحق لك من مكتب الجمارك الافتراضي، أكمل البيانات خلال ٢٤ ساعة: refund-portal.example/login", "label": "phishing", "dialect": "msa", "family": "tax_refund", "language": "ar", "id": "syn-test-00329"}
+{"text": "شغل من البيت ومرتب حلو، كلمنا واتس.", "label": "suspicious", "dialect": "egypt", "family": "job_offer", "language": "ar", "id": "syn-test-00330"}
+{"text": "مطلوب موظفين للعمل من المنزل براتب 3000 دينار يومياً دون خبرة. تواصل معنا على واتساب.", "label": "suspicious", "dialect": "msa", "family": "job_offer", "language": "ar", "id": "syn-test-00331"}
+{"text": "مبروك تم اختيارك للعمل في الخارج، حول رسوم التأشيرة ١٥٠٠ ريال اليوم.", "label": "scam", "dialect": "msa", "family": "job_deposit", "language": "ar", "id": "syn-test-00332"}
+{"text": "فرصة عمل جزئي بدخل ممتاز، أرسل سيرتك الذاتية إلى hr@jobs-fast.example", "label": "suspicious", "dialect": "msa", "family": "job_offer", "language": "ar", "id": "syn-test-00333"}
+{"text": "تم نقل اجتماع الفريق إلى يوم الثلاثاء الساعة ٧:٣٠ في القاعة الثانية.", "label": "legitimate", "dialect": "msa", "family": "work_message", "language": "ar", "id": "syn-test-00334"}
+{"text": "مطلوب موظفين للعمل من المنزل براتب 100000 ريال يومياً دون خبرة. تواصل معنا على واتساب.", "label": "suspicious", "dialect": "msa", "family": "job_offer", "language": "ar", "id": "syn-test-00335"}
+{"text": "السلام عليكم، شغل من البيت ومرتب حلو، كلمنا واتس.", "label": "suspicious", "dialect": "egypt", "family": "job_offer", "language": "ar", "id": "syn-test-00336"}
+{"text": "لديك شحنة دولية بانتظار الرسوم. حول 250 دينار وإلا سيتم إتلاف الشحنة.", "label": "scam", "dialect": "msa", "family": "customs_fee", "language": "ar", "id": "syn-test-00337"}
+{"text": "السلام عليكم، لديك شحنة دولية بانتظار الرسوم. حول 75 درهم وإلا سيتم إتلاف الشحنة.", "label": "scam", "dialect": "msa", "family": "customs_fee", "language": "ar", "id": "syn-test-00338"}
+{"text": "تنبيه أمني: تم اختراق حسابك، غير كلمة المرور فوراً من خلال bank-verify.example/login", "label": "phishing", "dialect": "msa", "family": "fake_login", "language": "ar", "id": "syn-test-00339"}
+{"text": "شغل من البيت ومرتب حلو، كلمنا واتس.", "label": "suspicious", "dialect": "egypt", "family": "job_offer", "language": "ar", "id": "syn-test-00340"}
+{"text": "مبروك تم اختيارك للعمل في الخارج، حول رسوم التأشيرة 75 جنيه اليوم.", "label": "scam", "dialect": "msa", "family": "job_deposit", "language": "ar", "id": "syn-test-00341"}
+{"text": "تم نقل اجتماع الفريق إلى يوم الإثنين الساعة 10 في القاعة الثانية.", "label": "legitimate", "dialect": "msa", "family": "work_message", "language": "ar", "id": "syn-test-00342"}
+{"text": "نسخة جديدة من التطبيق متوفرة, حملها من هنا login-update.invalid/verify?id=692066", "label": "suspicious", "dialect": "msa", "family": "app_update", "language": "ar", "id": "syn-test-00343"}
+{"text": "تم نقل اجتماع الفريق إلى يوم الخميس الساعة 10 في القاعة الثانية.", "label": "legitimate", "dialect": "msa", "family": "work_message", "language": "ar", "id": "syn-test-00344"}
+{"text": "يرجى مراجعة مسودة التقرير وإرسال ملاحظاتك قبل نهاية الأسبوع.", "label": "legitimate", "dialect": "msa", "family": "work_message", "language": "ar", "id": "syn-test-00345"}
+{"text": "تنبيه أمني: تم اختراق حسابك، غير كلمة المرور فوراً من خلال gift-claim.test/login", "label": "phishing", "dialect": "msa", "family": "fake_login", "language": "ar", "id": "syn-test-00346"}
+{"text": "تنبيه: تم نقل اجتماع الفريق إلى يوم الأحد الساعة الرابعة في القاعة الثانية.", "label": "legitimate", "dialect": "msa", "family": "work_message", "language": "ar", "id": "syn-test-00347"}
+{"text": "تنبيه: كاين واحد بغا يدخل لحسابك، دخل كلمة السر ديالك هنا login-update.invalid", "label": "phishing", "dialect": "maghreb", "family": "fake_login", "language": "ar", "id": "syn-test-00348"}
+{"text": "حدّث تطبيقك لتجنب توقف الخدمة: login-update.invalid/verify?id=٤٠٥٤٣٩", "label": "suspicious", "dialect": "msa", "family": "app_update", "language": "ar", "id": "syn-test-00349"}
+{"text": "مبروك تم اختيارك للعمل في الخارج، حول رسوم التأشيرة 500 ريال اليوم.", "label": "scam", "dialect": "msa", "family": "job_deposit", "language": "ar", "id": "syn-test-00350"}
+{"text": "شغل من البيت ومرتب حلو، كلمنا واتس.", "label": "suspicious", "dialect": "egypt", "family": "job_offer", "language": "ar", "id": "syn-test-00351"}
+{"text": "فرصة عمل جزئي بدخل ممتاز، أرسل سيرتك الذاتية إلى hr@jobs-fast.example", "label": "suspicious", "dialect": "msa", "family": "job_offer", "language": "ar", "id": "syn-test-00352"}
+{"text": "لديك شحنة دولية بانتظار الرسوم. حول 1500 ريال وإلا سيتم إتلاف الشحنة.", "label": "scam", "dialect": "msa", "family": "customs_fee", "language": "ar", "id": "syn-test-00353"}
+{"text": "كاين واحد بغا يدخل لحسابك, دخل كلمة السر ديالك هنا secure-acct-check.example", "label": "phishing", "dialect": "maghreb", "family": "fake_login", "language": "ar", "id": "syn-test-00354"}
+{"text": "تعويض مالي مستحق لك من مكتب الجمارك الافتراضي، أكمل البيانات خلال 24 ساعة: verify-now.test", "label": "phishing", "dialect": "msa", "family": "tax_refund", "language": "ar", "id": "syn-test-00355"}
+{"text": "شغل من البيت ومرتب حلو، كلمنا واتس.", "label": "suspicious", "dialect": "egypt", "family": "job_offer", "language": "ar", "id": "syn-test-00356"}
+{"text": "نسخة جديدة من التطبيق متوفرة، حملها من هنا login-update.invalid/login", "label": "suspicious", "dialect": "msa", "family": "app_update", "language": "ar", "id": "syn-test-00357"}
+{"text": "تنبيه: تم استلام طلبك رقم 517566 لدى مكتب الجمارك الافتراضي وجاري معالجته !!", "label": "legitimate", "dialect": "msa", "family": "gov_reminder", "language": "ar", "id": "syn-test-00358"}
+{"text": "مطلوب موظفين للعمل من المنزل براتب 75 ريال يومياً دون خبرة. تواصل معنا على واتساب.", "label": "suspicious", "dialect": "msa", "family": "job_offer", "language": "ar", "id": "syn-test-00359"}
+{"text": "لديك استرداد ضريبي بقيمة 3000 ريال من وزارة الخدمات التجريبية. للمطالبة أدخل بياناتك هنا gift-claim.test/verify?id=77386 !!", "label": "phishing", "dialect": "msa", "family": "tax_refund", "language": "ar", "id": "syn-test-00360"}
+{"text": "حدّث تطبيقك لتجنب توقف الخدمة: verify-now.test/verify?id=٩٤٧٤٩٨", "label": "suspicious", "dialect": "msa", "family": "app_update", "language": "ar", "id": "syn-test-00361"}
+{"text": "مبروك تم اختيارك للعمل في الخارج، حول رسوم التأشيرة ١٢٠ ريال اليوم.", "label": "scam", "dialect": "msa", "family": "job_deposit", "language": "ar", "id": "syn-test-00362"}
+{"text": "مطلوب موظفين للعمل من المنزل براتب 25000 ريال يومياً دون خبرة. تواصل معنا على واتساب.", "label": "suspicious", "dialect": "msa", "family": "job_offer", "language": "ar", "id": "syn-test-00363"}
+{"text": "تذكير من مكتب الجمارك الافتراضي: موعد تجديد الوثيقة بعد ثلاثين يوماً. يمكنك التجديد عبر التطبيق الرسمي أو زيارة أقرب فرع.", "label": "legitimate", "dialect": "msa", "family": "gov_reminder", "language": "ar", "id": "syn-test-00364"}
+{"text": "شغل من البيت ومرتب حلو, كلمنا واتس.", "label": "suspicious", "dialect": "egypt", "family": "job_offer", "language": "ar", "id": "syn-test-00365"}
+{"text": "لديك شحنة دولية بانتظار الرسوم. حول ٥٠٠ دينار وإلا سيتم إتلاف الشحنة.", "label": "scam", "dialect": "msa", "family": "customs_fee", "language": "ar", "id": "syn-test-00366"}
+{"text": "السلام عليكم، يرجى مراجعة مسودة التقرير وإرسال ملاحظاتك قبل نهاية الأسبوع.", "label": "legitimate", "dialect": "msa", "family": "work_message", "language": "ar", "id": "syn-test-00367"}
+{"text": "تنبيه: لديك شحنة دولية بانتظار الرسوم. حول 1500 درهم وإلا سيتم إتلاف الشحنة.", "label": "scam", "dialect": "msa", "family": "customs_fee", "language": "ar", "id": "syn-test-00368"}
+{"text": "حدّث تطبيقك لتجنب توقف الخدمة: login-update.invalid", "label": "suspicious", "dialect": "msa", "family": "app_update", "language": "ar", "id": "syn-test-00369"}
+{"text": "تذكير من مكتب الجمارك الافتراضي: موعد تجديد الوثيقة بعد ثلاثين يوماً. يمكنك التجديد عبر التطبيق الرسمي أو زيارة أقرب فرع.", "label": "legitimate", "dialect": "msa", "family": "gov_reminder", "language": "ar", "id": "syn-test-00370"}
+{"text": "تنبيه: طردك محتجز لدى وزارة الخدمات التجريبية، ادفع رسوم جمركية 3000 دينار عبر حوالة لتحريره اليوم.", "label": "scam", "dialect": "msa", "family": "customs_fee", "language": "ar", "id": "syn-test-00371"}
+{"text": "مرحباً، تم استلام طلبك رقم ٩٨٠٢١ لدى مكتب الجمارك الافتراضي وجاري معالجته.", "label": "legitimate", "dialect": "msa", "family": "gov_reminder", "language": "ar", "id": "syn-test-00372"}
+{"text": "لديك شحنة دولية بانتظار الرسوم. حول 120 درهم وإلا سيتم إتلاف الشحنة.", "label": "scam", "dialect": "msa", "family": "customs_fee", "language": "ar", "id": "syn-test-00373"}
+{"text": "فرصة عمل جزئي بدخل ممتاز، أرسل سيرتك الذاتية إلى hr@jobs-fast.example", "label": "suspicious", "dialect": "msa", "family": "job_offer", "language": "ar", "id": "syn-test-00374"}
+{"text": "تم قبولك في الوظيفة براتب ٢٥٠ ريال. ادفع تأمين الزي والتدريب ٢٥٠ ريال لتأكيد الحجز.", "label": "scam", "dialect": "msa", "family": "job_deposit", "language": "ar", "id": "syn-test-00375"}
+{"text": "تنبيه: تم نقل اجتماع الفريق إلى يوم الأحد الساعة 7:30 في القاعة الثانية.", "label": "legitimate", "dialect": "msa", "family": "work_message", "language": "ar", "id": "syn-test-00376"}
+{"text": "نسخة جديدة من التطبيق متوفرة، حملها من هنا login-update.invalid/login", "label": "suspicious", "dialect": "msa", "family": "app_update", "language": "ar", "id": "syn-test-00377"}
+{"text": "محاولة دخول غير معتادة إلى بريدك. تحقق من هويتك بإدخال كلمة المرور هنا: gift-claim.test/verify?id=479349.", "label": "phishing", "dialect": "msa", "family": "fake_login", "language": "ar", "id": "syn-test-00378"}
+{"text": "فرصة عمل جزئي بدخل ممتاز، أرسل سيرتك الذاتية إلى hr@jobs-fast.example", "label": "suspicious", "dialect": "msa", "family": "job_offer", "language": "ar", "id": "syn-test-00379"}
+{"text": "تذكير من وزارة الخدمات التجريبية: موعد تجديد الوثيقة بعد ثلاثين يوماً. يمكنك التجديد عبر التطبيق الرسمي أو زيارة أقرب فرع.", "label": "legitimate", "dialect": "msa", "family": "gov_reminder", "language": "ar", "id": "syn-test-00380"}
+{"text": "تنبيه: يرجى مراجعة مسودة التقرير وإرسال ملاحظاتك قبل نهاية الأسبوع.", "label": "legitimate", "dialect": "msa", "family": "work_message", "language": "ar", "id": "syn-test-00381"}
+{"text": "يا جماعة الاجتماع صار الساعة 10 بدل العشرة.", "label": "legitimate", "dialect": "levant", "family": "work_message", "language": "ar", "id": "syn-test-00382"}
+{"text": "Congratulations, you won 250 درهم! Pay a fee to claim your prize.", "label": "scam", "dialect": "en", "family": "en_scam", "language": "en", "id": "syn-test-00383"}
+{"text": "Your account will be suspended within 24 hours. Update your details at acct-review.invalid/verify?id=419766", "label": "phishing", "dialect": "en", "family": "en_phishing", "language": "en", "id": "syn-test-00384"}
+{"text": "حدّث تطبيقك لتجنب توقف الخدمة: login-update.invalid", "label": "suspicious", "dialect": "msa", "family": "app_update", "language": "ar", "id": "syn-test-00385"}
+{"text": "تنبيه: تعويض مالي مستحق لك من مكتب الجمارك الافتراضي، أكمل البيانات خلال ٢٤ ساعة: acct-review.invalid/login", "label": "phishing", "dialect": "msa", "family": "tax_refund", "language": "ar", "id": "syn-test-00386"}
+{"text": "تعويض مالي مستحق لك من مكتب الجمارك الافتراضي, أكمل البيانات خلال 24 ساعة: secure-acct-check.example/login", "label": "phishing", "dialect": "msa", "family": "tax_refund", "language": "ar", "id": "syn-test-00387"}
+{"text": "مرحباً، كاين واحد بغا يدخل لحسابك، دخل كلمة السر ديالك هنا gift-claim.test/verify?id=٧٦٢٥٩٦", "label": "phishing", "dialect": "maghreb", "family": "fake_login", "language": "ar", "id": "syn-test-00388"}
+{"text": "مطلوب موظفين للعمل من المنزل براتب 250 ريال يومياً دون خبرة. تواصل معنا على واتساب.", "label": "suspicious", "dialect": "msa", "family": "job_offer", "language": "ar", "id": "syn-test-00389"}
+{"text": "تنبيه أمني: تم اختراق حسابك، غير كلمة المرور فوراً من خلال acct-review.invalid/verify?id=807383", "label": "phishing", "dialect": "msa", "family": "fake_login", "language": "ar", "id": "syn-test-00390"}
+{"text": "طردك محتجز لدى وزارة الخدمات التجريبية، ادفع رسوم جمركية 500 درهم عبر حوالة لتحريره اليوم.", "label": "scam", "dialect": "msa", "family": "customs_fee", "language": "ar", "id": "syn-test-00391"}
+{"text": "مرحباً، تم قبولك في الوظيفة براتب 120 جنيه. ادفع تأمين الزي والتدريب 120 جنيه لتأكيد الحجز.", "label": "scam", "dialect": "msa", "family": "job_deposit", "language": "ar", "id": "syn-test-00392"}
+{"text": "مطلوب موظفين للعمل من المنزل براتب 25000 ريال يومياً دون خبرة. تواصل معنا على واتساب.", "label": "suspicious", "dialect": "msa", "family": "job_offer", "language": "ar", "id": "syn-test-00393"}
+{"text": "تنبيه: يا جماعة الاجتماع صار الساعة 10 بدل العشرة.", "label": "legitimate", "dialect": "levant", "family": "work_message", "language": "ar", "id": "syn-test-00394"}
+{"text": "تذكير من مكتب الجمارك الافتراضي: موعد تجديد الوثيقة بعد ثلاثين يوماً. يمكنك التجديد عبر التطبيق الرسمي أو زيارة أقرب فرع.", "label": "legitimate", "dialect": "msa", "family": "gov_reminder", "language": "ar", "id": "syn-test-00395"}
+{"text": "تعويض مالي مستحق لك من وزارة الخدمات التجريبية، أكمل البيانات خلال 24 ساعة: login-update.invalid/login", "label": "phishing", "dialect": "msa", "family": "tax_refund", "language": "ar", "id": "syn-test-00396"}
+{"text": "مرحباً، تم قبولك في الوظيفة براتب 50 دينار. ادفع تأمين الزي والتدريب 50 دينار لتأكيد الحجز.", "label": "scam", "dialect": "msa", "family": "job_deposit", "language": "ar", "id": "syn-test-00397"}
+{"text": "كاين واحد بغا يدخل لحسابك, دخل كلمة السر ديالك هنا secure-acct-check.example/verify?id=177473", "label": "phishing", "dialect": "maghreb", "family": "fake_login", "language": "ar", "id": "syn-test-00398"}
+{"text": "تنبيه: مبروك تم اختيارك للعمل في الخارج، حول رسوم التأشيرة 25000 جنيه اليوم.", "label": "scam", "dialect": "msa", "family": "job_deposit", "language": "ar", "id": "syn-test-00399"}
+{"text": "تم قبولك في الوظيفة براتب ١٢٠ دينار. ادفع تأمين الزي والتدريب ١٢٠ دينار لتأكيد الحجز.", "label": "scam", "dialect": "msa", "family": "job_deposit", "language": "ar", "id": "syn-test-00400"}
+{"text": "السلام عليكم، شغل من البيت ومرتب حلو، كلمنا واتس.", "label": "suspicious", "dialect": "egypt", "family": "job_offer", "language": "ar", "id": "syn-test-00401"}
+{"text": "Is this you in the photo? bank-verify.example/login", "label": "suspicious", "dialect": "en", "family": "en_suspicious", "language": "en", "id": "syn-test-00402"}
+{"text": "تم استلام طلبك رقم 822098 لدى هيئة المثال للخدمات وجاري معالجته.", "label": "legitimate", "dialect": "msa", "family": "gov_reminder", "language": "ar", "id": "syn-test-00403"}
+{"text": "مرحباً، تعويض مالي مستحق لك من هيئة المثال للخدمات، أكمل البيانات خلال ٢٤ ساعة: bank-verify.example/verify?id=٩٨٧٠٦", "label": "phishing", "dialect": "msa", "family": "tax_refund", "language": "ar", "id": "syn-test-00404"}
+{"text": "شغل من البيت ومرتب حلو، كلمنا واتس.", "label": "suspicious", "dialect": "egypt", "family": "job_offer", "language": "ar", "id": "syn-test-00405"}
+{"text": "السلام عليكم، تذكير من هيئة المثال للخدمات: موعد تجديد الوثيقة بعد ثلاثين يوماً. يمكنك التجديد عبر التطبيق الرسمي أو زيارة أقرب فرع.", "label": "legitimate", "dialect": "msa", "family": "gov_reminder", "language": "ar", "id": "syn-test-00406"}
+{"text": "مرحباً، فرصة عمل جزئي بدخل ممتاز، أرسل سيرتك الذاتية إلى hr@jobs-fast.example", "label": "suspicious", "dialect": "msa", "family": "job_offer", "language": "ar", "id": "syn-test-00407"}
+{"text": "فرصة عمل جزئي بدخل ممتاز، أرسل سيرتك الذاتية إلى hr@jobs-fast.example.", "label": "suspicious", "dialect": "msa", "family": "job_offer", "language": "ar", "id": "syn-test-00408"}
+{"text": "تم قبولك في الوظيفة براتب 25000 ريال. ادفع تأمين الزي والتدريب 25000 ريال لتأكيد الحجز.", "label": "scam", "dialect": "msa", "family": "job_deposit", "language": "ar", "id": "syn-test-00409"}
+{"text": "كاين واحد بغا يدخل لحسابك، دخل كلمة السر ديالك هنا secure-acct-check.example/verify?id=946577", "label": "phishing", "dialect": "maghreb", "family": "fake_login", "language": "ar", "id": "syn-test-00410"}
+{"text": "يا جماعة الاجتماع صار الساعة 7:30 بدل العشرة.", "label": "legitimate", "dialect": "levant", "family": "work_message", "language": "ar", "id": "syn-test-00411"}
+{"text": "حدّث تطبيقك لتجنب توقف الخدمة: bank-verify.example/login", "label": "suspicious", "dialect": "msa", "family": "app_update", "language": "ar", "id": "syn-test-00412"}
+{"text": "تم نقل اجتماع الفريق إلى يوم السبت الساعة التاسعة في القاعة الثانية.", "label": "legitimate", "dialect": "msa", "family": "work_message", "language": "ar", "id": "syn-test-00413"}
+{"text": "محاولة دخول غير معتادة إلى بريدك. تحقق من هويتك بإدخال كلمة المرور هنا: bank-verify.example/verify?id=٣٦٥٢٨٧", "label": "phishing", "dialect": "msa", "family": "fake_login", "language": "ar", "id": "syn-test-00414"}
+{"text": "لديك شحنة دولية بانتظار الرسوم. حول 1500 ريال وإلا سيتم إتلاف الشحنة.", "label": "scam", "dialect": "msa", "family": "customs_fee", "language": "ar", "id": "syn-test-00415"}
+{"text": "السلام عليكم، كاين واحد بغا يدخل لحسابك، دخل كلمة السر ديالك هنا login-update.invalid/verify?id=٣٧٠٠٤٢", "label": "phishing", "dialect": "maghreb", "family": "fake_login", "language": "ar", "id": "syn-test-00416"}
+{"text": "لديك شحنة دولية بانتظار الرسوم. حول 100000 ريال وإلا سيتم إتلاف الشحنة.", "label": "scam", "dialect": "msa", "family": "customs_fee", "language": "ar", "id": "syn-test-00417"}
+{"text": "تعويض مالي مستحق لك من مكتب الجمارك الافتراضي، أكمل البيانات خلال ٢٤ ساعة: parcel-hold.test/verify?id=٥٣٤٤٠٤", "label": "phishing", "dialect": "msa", "family": "tax_refund", "language": "ar", "id": "syn-test-00418"}
+{"text": "تعويض مالي مستحق لك من هيئة المثال للخدمات، أكمل البيانات خلال ٢٤ ساعة: acct-review.invalid/login", "label": "phishing", "dialect": "msa", "family": "tax_refund", "language": "ar", "id": "syn-test-00419"}
+{"text": "شغل من البيت ومرتب حلو، كلمنا واتس.", "label": "suspicious", "dialect": "egypt", "family": "job_offer", "language": "ar", "id": "syn-test-00420"}
+{"text": "كاين واحد بغا يدخل لحسابك، دخل كلمة السر ديالك هنا login-update.invalid", "label": "phishing", "dialect": "maghreb", "family": "fake_login", "language": "ar", "id": "syn-test-00421"}
+{"text": "مطلوب موظفين للعمل من المنزل براتب ٥٠٠ دينار يومياً دون خبرة. تواصل معنا على واتساب.", "label": "suspicious", "dialect": "msa", "family": "job_offer", "language": "ar", "id": "syn-test-00422"}
+{"text": "تم نقل اجتماع الفريق إلى يوم الأحد الساعة 10 في القاعة الثانية.", "label": "legitimate", "dialect": "msa", "family": "work_message", "language": "ar", "id": "syn-test-00423"}
+{"text": "مرحباً, فرصة عمل جزئي بدخل ممتاز, أرسل سيرتك الذاتية إلى hr@jobs-fast.example", "label": "suspicious", "dialect": "msa", "family": "job_offer", "language": "ar", "id": "syn-test-00424"}
+{"text": "مطلوب موظفين للعمل من المنزل براتب 1500 ريال يومياً دون خبرة. تواصل معنا على واتساب.", "label": "suspicious", "dialect": "msa", "family": "job_offer", "language": "ar", "id": "syn-test-00425"}
+{"text": "شغل من البيت ومرتب حلو، كلمنا واتس.", "label": "suspicious", "dialect": "egypt", "family": "job_offer", "language": "ar", "id": "syn-test-00426"}
+{"text": "كاين واحد بغا يدخل لحسابك، دخل كلمة السر ديالك هنا secure-acct-check.example/login", "label": "phishing", "dialect": "maghreb", "family": "fake_login", "language": "ar", "id": "syn-test-00427"}
+{"text": "نسخة جديدة من التطبيق متوفرة، حملها من هنا verify-now.test", "label": "suspicious", "dialect": "msa", "family": "app_update", "language": "ar", "id": "syn-test-00428"}
+{"text": "تذكير من مكتب الجمارك الافتراضي: موعد تجديد الوثيقة بعد ثلاثين يوماً. يمكنك التجديد عبر التطبيق الرسمي أو زيارة أقرب فرع.", "label": "legitimate", "dialect": "msa", "family": "gov_reminder", "language": "ar", "id": "syn-test-00429"}
+{"text": "تذكير من وزارة الخدمات التجريبية: موعد تجديد الوثيقة بعد ثلاثين يوماً. يمكنك التجديد عبر التطبيق الرسمي أو زيارة أقرب فرع.", "label": "legitimate", "dialect": "msa", "family": "gov_reminder", "language": "ar", "id": "syn-test-00430"}
+{"text": "مبروك تم اختيارك للعمل في الخارج، حول رسوم التأشيرة 120 ريال اليوم.", "label": "scam", "dialect": "msa", "family": "job_deposit", "language": "ar", "id": "syn-test-00431"}
+{"text": "تعويض مالي مستحق لك من وزارة الخدمات التجريبية، أكمل البيانات خلال 24 ساعة: bank-verify.example/verify?id=805258", "label": "phishing", "dialect": "msa", "family": "tax_refund", "language": "ar", "id": "syn-test-00432"}
+{"text": "طردك محتجز لدى مكتب الجمارك الافتراضي، ادفع رسوم جمركية 500 درهم عبر حوالة لتحريره اليوم ...", "label": "scam", "dialect": "msa", "family": "customs_fee", "language": "ar", "id": "syn-test-00433"}
+{"text": "تم قبولك في الوظيفة براتب 500 ريال. ادفع تأمين الزي والتدريب 500 ريال لتأكيد الحجز.", "label": "scam", "dialect": "msa", "family": "job_deposit", "language": "ar", "id": "syn-test-00434"}
+{"text": "تعويض مالي مستحق لك من مكتب الجمارك الافتراضي، أكمل البيانات خلال 24 ساعة: verify-now.test/login", "label": "phishing", "dialect": "msa", "family": "tax_refund", "language": "ar", "id": "syn-test-00435"}
+{"text": "نسخة جديدة من التطبيق متوفرة, حملها من هنا acct-review.invalid", "label": "suspicious", "dialect": "msa", "family": "app_update", "language": "ar", "id": "syn-test-00436"}
+{"text": "تم استلام طلبك رقم ٨٢٤٨٠٤ لدى وزارة الخدمات التجريبية وجاري معالجته.", "label": "legitimate", "dialect": "msa", "family": "gov_reminder", "language": "ar", "id": "syn-test-00437"}
+{"text": "يا جماعة الاجتماع صار الساعة 10 بدل العشرة.", "label": "legitimate", "dialect": "levant", "family": "work_message", "language": "ar", "id": "syn-test-00438"}
+{"text": "السلام عليكم، حدّث تطبيقك لتجنب توقف الخدمة: secure-acct-check.example", "label": "suspicious", "dialect": "msa", "family": "app_update", "language": "ar", "id": "syn-test-00439"}
+{"text": "طردك محتجز لدى مكتب الجمارك الافتراضي، ادفع رسوم جمركية 120 درهم عبر حوالة لتحريره اليوم.", "label": "scam", "dialect": "msa", "family": "customs_fee", "language": "ar", "id": "syn-test-00440"}
+{"text": "مرحباً، تم استلام طلبك رقم 654561 لدى مكتب الجمارك الافتراضي وجاري معالجته.", "label": "legitimate", "dialect": "msa", "family": "gov_reminder", "language": "ar", "id": "syn-test-00441"}
+{"text": "تم استلام طلبك رقم ٧٢٦٩٥٣ لدى هيئة المثال للخدمات وجاري معالجته.", "label": "legitimate", "dialect": "msa", "family": "gov_reminder", "language": "ar", "id": "syn-test-00442"}
+{"text": "يا جماعة الاجتماع صار الساعة ١٠ بدل العشرة.", "label": "legitimate", "dialect": "levant", "family": "work_message", "language": "ar", "id": "syn-test-00443"}
+{"text": "حدّث تطبيقك لتجنب توقف الخدمة: acct-review.invalid/login", "label": "suspicious", "dialect": "msa", "family": "app_update", "language": "ar", "id": "syn-test-00444"}
+{"text": "فرصة عمل جزئي بدخل ممتاز، أرسل سيرتك الذاتية إلى hr@jobs-fast.example", "label": "suspicious", "dialect": "msa", "family": "job_offer", "language": "ar", "id": "syn-test-00445"}
+{"text": "تذكير من هيئة المثال للخدمات: موعد تجديد الوثيقة بعد ثلاثين يوماً. يمكنك التجديد عبر التطبيق الرسمي أو زيارة أقرب فرع.", "label": "legitimate", "dialect": "msa", "family": "gov_reminder", "language": "ar", "id": "syn-test-00446"}
+{"text": "تم استلام طلبك رقم ٥٣٧٦٧٨ لدى هيئة المثال للخدمات وجاري معالجته.", "label": "legitimate", "dialect": "msa", "family": "gov_reminder", "language": "ar", "id": "syn-test-00447"}
+{"text": "تنبيه: تم نقل اجتماع الفريق إلى يوم الإثنين الساعة التاسعة في القاعة الثانية.", "label": "legitimate", "dialect": "msa", "family": "work_message", "language": "ar", "id": "syn-test-00448"}
+{"text": "مبروك تم اختيارك للعمل في الخارج، حول رسوم التأشيرة 100000 دينار اليوم.", "label": "scam", "dialect": "msa", "family": "job_deposit", "language": "ar", "id": "syn-test-00449"}
+{"text": "لديك استرداد ضريبي بقيمة 1500 درهم من وزارة الخدمات التجريبية. للمطالبة أدخل بياناتك هنا secure-acct-check.example/verify?id=377265", "label": "phishing", "dialect": "msa", "family": "tax_refund", "language": "ar", "id": "syn-test-00450"}
+{"text": "تعويض مالي مستحق لك من وزارة الخدمات التجريبية، أكمل البيانات خلال 24 ساعة: verify-now.test", "label": "phishing", "dialect": "msa", "family": "tax_refund", "language": "ar", "id": "syn-test-00451"}
+{"text": "تم نقل اجتماع الفريق إلى يوم الأحد الساعة الرابعة في القاعة الثانية.", "label": "legitimate", "dialect": "msa", "family": "work_message", "language": "ar", "id": "syn-test-00452"}
+{"text": "تعويض مالي مستحق لك من مكتب الجمارك الافتراضي، أكمل البيانات خلال ٢٤ ساعة: parcel-hold.test/verify?id=٧١٢٣٤٠", "label": "phishing", "dialect": "msa", "family": "tax_refund", "language": "ar", "id": "syn-test-00453"}
+{"text": "تم نقل اجتماع الفريق إلى يوم الإثنين الساعة التاسعة في القاعة الثانية.", "label": "legitimate", "dialect": "msa", "family": "work_message", "language": "ar", "id": "syn-test-00454"}
+{"text": "يا جماعة الاجتماع صار الساعة التاسعة بدل العشرة !!", "label": "legitimate", "dialect": "levant", "family": "work_message", "language": "ar", "id": "syn-test-00455"}
+{"text": "محاولة دخول غير معتادة إلى بريدك. تحقق من هويتك بإدخال كلمة المرور هنا: parcel-hold.test/login", "label": "phishing", "dialect": "msa", "family": "fake_login", "language": "ar", "id": "syn-test-00456"}
+{"text": "مطلوب موظفين للعمل من المنزل براتب 3000 ريال يومياً دون خبرة. تواصل معنا على واتساب.", "label": "suspicious", "dialect": "msa", "family": "job_offer", "language": "ar", "id": "syn-test-00457"}
+{"text": "السلام عليكم، فرصة عمل جزئي بدخل ممتاز، أرسل سيرتك الذاتية إلى hr@jobs-fast.example", "label": "suspicious", "dialect": "msa", "family": "job_offer", "language": "ar", "id": "syn-test-00458"}
+{"text": "فرصة عمل جزئي بدخل ممتاز، أرسل سيرتك الذاتية إلى hr@jobs-fast.example !!", "label": "suspicious", "dialect": "msa", "family": "job_offer", "language": "ar", "id": "syn-test-00459"}
+{"text": "السلام عليكم، مبروك تم اختيارك للعمل في الخارج، حول رسوم التأشيرة ٢٥٠ ريال اليوم.", "label": "scam", "dialect": "msa", "family": "job_deposit", "language": "ar", "id": "syn-test-00460"}
+{"text": "تنبيه: يا جماعة الاجتماع صار الساعة التاسعة بدل العشرة.", "label": "legitimate", "dialect": "levant", "family": "work_message", "language": "ar", "id": "syn-test-00461"}
+{"text": "طردك محتجز لدى هيئة المثال للخدمات، ادفع رسوم جمركية ٥٠٠ ريال عبر حوالة لتحريره اليوم.", "label": "scam", "dialect": "msa", "family": "customs_fee", "language": "ar", "id": "syn-test-00462"}
+{"text": "حدّث تطبيقك لتجنب توقف الخدمة: bank-verify.example/login", "label": "suspicious", "dialect": "msa", "family": "app_update", "language": "ar", "id": "syn-test-00463"}
+{"text": "مرحباً, مبروك تم اختيارك للعمل في الخارج, حول رسوم التأشيرة 25000 دينار اليوم.", "label": "scam", "dialect": "msa", "family": "job_deposit", "language": "ar", "id": "syn-test-00464"}
+{"text": "تم نقل اجتماع الفريق إلى يوم الخميس الساعة التاسعة في القاعة الثانية.", "label": "legitimate", "dialect": "msa", "family": "work_message", "language": "ar", "id": "syn-test-00465"}
+{"text": "تم قبولك في الوظيفة براتب ١٥٠٠ دينار. ادفع تأمين الزي والتدريب ١٥٠٠ دينار لتأكيد الحجز.", "label": "scam", "dialect": "msa", "family": "job_deposit", "language": "ar", "id": "syn-test-00466"}
+{"text": "تعويض مالي مستحق لك من وزارة الخدمات التجريبية، أكمل البيانات خلال 24 ساعة: login-update.invalid/verify?id=57447 ...", "label": "phishing", "dialect": "msa", "family": "tax_refund", "language": "ar", "id": "syn-test-00467"}
+{"text": "حدّث تطبيقك لتجنب توقف الخدمة: acct-review.invalid/login", "label": "suspicious", "dialect": "msa", "family": "app_update", "language": "ar", "id": "syn-test-00468"}
+{"text": "نسخة جديدة من التطبيق متوفرة، حملها من هنا login-update.invalid/verify?id=177038", "label": "suspicious", "dialect": "msa", "family": "app_update", "language": "ar", "id": "syn-test-00469"}
+{"text": "يرجى مراجعة مسودة التقرير وإرسال ملاحظاتك قبل نهاية الأسبوع ...", "label": "legitimate", "dialect": "msa", "family": "work_message", "language": "ar", "id": "syn-test-00470"}
+{"text": "تم نقل اجتماع الفريق إلى يوم الإثنين الساعة 10 في القاعة الثانية !!", "label": "legitimate", "dialect": "msa", "family": "work_message", "language": "ar", "id": "syn-test-00471"}
+{"text": "نسخة جديدة من التطبيق متوفرة، حملها من هنا refund-portal.example/login", "label": "suspicious", "dialect": "msa", "family": "app_update", "language": "ar", "id": "syn-test-00472"}
+{"text": "طردك محتجز لدى وزارة الخدمات التجريبية, ادفع رسوم جمركية 25000 ريال عبر حوالة لتحريره اليوم !!", "label": "scam", "dialect": "msa", "family": "customs_fee", "language": "ar", "id": "syn-test-00473"}
+{"text": "مطلوب موظفين للعمل من المنزل براتب 250 ريال يومياً دون خبرة. تواصل معنا على واتساب.", "label": "suspicious", "dialect": "msa", "family": "job_offer", "language": "ar", "id": "syn-test-00474"}
+{"text": "محاولة دخول غير معتادة إلى بريدك. تحقق من هويتك بإدخال كلمة المرور هنا: login-update.invalid/verify?id=٦٩٩٩٩٥", "label": "phishing", "dialect": "msa", "family": "fake_login", "language": "ar", "id": "syn-test-00475"}
+{"text": "نسخة جديدة من التطبيق متوفرة, حملها من هنا acct-review.invalid.", "label": "suspicious", "dialect": "msa", "family": "app_update", "language": "ar", "id": "syn-test-00476"}
+{"text": "مبروك تم اختيارك للعمل في الخارج, حول رسوم التأشيرة 50 درهم اليوم.", "label": "scam", "dialect": "msa", "family": "job_deposit", "language": "ar", "id": "syn-test-00477"}
+{"text": "مرحباً، يرجى مراجعة مسودة التقرير وإرسال ملاحظاتك قبل نهاية الأسبوع ...", "label": "legitimate", "dialect": "msa", "family": "work_message", "language": "ar", "id": "syn-test-00478"}
+{"text": "تنبيه أمني: تم اختراق حسابك، غير كلمة المرور فوراً من خلال login-update.invalid/login", "label": "phishing", "dialect": "msa", "family": "fake_login", "language": "ar", "id": "syn-test-00479"}
+{"text": "لديك شحنة دولية بانتظار الرسوم. حول 50 ريال وإلا سيتم إتلاف الشحنة.", "label": "scam", "dialect": "msa", "family": "customs_fee", "language": "ar", "id": "syn-test-00480"}
+{"text": "كاين واحد بغا يدخل لحسابك، دخل كلمة السر ديالك هنا acct-review.invalid/verify?id=٦٥٩٠٩٢", "label": "phishing", "dialect": "maghreb", "family": "fake_login", "language": "ar", "id": "syn-test-00481"}
+{"text": "محاولة دخول غير معتادة إلى بريدك. تحقق من هويتك بإدخال كلمة المرور هنا: verify-now.test", "label": "phishing", "dialect": "msa", "family": "fake_login", "language": "ar", "id": "syn-test-00482"}
+{"text": "لديك شحنة دولية بانتظار الرسوم. حول 1500 جنيه وإلا سيتم إتلاف الشحنة.", "label": "scam", "dialect": "msa", "family": "customs_fee", "language": "ar", "id": "syn-test-00483"}
+{"text": "طردك محتجز لدى مكتب الجمارك الافتراضي، ادفع رسوم جمركية ٧٥ درهم عبر حوالة لتحريره اليوم.", "label": "scam", "dialect": "msa", "family": "customs_fee", "language": "ar", "id": "syn-test-00484"}
+{"text": "تنبيه أمني: تم اختراق حسابك، غير كلمة المرور فوراً من خلال bank-verify.example/login", "label": "phishing", "dialect": "msa", "family": "fake_login", "language": "ar", "id": "syn-test-00485"}
+{"text": "نسخة جديدة من التطبيق متوفرة، حملها من هنا acct-review.invalid/login", "label": "suspicious", "dialect": "msa", "family": "app_update", "language": "ar", "id": "syn-test-00486"}
+{"text": "Your account will be suspended within 24 hours. Update your details at gift-claim.test", "label": "phishing", "dialect": "en", "family": "en_phishing", "language": "en", "id": "syn-test-00487"}
+{"text": "تعويض مالي مستحق لك من هيئة المثال للخدمات، أكمل البيانات خلال 24 ساعة: bank-verify.example/login", "label": "phishing", "dialect": "msa", "family": "tax_refund", "language": "ar", "id": "syn-test-00488"}
+{"text": "محاولة دخول غير معتادة إلى بريدك. تحقق من هويتك بإدخال كلمة المرور هنا: refund-portal.example/login", "label": "phishing", "dialect": "msa", "family": "fake_login", "language": "ar", "id": "syn-test-00489"}
+{"text": "محاولة دخول غير معتادة إلى بريدك. تحقق من هويتك بإدخال كلمة المرور هنا: parcel-hold.test/login", "label": "phishing", "dialect": "msa", "family": "fake_login", "language": "ar", "id": "syn-test-00490"}
+{"text": "محاولة دخول غير معتادة إلى بريدك. تحقق من هويتك بإدخال كلمة المرور هنا: secure-acct-check.example", "label": "phishing", "dialect": "msa", "family": "fake_login", "language": "ar", "id": "syn-test-00491"}
+{"text": "لديك شحنة دولية بانتظار الرسوم. حول 500 دينار وإلا سيتم إتلاف الشحنة.", "label": "scam", "dialect": "msa", "family": "customs_fee", "language": "ar", "id": "syn-test-00492"}
+{"text": "طردك محتجز لدى هيئة المثال للخدمات، ادفع رسوم جمركية 25000 ريال عبر حوالة لتحريره اليوم.", "label": "scam", "dialect": "msa", "family": "customs_fee", "language": "ar", "id": "syn-test-00493"}
+{"text": "تم قبولك في الوظيفة براتب 3000 جنيه. ادفع تأمين الزي والتدريب 3000 جنيه لتأكيد الحجز.", "label": "scam", "dialect": "msa", "family": "job_deposit", "language": "ar", "id": "syn-test-00494"}
+{"text": "مرحباً، محاولة دخول غير معتادة إلى بريدك. تحقق من هويتك بإدخال كلمة المرور هنا: parcel-hold.test", "label": "phishing", "dialect": "msa", "family": "fake_login", "language": "ar", "id": "syn-test-00495"}
+{"text": "تم استلام طلبك رقم 780709 لدى هيئة المثال للخدمات وجاري معالجته ...", "label": "legitimate", "dialect": "msa", "family": "gov_reminder", "language": "ar", "id": "syn-test-00496"}
+{"text": "محاولة دخول غير معتادة إلى بريدك. تحقق من هويتك بإدخال كلمة المرور هنا: verify-now.test/verify?id=570668", "label": "phishing", "dialect": "msa", "family": "fake_login", "language": "ar", "id": "syn-test-00497"}
+{"text": "Congratulations, you won 1500 جنيه! Pay a fee to claim your prize.", "label": "scam", "dialect": "en", "family": "en_scam", "language": "en", "id": "syn-test-00498"}
+{"text": "حدّث تطبيقك لتجنب توقف الخدمة: parcel-hold.test/login", "label": "suspicious", "dialect": "msa", "family": "app_update", "language": "ar", "id": "syn-test-00499"}
+{"text": "لديك استرداد ضريبي بقيمة ٥٠٠ جنيه من هيئة المثال للخدمات. للمطالبة أدخل بياناتك هنا gift-claim.test/login", "label": "phishing", "dialect": "msa", "family": "tax_refund", "language": "ar", "id": "syn-test-00500"}
+{"text": "مطلوب موظفين للعمل من المنزل براتب 120 درهم يومياً دون خبرة. تواصل معنا على واتساب.", "label": "suspicious", "dialect": "msa", "family": "job_offer", "language": "ar", "id": "syn-test-00501"}
+{"text": "محاولة دخول غير معتادة إلى بريدك. تحقق من هويتك بإدخال كلمة المرور هنا: bank-verify.example/login", "label": "phishing", "dialect": "msa", "family": "fake_login", "language": "ar", "id": "syn-test-00502"}
+{"text": "Your verification code is 102919. Never share it with anyone.", "label": "legitimate", "dialect": "en", "family": "en_legitimate", "language": "en", "id": "syn-test-00503"}
+{"text": "يرجى مراجعة مسودة التقرير وإرسال ملاحظاتك قبل نهاية الأسبوع.", "label": "legitimate", "dialect": "msa", "family": "work_message", "language": "ar", "id": "syn-test-00504"}
+{"text": "شغل من البيت ومرتب حلو, كلمنا واتس.", "label": "suspicious", "dialect": "egypt", "family": "job_offer", "language": "ar", "id": "syn-test-00505"}
+{"text": "تم نقل اجتماع الفريق إلى يوم السبت الساعة الرابعة في القاعة الثانية.", "label": "legitimate", "dialect": "msa", "family": "work_message", "language": "ar", "id": "syn-test-00506"}
+{"text": "لديك استرداد ضريبي بقيمة 250 دينار من هيئة المثال للخدمات. للمطالبة أدخل بياناتك هنا gift-claim.test", "label": "phishing", "dialect": "msa", "family": "tax_refund", "language": "ar", "id": "syn-test-00507"}
+{"text": "تم استلام طلبك رقم 884154 لدى وزارة الخدمات التجريبية وجاري معالجته.", "label": "legitimate", "dialect": "msa", "family": "gov_reminder", "language": "ar", "id": "syn-test-00508"}
+{"text": "مبروك تم اختيارك للعمل في الخارج، حول رسوم التأشيرة 75 دينار اليوم.", "label": "scam", "dialect": "msa", "family": "job_deposit", "language": "ar", "id": "syn-test-00509"}
+{"text": "مرحباً، لديك استرداد ضريبي بقيمة ٥٠٠ جنيه من مكتب الجمارك الافتراضي. للمطالبة أدخل بياناتك هنا verify-now.test/verify?id=٥٦١٦٠٠", "label": "phishing", "dialect": "msa", "family": "tax_refund", "language": "ar", "id": "syn-test-00510"}
+{"text": "تنبيه: نسخة جديدة من التطبيق متوفرة، حملها من هنا login-update.invalid/login", "label": "suspicious", "dialect": "msa", "family": "app_update", "language": "ar", "id": "syn-test-00511"}
+{"text": "Reminder: your appointment is on الثلاثاء at 7:30.", "label": "legitimate", "dialect": "en", "family": "en_legitimate", "language": "en", "id": "syn-test-00512"}
+{"text": "مرحباً، تم استلام طلبك رقم ١٧٥٩٥٧ لدى مكتب الجمارك الافتراضي وجاري معالجته.", "label": "legitimate", "dialect": "msa", "family": "gov_reminder", "language": "ar", "id": "syn-test-00513"}

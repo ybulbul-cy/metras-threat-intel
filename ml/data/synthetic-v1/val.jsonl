@@ -1,0 +1,228 @@
+{"text": "تمت الموافقة على قرض بقيمة 120 جنيه دون ضمانات، ادفع رسوم فتح الملف 120 جنيه مقدماً.", "label": "scam", "dialect": "msa", "family": "advance_fee_loan", "language": "ar", "id": "syn-val-00000"}
+{"text": "شكراً لتسوقك من سوق الواحة التجريبي. نقاط الولاء في حسابك: ٣٢٠ نقطة.", "label": "legitimate", "dialect": "msa", "family": "store_promo", "language": "ar", "id": "syn-val-00001"}
+{"text": "Is this you in the photo? parcel-hold.test/login", "label": "suspicious", "dialect": "en", "family": "en_suspicious", "language": "en", "id": "syn-val-00002"}
+{"text": "مرحباً، مطلوب تحديث بيانات البطاقة لتجنب تجميد الحساب: acct-review.invalid", "label": "phishing", "dialect": "msa", "family": "card_update", "language": "ar", "id": "syn-val-00003"}
+{"text": "تخفيضات نهاية الموسم في مكتبة المثال تبدأ يوم الأحد. زورونا في فرع دبي ...", "label": "legitimate", "dialect": "msa", "family": "store_promo", "language": "ar", "id": "syn-val-00004"}
+{"text": "تمت الموافقة على قرض بقيمة 500 ريال دون ضمانات، ادفع رسوم فتح الملف 500 ريال مقدماً.", "label": "scam", "dialect": "msa", "family": "advance_fee_loan", "language": "ar", "id": "syn-val-00005"}
+{"text": "مطلوب تحديث بيانات البطاقة لتجنب تجميد الحساب: login-update.invalid", "label": "phishing", "dialect": "msa", "family": "card_update", "language": "ar", "id": "syn-val-00006"}
+{"text": "مطلوب تحديث بيانات البطاقة لتجنب تجميد الحساب: bank-verify.example/login", "label": "phishing", "dialect": "msa", "family": "card_update", "language": "ar", "id": "syn-val-00007"}
+{"text": "تمت الموافقة على قرض بقيمة ٧٥ ريال دون ضمانات، ادفع رسوم فتح الملف ٧٥ ريال مقدماً.", "label": "scam", "dialect": "msa", "family": "advance_fee_loan", "language": "ar", "id": "syn-val-00008"}
+{"text": "عبي الاستبيان وخذ هدية bank-verify.example/login", "label": "suspicious", "dialect": "gulf", "family": "survey_reward", "language": "ar", "id": "syn-val-00009"}
+{"text": "انتهت صلاحية بطاقتك, أدخل رقم البطاقة و CVV لتجديدها عبر acct-review.invalid/login", "label": "phishing", "dialect": "msa", "family": "card_update", "language": "ar", "id": "syn-val-00010"}
+{"text": "عبي الاستبيان وخذ هدية gift-claim.test/login", "label": "suspicious", "dialect": "gulf", "family": "survey_reward", "language": "ar", "id": "syn-val-00011"}
+{"text": "مطلوب تحديث بيانات البطاقة لتجنب تجميد الحساب: login-update.invalid/login", "label": "phishing", "dialect": "msa", "family": "card_update", "language": "ar", "id": "syn-val-00012"}
+{"text": "عبي الاستبيان وخذ هدية parcel-hold.test/login", "label": "suspicious", "dialect": "gulf", "family": "survey_reward", "language": "ar", "id": "syn-val-00013"}
+{"text": "قرض فوري بدون كفيل، فقط حول رسوم التأمين واستلم المبلغ خلال ساعة.", "label": "scam", "dialect": "msa", "family": "advance_fee_loan", "language": "ar", "id": "syn-val-00014"}
+{"text": "أجب على استبيان قصير واحصل على مكافأة 1500 جنيه: refund-portal.example/verify?id=923400", "label": "suspicious", "dialect": "msa", "family": "survey_reward", "language": "ar", "id": "syn-val-00015"}
+{"text": "تخفيضات نهاية الموسم في سوق الواحة التجريبي تبدأ يوم الخميس. زورونا في فرع الدوحة.", "label": "legitimate", "dialect": "msa", "family": "store_promo", "language": "ar", "id": "syn-val-00016"}
+{"text": "شكراً لتسوقك من مكتبة المثال. نقاط الولاء في حسابك: 320 نقطة.", "label": "legitimate", "dialect": "msa", "family": "store_promo", "language": "ar", "id": "syn-val-00017"}
+{"text": "Is this you in the photo? login-update.invalid/verify?id=879115", "label": "suspicious", "dialect": "en", "family": "en_suspicious", "language": "en", "id": "syn-val-00018"}
+{"text": "السلام عليكم، مطلوب تحديث بيانات البطاقة لتجنب تجميد الحساب: refund-portal.example/verify?id=954193", "label": "phishing", "dialect": "msa", "family": "card_update", "language": "ar", "id": "syn-val-00019"}
+{"text": "قرض فوري بدون كفيل، فقط حول رسوم التأمين واستلم المبلغ خلال ساعة.", "label": "scam", "dialect": "msa", "family": "advance_fee_loan", "language": "ar", "id": "syn-val-00020"}
+{"text": "مطلوب تحديث بيانات البطاقة لتجنب تجميد الحساب: secure-acct-check.example/verify?id=٤٥٥٥١٧.", "label": "phishing", "dialect": "msa", "family": "card_update", "language": "ar", "id": "syn-val-00021"}
+{"text": "Your verification code is 716308. Never share it with anyone.", "label": "legitimate", "dialect": "en", "family": "en_legitimate", "language": "en", "id": "syn-val-00022"}
+{"text": "تنبيه: قرض فوري بدون كفيل، فقط حول رسوم التأمين واستلم المبلغ خلال ساعة.", "label": "scam", "dialect": "msa", "family": "advance_fee_loan", "language": "ar", "id": "syn-val-00023"}
+{"text": "عبي الاستبيان وخذ هدية login-update.invalid/login", "label": "suspicious", "dialect": "gulf", "family": "survey_reward", "language": "ar", "id": "syn-val-00024"}
+{"text": "عبي الاستبيان وخذ هدية acct-review.invalid/login ...", "label": "suspicious", "dialect": "gulf", "family": "survey_reward", "language": "ar", "id": "syn-val-00025"}
+{"text": "شكراً لتسوقك من مكتبة المثال. نقاط الولاء في حسابك: 320 نقطة.", "label": "legitimate", "dialect": "msa", "family": "store_promo", "language": "ar", "id": "syn-val-00026"}
+{"text": "قرض فوري بدون كفيل، فقط حول رسوم التأمين واستلم المبلغ خلال ساعة.", "label": "scam", "dialect": "msa", "family": "advance_fee_loan", "language": "ar", "id": "syn-val-00027"}
+{"text": "انتهت صلاحية بطاقتك, أدخل رقم البطاقة و CVV لتجديدها عبر refund-portal.example/login", "label": "phishing", "dialect": "msa", "family": "card_update", "language": "ar", "id": "syn-val-00028"}
+{"text": "شكراً لتسوقك من مكتبة المثال. نقاط الولاء في حسابك: 320 نقطة.", "label": "legitimate", "dialect": "msa", "family": "store_promo", "language": "ar", "id": "syn-val-00029"}
+{"text": "السلام عليكم، أجب على استبيان قصير واحصل على مكافأة 500 ريال: acct-review.invalid/verify?id=436210", "label": "suspicious", "dialect": "msa", "family": "survey_reward", "language": "ar", "id": "syn-val-00030"}
+{"text": "مطلوب تحديث بيانات البطاقة لتجنب تجميد الحساب: acct-review.invalid", "label": "phishing", "dialect": "msa", "family": "card_update", "language": "ar", "id": "syn-val-00031"}
+{"text": "مطلوب تحديث بيانات البطاقة لتجنب تجميد الحساب: bank-verify.example/verify?id=614814", "label": "phishing", "dialect": "msa", "family": "card_update", "language": "ar", "id": "syn-val-00032"}
+{"text": "قرض فوري بدون كفيل, فقط حول رسوم التأمين واستلم المبلغ خلال ساعة.", "label": "scam", "dialect": "msa", "family": "advance_fee_loan", "language": "ar", "id": "syn-val-00033"}
+{"text": "Your verification code is 76057. Never share it with anyone.", "label": "legitimate", "dialect": "en", "family": "en_legitimate", "language": "en", "id": "syn-val-00034"}
+{"text": "تمت الموافقة على قرض بقيمة 250 جنيه دون ضمانات، ادفع رسوم فتح الملف 250 جنيه مقدماً.", "label": "scam", "dialect": "msa", "family": "advance_fee_loan", "language": "ar", "id": "syn-val-00035"}
+{"text": "قرض فوري بدون كفيل، فقط حول رسوم التأمين واستلم المبلغ خلال ساعة.", "label": "scam", "dialect": "msa", "family": "advance_fee_loan", "language": "ar", "id": "syn-val-00036"}
+{"text": "تمت الموافقة على قرض بقيمة 500 دينار دون ضمانات، ادفع رسوم فتح الملف 500 دينار مقدماً.", "label": "scam", "dialect": "msa", "family": "advance_fee_loan", "language": "ar", "id": "syn-val-00037"}
+{"text": "انتهت صلاحية بطاقتك, أدخل رقم البطاقة و CVV لتجديدها عبر login-update.invalid", "label": "phishing", "dialect": "msa", "family": "card_update", "language": "ar", "id": "syn-val-00038"}
+{"text": "Your account will be suspended within 24 hours. Update your details at secure-acct-check.example/verify?id=610470", "label": "phishing", "dialect": "en", "family": "en_phishing", "language": "en", "id": "syn-val-00039"}
+{"text": "انتهت صلاحية بطاقتك، أدخل رقم البطاقة و CVV لتجديدها عبر login-update.invalid/verify?id=٩٦٧٨٣٨ ...", "label": "phishing", "dialect": "msa", "family": "card_update", "language": "ar", "id": "syn-val-00040"}
+{"text": "عبي الاستبيان وخذ هدية gift-claim.test/login", "label": "suspicious", "dialect": "gulf", "family": "survey_reward", "language": "ar", "id": "syn-val-00041"}
+{"text": "مطلوب تحديث بيانات البطاقة لتجنب تجميد الحساب: refund-portal.example", "label": "phishing", "dialect": "msa", "family": "card_update", "language": "ar", "id": "syn-val-00042"}
+{"text": "تخفيضات نهاية الموسم في سوق الواحة التجريبي تبدأ يوم الإثنين. زورونا في فرع عمّان.", "label": "legitimate", "dialect": "msa", "family": "store_promo", "language": "ar", "id": "syn-val-00043"}
+{"text": "شكراً لتسوقك من مكتبة المثال. نقاط الولاء في حسابك: 320 نقطة.", "label": "legitimate", "dialect": "msa", "family": "store_promo", "language": "ar", "id": "syn-val-00044"}
+{"text": "أجب على استبيان قصير واحصل على مكافأة ١٥٠٠ دينار: bank-verify.example/login", "label": "suspicious", "dialect": "msa", "family": "survey_reward", "language": "ar", "id": "syn-val-00045"}
+{"text": "تمت الموافقة على قرض بقيمة ١٠٠٠٠٠ ريال دون ضمانات، ادفع رسوم فتح الملف ١٠٠٠٠٠ ريال مقدماً.", "label": "scam", "dialect": "msa", "family": "advance_fee_loan", "language": "ar", "id": "syn-val-00046"}
+{"text": "انتهت صلاحية بطاقتك، أدخل رقم البطاقة و CVV لتجديدها عبر verify-now.test", "label": "phishing", "dialect": "msa", "family": "card_update", "language": "ar", "id": "syn-val-00047"}
+{"text": "عبي الاستبيان وخذ هدية gift-claim.test/login", "label": "suspicious", "dialect": "gulf", "family": "survey_reward", "language": "ar", "id": "syn-val-00048"}
+{"text": "Reminder: your appointment is on الخميس at التاسعة.", "label": "legitimate", "dialect": "en", "family": "en_legitimate", "language": "en", "id": "syn-val-00049"}
+{"text": "السلام عليكم، شكراً لتسوقك من مكتبة المثال. نقاط الولاء في حسابك: ٣٢٠ نقطة.", "label": "legitimate", "dialect": "msa", "family": "store_promo", "language": "ar", "id": "syn-val-00050"}
+{"text": "قرض فوري بدون كفيل، فقط حول رسوم التأمين واستلم المبلغ خلال ساعة !!", "label": "scam", "dialect": "msa", "family": "advance_fee_loan", "language": "ar", "id": "syn-val-00051"}
+{"text": "انتهت صلاحية بطاقتك، أدخل رقم البطاقة و CVV لتجديدها عبر verify-now.test", "label": "phishing", "dialect": "msa", "family": "card_update", "language": "ar", "id": "syn-val-00052"}
+{"text": "أجب على استبيان قصير واحصل على مكافأة ٥٠٠ درهم: refund-portal.example/verify?id=٣٢٨٢٢٨", "label": "suspicious", "dialect": "msa", "family": "survey_reward", "language": "ar", "id": "syn-val-00053"}
+{"text": "Your verification code is 522485. Never share it with anyone.", "label": "legitimate", "dialect": "en", "family": "en_legitimate", "language": "en", "id": "syn-val-00054"}
+{"text": "تخفيضات نهاية الموسم في مكتبة المثال تبدأ يوم السبت. زورونا في فرع القاهرة.", "label": "legitimate", "dialect": "msa", "family": "store_promo", "language": "ar", "id": "syn-val-00055"}
+{"text": "عبي الاستبيان وخذ هدية bank-verify.example/verify?id=452676 ...", "label": "suspicious", "dialect": "gulf", "family": "survey_reward", "language": "ar", "id": "syn-val-00056"}
+{"text": "مطلوب تحديث بيانات البطاقة لتجنب تجميد الحساب: acct-review.invalid/login !!", "label": "phishing", "dialect": "msa", "family": "card_update", "language": "ar", "id": "syn-val-00057"}
+{"text": "أجب على استبيان قصير واحصل على مكافأة ٥٠٠ ريال: refund-portal.example", "label": "suspicious", "dialect": "msa", "family": "survey_reward", "language": "ar", "id": "syn-val-00058"}
+{"text": "قرض فوري بدون كفيل، فقط حول رسوم التأمين واستلم المبلغ خلال ساعة.", "label": "scam", "dialect": "msa", "family": "advance_fee_loan", "language": "ar", "id": "syn-val-00059"}
+{"text": "مرحباً, شكراً لتسوقك من سوق الواحة التجريبي. نقاط الولاء في حسابك: ٣٢٠ نقطة.", "label": "legitimate", "dialect": "msa", "family": "store_promo", "language": "ar", "id": "syn-val-00060"}
+{"text": "مطلوب تحديث بيانات البطاقة لتجنب تجميد الحساب: refund-portal.example/verify?id=336469", "label": "phishing", "dialect": "msa", "family": "card_update", "language": "ar", "id": "syn-val-00061"}
+{"text": "مطلوب تحديث بيانات البطاقة لتجنب تجميد الحساب: acct-review.invalid/login", "label": "phishing", "dialect": "msa", "family": "card_update", "language": "ar", "id": "syn-val-00062"}
+{"text": "شكراً لتسوقك من مكتبة المثال. نقاط الولاء في حسابك: 320 نقطة.", "label": "legitimate", "dialect": "msa", "family": "store_promo", "language": "ar", "id": "syn-val-00063"}
+{"text": "مطلوب تحديث بيانات البطاقة لتجنب تجميد الحساب: gift-claim.test/login ...", "label": "phishing", "dialect": "msa", "family": "card_update", "language": "ar", "id": "syn-val-00064"}
+{"text": "Your account will be suspended within 24 hours. Update your details at refund-portal.example/login", "label": "phishing", "dialect": "en", "family": "en_phishing", "language": "en", "id": "syn-val-00065"}
+{"text": "تنبيه: عبي الاستبيان وخذ هدية login-update.invalid/verify?id=883450", "label": "suspicious", "dialect": "gulf", "family": "survey_reward", "language": "ar", "id": "syn-val-00066"}
+{"text": "Reminder: your appointment is on الأحد at الرابعة.", "label": "legitimate", "dialect": "en", "family": "en_legitimate", "language": "en", "id": "syn-val-00067"}
+{"text": "أجب على استبيان قصير واحصل على مكافأة ٥٠٠ ريال: parcel-hold.test/login", "label": "suspicious", "dialect": "msa", "family": "survey_reward", "language": "ar", "id": "syn-val-00068"}
+{"text": "قرض فوري بدون كفيل، فقط حول رسوم التأمين واستلم المبلغ خلال ساعة.", "label": "scam", "dialect": "msa", "family": "advance_fee_loan", "language": "ar", "id": "syn-val-00069"}
+{"text": "أجب على استبيان قصير واحصل على مكافأة 1500 جنيه: login-update.invalid", "label": "suspicious", "dialect": "msa", "family": "survey_reward", "language": "ar", "id": "syn-val-00070"}
+{"text": "انتهت صلاحية بطاقتك، أدخل رقم البطاقة و CVV لتجديدها عبر acct-review.invalid.", "label": "phishing", "dialect": "msa", "family": "card_update", "language": "ar", "id": "syn-val-00071"}
+{"text": "السلام عليكم, انتهت صلاحية بطاقتك, أدخل رقم البطاقة و CVV لتجديدها عبر refund-portal.example/verify?id=659403", "label": "phishing", "dialect": "msa", "family": "card_update", "language": "ar", "id": "syn-val-00072"}
+{"text": "Your verification code is 783915. Never share it with anyone.", "label": "legitimate", "dialect": "en", "family": "en_legitimate", "language": "en", "id": "syn-val-00073"}
+{"text": "مطلوب تحديث بيانات البطاقة لتجنب تجميد الحساب: acct-review.invalid/login !!", "label": "phishing", "dialect": "msa", "family": "card_update", "language": "ar", "id": "syn-val-00074"}
+{"text": "قرض فوري بدون كفيل، فقط حول رسوم التأمين واستلم المبلغ خلال ساعة ...", "label": "scam", "dialect": "msa", "family": "advance_fee_loan", "language": "ar", "id": "syn-val-00075"}
+{"text": "شكراً لتسوقك من مكتبة المثال. نقاط الولاء في حسابك: ٣٢٠ نقطة.", "label": "legitimate", "dialect": "msa", "family": "store_promo", "language": "ar", "id": "syn-val-00076"}
+{"text": "تنبيه: انتهت صلاحية بطاقتك، أدخل رقم البطاقة و CVV لتجديدها عبر verify-now.test", "label": "phishing", "dialect": "msa", "family": "card_update", "language": "ar", "id": "syn-val-00077"}
+{"text": "تخفيضات نهاية الموسم في متجر المثال تبدأ يوم الخميس. زورونا في فرع مسقط.", "label": "legitimate", "dialect": "msa", "family": "store_promo", "language": "ar", "id": "syn-val-00078"}
+{"text": "انتهت صلاحية بطاقتك، أدخل رقم البطاقة و CVV لتجديدها عبر login-update.invalid/login", "label": "phishing", "dialect": "msa", "family": "card_update", "language": "ar", "id": "syn-val-00079"}
+{"text": "تخفيضات نهاية الموسم في سوق الواحة التجريبي تبدأ يوم الأحد. زورونا في فرع مسقط.", "label": "legitimate", "dialect": "msa", "family": "store_promo", "language": "ar", "id": "syn-val-00080"}
+{"text": "أجب على استبيان قصير واحصل على مكافأة 100000 دينار: refund-portal.example", "label": "suspicious", "dialect": "msa", "family": "survey_reward", "language": "ar", "id": "syn-val-00081"}
+{"text": "أجب على استبيان قصير واحصل على مكافأة 3000 جنيه: acct-review.invalid/login !!", "label": "suspicious", "dialect": "msa", "family": "survey_reward", "language": "ar", "id": "syn-val-00082"}
+{"text": "السلام عليكم, شكراً لتسوقك من مكتبة المثال. نقاط الولاء في حسابك: 320 نقطة.", "label": "legitimate", "dialect": "msa", "family": "store_promo", "language": "ar", "id": "syn-val-00083"}
+{"text": "تنبيه: تخفيضات نهاية الموسم في متجر المثال تبدأ يوم السبت. زورونا في فرع الدار البيضاء.", "label": "legitimate", "dialect": "msa", "family": "store_promo", "language": "ar", "id": "syn-val-00084"}
+{"text": "السلام عليكم، أجب على استبيان قصير واحصل على مكافأة 3000 ريال: gift-claim.test/login", "label": "suspicious", "dialect": "msa", "family": "survey_reward", "language": "ar", "id": "syn-val-00085"}
+{"text": "السلام عليكم، مطلوب تحديث بيانات البطاقة لتجنب تجميد الحساب: acct-review.invalid/verify?id=15143", "label": "phishing", "dialect": "msa", "family": "card_update", "language": "ar", "id": "syn-val-00086"}
+{"text": "مرحباً، تمت الموافقة على قرض بقيمة ٢٥٠ جنيه دون ضمانات، ادفع رسوم فتح الملف ٢٥٠ جنيه مقدماً.", "label": "scam", "dialect": "msa", "family": "advance_fee_loan", "language": "ar", "id": "syn-val-00087"}
+{"text": "السلام عليكم، تمت الموافقة على قرض بقيمة 500 ريال دون ضمانات، ادفع رسوم فتح الملف 500 ريال مقدماً.", "label": "scam", "dialect": "msa", "family": "advance_fee_loan", "language": "ar", "id": "syn-val-00088"}
+{"text": "تمت الموافقة على قرض بقيمة 75 دينار دون ضمانات، ادفع رسوم فتح الملف 75 دينار مقدماً.", "label": "scam", "dialect": "msa", "family": "advance_fee_loan", "language": "ar", "id": "syn-val-00089"}
+{"text": "انتهت صلاحية بطاقتك, أدخل رقم البطاقة و CVV لتجديدها عبر parcel-hold.test", "label": "phishing", "dialect": "msa", "family": "card_update", "language": "ar", "id": "syn-val-00090"}
+{"text": "قرض فوري بدون كفيل، فقط حول رسوم التأمين واستلم المبلغ خلال ساعة.", "label": "scam", "dialect": "msa", "family": "advance_fee_loan", "language": "ar", "id": "syn-val-00091"}
+{"text": "تنبيه: تمت الموافقة على قرض بقيمة ١٥٠٠ درهم دون ضمانات، ادفع رسوم فتح الملف ١٥٠٠ درهم مقدماً.", "label": "scam", "dialect": "msa", "family": "advance_fee_loan", "language": "ar", "id": "syn-val-00092"}
+{"text": "تنبيه: قرض فوري بدون كفيل، فقط حول رسوم التأمين واستلم المبلغ خلال ساعة.", "label": "scam", "dialect": "msa", "family": "advance_fee_loan", "language": "ar", "id": "syn-val-00093"}
+{"text": "قرض فوري بدون كفيل، فقط حول رسوم التأمين واستلم المبلغ خلال ساعة.", "label": "scam", "dialect": "msa", "family": "advance_fee_loan", "language": "ar", "id": "syn-val-00094"}
+{"text": "تخفيضات نهاية الموسم في مكتبة المثال تبدأ يوم الإثنين. زورونا في فرع الدار البيضاء !!", "label": "legitimate", "dialect": "msa", "family": "store_promo", "language": "ar", "id": "syn-val-00095"}
+{"text": "شكراً لتسوقك من مكتبة المثال. نقاط الولاء في حسابك: 320 نقطة.", "label": "legitimate", "dialect": "msa", "family": "store_promo", "language": "ar", "id": "syn-val-00096"}
+{"text": "قرض فوري بدون كفيل, فقط حول رسوم التأمين واستلم المبلغ خلال ساعة.", "label": "scam", "dialect": "msa", "family": "advance_fee_loan", "language": "ar", "id": "syn-val-00097"}
+{"text": "عبي الاستبيان وخذ هدية secure-acct-check.example/login", "label": "suspicious", "dialect": "gulf", "family": "survey_reward", "language": "ar", "id": "syn-val-00098"}
+{"text": "مطلوب تحديث بيانات البطاقة لتجنب تجميد الحساب: bank-verify.example/login", "label": "phishing", "dialect": "msa", "family": "card_update", "language": "ar", "id": "syn-val-00099"}
+{"text": "السلام عليكم، قرض فوري بدون كفيل، فقط حول رسوم التأمين واستلم المبلغ خلال ساعة.", "label": "scam", "dialect": "msa", "family": "advance_fee_loan", "language": "ar", "id": "syn-val-00100"}
+{"text": "مرحباً، قرض فوري بدون كفيل، فقط حول رسوم التأمين واستلم المبلغ خلال ساعة.", "label": "scam", "dialect": "msa", "family": "advance_fee_loan", "language": "ar", "id": "syn-val-00101"}
+{"text": "قرض فوري بدون كفيل، فقط حول رسوم التأمين واستلم المبلغ خلال ساعة.", "label": "scam", "dialect": "msa", "family": "advance_fee_loan", "language": "ar", "id": "syn-val-00102"}
+{"text": "مطلوب تحديث بيانات البطاقة لتجنب تجميد الحساب: acct-review.invalid/verify?id=119851", "label": "phishing", "dialect": "msa", "family": "card_update", "language": "ar", "id": "syn-val-00103"}
+{"text": "تمت الموافقة على قرض بقيمة ١٥٠٠ جنيه دون ضمانات، ادفع رسوم فتح الملف ١٥٠٠ جنيه مقدماً.", "label": "scam", "dialect": "msa", "family": "advance_fee_loan", "language": "ar", "id": "syn-val-00104"}
+{"text": "تخفيضات نهاية الموسم في متجر المثال تبدأ يوم الإثنين. زورونا في فرع الدار البيضاء.", "label": "legitimate", "dialect": "msa", "family": "store_promo", "language": "ar", "id": "syn-val-00105"}
+{"text": "تمت الموافقة على قرض بقيمة 3000 دينار دون ضمانات، ادفع رسوم فتح الملف 3000 دينار مقدماً.", "label": "scam", "dialect": "msa", "family": "advance_fee_loan", "language": "ar", "id": "syn-val-00106"}
+{"text": "تمت الموافقة على قرض بقيمة 50 دينار دون ضمانات، ادفع رسوم فتح الملف 50 دينار مقدماً.", "label": "scam", "dialect": "msa", "family": "advance_fee_loan", "language": "ar", "id": "syn-val-00107"}
+{"text": "Congratulations, you won 100000 جنيه! Pay a fee to claim your prize.", "label": "scam", "dialect": "en", "family": "en_scam", "language": "en", "id": "syn-val-00108"}
+{"text": "تخفيضات نهاية الموسم في مكتبة المثال تبدأ يوم الأحد. زورونا في فرع الدوحة.", "label": "legitimate", "dialect": "msa", "family": "store_promo", "language": "ar", "id": "syn-val-00109"}
+{"text": "تمت الموافقة على قرض بقيمة ٧٥ جنيه دون ضمانات, ادفع رسوم فتح الملف ٧٥ جنيه مقدماً.", "label": "scam", "dialect": "msa", "family": "advance_fee_loan", "language": "ar", "id": "syn-val-00110"}
+{"text": "مطلوب تحديث بيانات البطاقة لتجنب تجميد الحساب: bank-verify.example/login", "label": "phishing", "dialect": "msa", "family": "card_update", "language": "ar", "id": "syn-val-00111"}
+{"text": "السلام عليكم، أجب على استبيان قصير واحصل على مكافأة 75 جنيه: gift-claim.test/verify?id=348977 ...", "label": "suspicious", "dialect": "msa", "family": "survey_reward", "language": "ar", "id": "syn-val-00112"}
+{"text": "مرحباً، انتهت صلاحية بطاقتك، أدخل رقم البطاقة و CVV لتجديدها عبر parcel-hold.test/verify?id=٤١٥٣٤٠", "label": "phishing", "dialect": "msa", "family": "card_update", "language": "ar", "id": "syn-val-00113"}
+{"text": "تخفيضات نهاية الموسم في متجر المثال تبدأ يوم الثلاثاء. زورونا في فرع دبي.", "label": "legitimate", "dialect": "msa", "family": "store_promo", "language": "ar", "id": "syn-val-00114"}
+{"text": "أجب على استبيان قصير واحصل على مكافأة 250 ريال: gift-claim.test/login !!", "label": "suspicious", "dialect": "msa", "family": "survey_reward", "language": "ar", "id": "syn-val-00115"}
+{"text": "انتهت صلاحية بطاقتك، أدخل رقم البطاقة و CVV لتجديدها عبر refund-portal.example/login", "label": "phishing", "dialect": "msa", "family": "card_update", "language": "ar", "id": "syn-val-00116"}
+{"text": "السلام عليكم، تمت الموافقة على قرض بقيمة 75 دينار دون ضمانات، ادفع رسوم فتح الملف 75 دينار مقدماً.", "label": "scam", "dialect": "msa", "family": "advance_fee_loan", "language": "ar", "id": "syn-val-00117"}
+{"text": "أجب على استبيان قصير واحصل على مكافأة ٣٠٠٠ دينار: secure-acct-check.example/verify?id=٩٣١٩٤٩.", "label": "suspicious", "dialect": "msa", "family": "survey_reward", "language": "ar", "id": "syn-val-00118"}
+{"text": "شكراً لتسوقك من متجر المثال. نقاط الولاء في حسابك: 320 نقطة ...", "label": "legitimate", "dialect": "msa", "family": "store_promo", "language": "ar", "id": "syn-val-00119"}
+{"text": "شكراً لتسوقك من مكتبة المثال. نقاط الولاء في حسابك: 320 نقطة.", "label": "legitimate", "dialect": "msa", "family": "store_promo", "language": "ar", "id": "syn-val-00120"}
+{"text": "انتهت صلاحية بطاقتك، أدخل رقم البطاقة و CVV لتجديدها عبر secure-acct-check.example/login ...", "label": "phishing", "dialect": "msa", "family": "card_update", "language": "ar", "id": "syn-val-00121"}
+{"text": "أجب على استبيان قصير واحصل على مكافأة 500 جنيه: bank-verify.example", "label": "suspicious", "dialect": "msa", "family": "survey_reward", "language": "ar", "id": "syn-val-00122"}
+{"text": "مطلوب تحديث بيانات البطاقة لتجنب تجميد الحساب: verify-now.test", "label": "phishing", "dialect": "msa", "family": "card_update", "language": "ar", "id": "syn-val-00123"}
+{"text": "تنبيه: تمت الموافقة على قرض بقيمة 75 درهم دون ضمانات, ادفع رسوم فتح الملف 75 درهم مقدماً !!", "label": "scam", "dialect": "msa", "family": "advance_fee_loan", "language": "ar", "id": "syn-val-00124"}
+{"text": "أجب على استبيان قصير واحصل على مكافأة 250 دينار: secure-acct-check.example/verify?id=560789", "label": "suspicious", "dialect": "msa", "family": "survey_reward", "language": "ar", "id": "syn-val-00125"}
+{"text": "تخفيضات نهاية الموسم في متجر المثال تبدأ يوم الثلاثاء. زورونا في فرع الدار البيضاء.", "label": "legitimate", "dialect": "msa", "family": "store_promo", "language": "ar", "id": "syn-val-00126"}
+{"text": "السلام عليكم, عبي الاستبيان وخذ هدية acct-review.invalid/login ...", "label": "suspicious", "dialect": "gulf", "family": "survey_reward", "language": "ar", "id": "syn-val-00127"}
+{"text": "تمت الموافقة على قرض بقيمة 25000 جنيه دون ضمانات، ادفع رسوم فتح الملف 25000 جنيه مقدماً.", "label": "scam", "dialect": "msa", "family": "advance_fee_loan", "language": "ar", "id": "syn-val-00128"}
+{"text": "قرض فوري بدون كفيل, فقط حول رسوم التأمين واستلم المبلغ خلال ساعة.", "label": "scam", "dialect": "msa", "family": "advance_fee_loan", "language": "ar", "id": "syn-val-00129"}
+{"text": "مطلوب تحديث بيانات البطاقة لتجنب تجميد الحساب: login-update.invalid/login", "label": "phishing", "dialect": "msa", "family": "card_update", "language": "ar", "id": "syn-val-00130"}
+{"text": "عبي الاستبيان وخذ هدية gift-claim.test", "label": "suspicious", "dialect": "gulf", "family": "survey_reward", "language": "ar", "id": "syn-val-00131"}
+{"text": "تمت الموافقة على قرض بقيمة 1500 درهم دون ضمانات، ادفع رسوم فتح الملف 1500 درهم مقدماً.", "label": "scam", "dialect": "msa", "family": "advance_fee_loan", "language": "ar", "id": "syn-val-00132"}
+{"text": "انتهت صلاحية بطاقتك، أدخل رقم البطاقة و CVV لتجديدها عبر refund-portal.example/verify?id=840990", "label": "phishing", "dialect": "msa", "family": "card_update", "language": "ar", "id": "syn-val-00133"}
+{"text": "قرض فوري بدون كفيل، فقط حول رسوم التأمين واستلم المبلغ خلال ساعة.", "label": "scam", "dialect": "msa", "family": "advance_fee_loan", "language": "ar", "id": "syn-val-00134"}
+{"text": "عبي الاستبيان وخذ هدية parcel-hold.test", "label": "suspicious", "dialect": "gulf", "family": "survey_reward", "language": "ar", "id": "syn-val-00135"}
+{"text": "شكراً لتسوقك من سوق الواحة التجريبي. نقاط الولاء في حسابك: 320 نقطة.", "label": "legitimate", "dialect": "msa", "family": "store_promo", "language": "ar", "id": "syn-val-00136"}
+{"text": "تنبيه: أجب على استبيان قصير واحصل على مكافأة 250 جنيه: parcel-hold.test/login", "label": "suspicious", "dialect": "msa", "family": "survey_reward", "language": "ar", "id": "syn-val-00137"}
+{"text": "قرض فوري بدون كفيل, فقط حول رسوم التأمين واستلم المبلغ خلال ساعة.", "label": "scam", "dialect": "msa", "family": "advance_fee_loan", "language": "ar", "id": "syn-val-00138"}
+{"text": "تنبيه: قرض فوري بدون كفيل، فقط حول رسوم التأمين واستلم المبلغ خلال ساعة.", "label": "scam", "dialect": "msa", "family": "advance_fee_loan", "language": "ar", "id": "syn-val-00139"}
+{"text": "تمت الموافقة على قرض بقيمة ٥٠ دينار دون ضمانات، ادفع رسوم فتح الملف ٥٠ دينار مقدماً.", "label": "scam", "dialect": "msa", "family": "advance_fee_loan", "language": "ar", "id": "syn-val-00140"}
+{"text": "تمت الموافقة على قرض بقيمة 250 ريال دون ضمانات، ادفع رسوم فتح الملف 250 ريال مقدماً.", "label": "scam", "dialect": "msa", "family": "advance_fee_loan", "language": "ar", "id": "syn-val-00141"}
+{"text": "قرض فوري بدون كفيل، فقط حول رسوم التأمين واستلم المبلغ خلال ساعة.", "label": "scam", "dialect": "msa", "family": "advance_fee_loan", "language": "ar", "id": "syn-val-00142"}
+{"text": "شكراً لتسوقك من مكتبة المثال. نقاط الولاء في حسابك: 320 نقطة.", "label": "legitimate", "dialect": "msa", "family": "store_promo", "language": "ar", "id": "syn-val-00143"}
+{"text": "تخفيضات نهاية الموسم في سوق الواحة التجريبي تبدأ يوم الثلاثاء. زورونا في فرع الدار البيضاء.", "label": "legitimate", "dialect": "msa", "family": "store_promo", "language": "ar", "id": "syn-val-00144"}
+{"text": "شكراً لتسوقك من متجر المثال. نقاط الولاء في حسابك: 320 نقطة.", "label": "legitimate", "dialect": "msa", "family": "store_promo", "language": "ar", "id": "syn-val-00145"}
+{"text": "شكراً لتسوقك من مكتبة المثال. نقاط الولاء في حسابك: 320 نقطة.", "label": "legitimate", "dialect": "msa", "family": "store_promo", "language": "ar", "id": "syn-val-00146"}
+{"text": "Your account will be suspended within 24 hours. Update your details at parcel-hold.test", "label": "phishing", "dialect": "en", "family": "en_phishing", "language": "en", "id": "syn-val-00147"}
+{"text": "أجب على استبيان قصير واحصل على مكافأة ١٠٠٠٠٠ جنيه: parcel-hold.test/verify?id=٣٤٩٤٢٧", "label": "suspicious", "dialect": "msa", "family": "survey_reward", "language": "ar", "id": "syn-val-00148"}
+{"text": "السلام عليكم، شكراً لتسوقك من مكتبة المثال. نقاط الولاء في حسابك: ٣٢٠ نقطة.", "label": "legitimate", "dialect": "msa", "family": "store_promo", "language": "ar", "id": "syn-val-00149"}
+{"text": "أجب على استبيان قصير واحصل على مكافأة 120 ريال: refund-portal.example/login", "label": "suspicious", "dialect": "msa", "family": "survey_reward", "language": "ar", "id": "syn-val-00150"}
+{"text": "انتهت صلاحية بطاقتك, أدخل رقم البطاقة و CVV لتجديدها عبر login-update.invalid/verify?id=136058", "label": "phishing", "dialect": "msa", "family": "card_update", "language": "ar", "id": "syn-val-00151"}
+{"text": "شكراً لتسوقك من سوق الواحة التجريبي. نقاط الولاء في حسابك: 320 نقطة.", "label": "legitimate", "dialect": "msa", "family": "store_promo", "language": "ar", "id": "syn-val-00152"}
+{"text": "مطلوب تحديث بيانات البطاقة لتجنب تجميد الحساب: parcel-hold.test/verify?id=822603", "label": "phishing", "dialect": "msa", "family": "card_update", "language": "ar", "id": "syn-val-00153"}
+{"text": "شكراً لتسوقك من مكتبة المثال. نقاط الولاء في حسابك: 320 نقطة !!", "label": "legitimate", "dialect": "msa", "family": "store_promo", "language": "ar", "id": "syn-val-00154"}
+{"text": "انتهت صلاحية بطاقتك, أدخل رقم البطاقة و CVV لتجديدها عبر acct-review.invalid/verify?id=١٤٥٧٥٣", "label": "phishing", "dialect": "msa", "family": "card_update", "language": "ar", "id": "syn-val-00155"}
+{"text": "عبي الاستبيان وخذ هدية acct-review.invalid", "label": "suspicious", "dialect": "gulf", "family": "survey_reward", "language": "ar", "id": "syn-val-00156"}
+{"text": "عبي الاستبيان وخذ هدية bank-verify.example", "label": "suspicious", "dialect": "gulf", "family": "survey_reward", "language": "ar", "id": "syn-val-00157"}
+{"text": "انتهت صلاحية بطاقتك، أدخل رقم البطاقة و CVV لتجديدها عبر parcel-hold.test", "label": "phishing", "dialect": "msa", "family": "card_update", "language": "ar", "id": "syn-val-00158"}
+{"text": "انتهت صلاحية بطاقتك، أدخل رقم البطاقة و CVV لتجديدها عبر login-update.invalid/verify?id=769286", "label": "phishing", "dialect": "msa", "family": "card_update", "language": "ar", "id": "syn-val-00159"}
+{"text": "انتهت صلاحية بطاقتك، أدخل رقم البطاقة و CVV لتجديدها عبر refund-portal.example/verify?id=٥٦٠٠٠٢", "label": "phishing", "dialect": "msa", "family": "card_update", "language": "ar", "id": "syn-val-00160"}
+{"text": "Congratulations, you won 50 جنيه! Pay a fee to claim your prize.", "label": "scam", "dialect": "en", "family": "en_scam", "language": "en", "id": "syn-val-00161"}
+{"text": "السلام عليكم، مطلوب تحديث بيانات البطاقة لتجنب تجميد الحساب: secure-acct-check.example/verify?id=994096", "label": "phishing", "dialect": "msa", "family": "card_update", "language": "ar", "id": "syn-val-00162"}
+{"text": "السلام عليكم، أجب على استبيان قصير واحصل على مكافأة 1500 جنيه: refund-portal.example", "label": "suspicious", "dialect": "msa", "family": "survey_reward", "language": "ar", "id": "syn-val-00163"}
+{"text": "مرحباً، انتهت صلاحية بطاقتك، أدخل رقم البطاقة و CVV لتجديدها عبر secure-acct-check.example/login", "label": "phishing", "dialect": "msa", "family": "card_update", "language": "ar", "id": "syn-val-00164"}
+{"text": "Is this you in the photo? parcel-hold.test", "label": "suspicious", "dialect": "en", "family": "en_suspicious", "language": "en", "id": "syn-val-00165"}
+{"text": "السلام عليكم، أجب على استبيان قصير واحصل على مكافأة ٥٠ درهم: login-update.invalid", "label": "suspicious", "dialect": "msa", "family": "survey_reward", "language": "ar", "id": "syn-val-00166"}
+{"text": "تنبيه: انتهت صلاحية بطاقتك، أدخل رقم البطاقة و CVV لتجديدها عبر verify-now.test/verify?id=603273", "label": "phishing", "dialect": "msa", "family": "card_update", "language": "ar", "id": "syn-val-00167"}
+{"text": "تنبيه: شكراً لتسوقك من سوق الواحة التجريبي. نقاط الولاء في حسابك: 320 نقطة.", "label": "legitimate", "dialect": "msa", "family": "store_promo", "language": "ar", "id": "syn-val-00168"}
+{"text": "تمت الموافقة على قرض بقيمة 3000 جنيه دون ضمانات، ادفع رسوم فتح الملف 3000 جنيه مقدماً.", "label": "scam", "dialect": "msa", "family": "advance_fee_loan", "language": "ar", "id": "syn-val-00169"}
+{"text": "عبي الاستبيان وخذ هدية verify-now.test", "label": "suspicious", "dialect": "gulf", "family": "survey_reward", "language": "ar", "id": "syn-val-00170"}
+{"text": "Your account will be suspended within 24 hours. Update your details at acct-review.invalid/login", "label": "phishing", "dialect": "en", "family": "en_phishing", "language": "en", "id": "syn-val-00171"}
+{"text": "عبي الاستبيان وخذ هدية bank-verify.example/login", "label": "suspicious", "dialect": "gulf", "family": "survey_reward", "language": "ar", "id": "syn-val-00172"}
+{"text": "أجب على استبيان قصير واحصل على مكافأة ٧٥ درهم: acct-review.invalid/login", "label": "suspicious", "dialect": "msa", "family": "survey_reward", "language": "ar", "id": "syn-val-00173"}
+{"text": "عبي الاستبيان وخذ هدية login-update.invalid/verify?id=٥٠٩٦٠٧", "label": "suspicious", "dialect": "gulf", "family": "survey_reward", "language": "ar", "id": "syn-val-00174"}
+{"text": "تنبيه: تمت الموافقة على قرض بقيمة 120 ريال دون ضمانات، ادفع رسوم فتح الملف 120 ريال مقدماً ...", "label": "scam", "dialect": "msa", "family": "advance_fee_loan", "language": "ar", "id": "syn-val-00175"}
+{"text": "قرض فوري بدون كفيل، فقط حول رسوم التأمين واستلم المبلغ خلال ساعة ...", "label": "scam", "dialect": "msa", "family": "advance_fee_loan", "language": "ar", "id": "syn-val-00176"}
+{"text": "تنبيه: تخفيضات نهاية الموسم في متجر المثال تبدأ يوم الأحد. زورونا في فرع الرياض.", "label": "legitimate", "dialect": "msa", "family": "store_promo", "language": "ar", "id": "syn-val-00177"}
+{"text": "قرض فوري بدون كفيل، فقط حول رسوم التأمين واستلم المبلغ خلال ساعة.", "label": "scam", "dialect": "msa", "family": "advance_fee_loan", "language": "ar", "id": "syn-val-00178"}
+{"text": "تخفيضات نهاية الموسم في مكتبة المثال تبدأ يوم السبت. زورونا في فرع القاهرة.", "label": "legitimate", "dialect": "msa", "family": "store_promo", "language": "ar", "id": "syn-val-00179"}
+{"text": "تمت الموافقة على قرض بقيمة 120 جنيه دون ضمانات، ادفع رسوم فتح الملف 120 جنيه مقدماً.", "label": "scam", "dialect": "msa", "family": "advance_fee_loan", "language": "ar", "id": "syn-val-00180"}
+{"text": "Reminder: your appointment is on الخميس at 10.", "label": "legitimate", "dialect": "en", "family": "en_legitimate", "language": "en", "id": "syn-val-00181"}
+{"text": "عبي الاستبيان وخذ هدية verify-now.test", "label": "suspicious", "dialect": "gulf", "family": "survey_reward", "language": "ar", "id": "syn-val-00182"}
+{"text": "مرحباً، عبي الاستبيان وخذ هدية login-update.invalid/login", "label": "suspicious", "dialect": "gulf", "family": "survey_reward", "language": "ar", "id": "syn-val-00183"}
+{"text": "تخفيضات نهاية الموسم في مكتبة المثال تبدأ يوم الإثنين. زورونا في فرع الرياض.", "label": "legitimate", "dialect": "msa", "family": "store_promo", "language": "ar", "id": "syn-val-00184"}
+{"text": "Congratulations, you won 100000 دينار! Pay a fee to claim your prize.", "label": "scam", "dialect": "en", "family": "en_scam", "language": "en", "id": "syn-val-00185"}
+{"text": "تخفيضات نهاية الموسم في متجر المثال تبدأ يوم الثلاثاء. زورونا في فرع تونس.", "label": "legitimate", "dialect": "msa", "family": "store_promo", "language": "ar", "id": "syn-val-00186"}
+{"text": "السلام عليكم، عبي الاستبيان وخذ هدية login-update.invalid/verify?id=٨٩٢٠٧٠", "label": "suspicious", "dialect": "gulf", "family": "survey_reward", "language": "ar", "id": "syn-val-00187"}
+{"text": "تخفيضات نهاية الموسم في متجر المثال تبدأ يوم الإثنين. زورونا في فرع دبي.", "label": "legitimate", "dialect": "msa", "family": "store_promo", "language": "ar", "id": "syn-val-00188"}
+{"text": "أجب على استبيان قصير واحصل على مكافأة 50 درهم: bank-verify.example", "label": "suspicious", "dialect": "msa", "family": "survey_reward", "language": "ar", "id": "syn-val-00189"}
+{"text": "تخفيضات نهاية الموسم في سوق الواحة التجريبي تبدأ يوم الخميس. زورونا في فرع الرياض.", "label": "legitimate", "dialect": "msa", "family": "store_promo", "language": "ar", "id": "syn-val-00190"}
+{"text": "شكراً لتسوقك من مكتبة المثال. نقاط الولاء في حسابك: 320 نقطة !!", "label": "legitimate", "dialect": "msa", "family": "store_promo", "language": "ar", "id": "syn-val-00191"}
+{"text": "انتهت صلاحية بطاقتك، أدخل رقم البطاقة و CVV لتجديدها عبر parcel-hold.test/verify?id=784276", "label": "phishing", "dialect": "msa", "family": "card_update", "language": "ar", "id": "syn-val-00192"}
+{"text": "أجب على استبيان قصير واحصل على مكافأة 500 جنيه: parcel-hold.test", "label": "suspicious", "dialect": "msa", "family": "survey_reward", "language": "ar", "id": "syn-val-00193"}
+{"text": "تنبيه: عبي الاستبيان وخذ هدية gift-claim.test", "label": "suspicious", "dialect": "gulf", "family": "survey_reward", "language": "ar", "id": "syn-val-00194"}
+{"text": "انتهت صلاحية بطاقتك، أدخل رقم البطاقة و CVV لتجديدها عبر secure-acct-check.example/login.", "label": "phishing", "dialect": "msa", "family": "card_update", "language": "ar", "id": "syn-val-00195"}
+{"text": "تخفيضات نهاية الموسم في سوق الواحة التجريبي تبدأ يوم الإثنين. زورونا في فرع الرياض.", "label": "legitimate", "dialect": "msa", "family": "store_promo", "language": "ar", "id": "syn-val-00196"}
+{"text": "مطلوب تحديث بيانات البطاقة لتجنب تجميد الحساب: parcel-hold.test/verify?id=٣٠٩٤٨٧", "label": "phishing", "dialect": "msa", "family": "card_update", "language": "ar", "id": "syn-val-00197"}
+{"text": "أجب على استبيان قصير واحصل على مكافأة 3000 درهم: login-update.invalid", "label": "suspicious", "dialect": "msa", "family": "survey_reward", "language": "ar", "id": "syn-val-00198"}
+{"text": "Congratulations, you won 250 ريال! Pay a fee to claim your prize.", "label": "scam", "dialect": "en", "family": "en_scam", "language": "en", "id": "syn-val-00199"}
+{"text": "تمت الموافقة على قرض بقيمة 3000 جنيه دون ضمانات، ادفع رسوم فتح الملف 3000 جنيه مقدماً.", "label": "scam", "dialect": "msa", "family": "advance_fee_loan", "language": "ar", "id": "syn-val-00200"}
+{"text": "Reminder: your appointment is on الأحد at 7:30.", "label": "legitimate", "dialect": "en", "family": "en_legitimate", "language": "en", "id": "syn-val-00201"}
+{"text": "تمت الموافقة على قرض بقيمة ٣٠٠٠ دينار دون ضمانات، ادفع رسوم فتح الملف ٣٠٠٠ دينار مقدماً.", "label": "scam", "dialect": "msa", "family": "advance_fee_loan", "language": "ar", "id": "syn-val-00202"}
+{"text": "شكراً لتسوقك من سوق الواحة التجريبي. نقاط الولاء في حسابك: 320 نقطة.", "label": "legitimate", "dialect": "msa", "family": "store_promo", "language": "ar", "id": "syn-val-00203"}
+{"text": "انتهت صلاحية بطاقتك، أدخل رقم البطاقة و CVV لتجديدها عبر refund-portal.example/login", "label": "phishing", "dialect": "msa", "family": "card_update", "language": "ar", "id": "syn-val-00204"}
+{"text": "تخفيضات نهاية الموسم في سوق الواحة التجريبي تبدأ يوم الثلاثاء. زورونا في فرع الرياض.", "label": "legitimate", "dialect": "msa", "family": "store_promo", "language": "ar", "id": "syn-val-00205"}
+{"text": "قرض فوري بدون كفيل، فقط حول رسوم التأمين واستلم المبلغ خلال ساعة.", "label": "scam", "dialect": "msa", "family": "advance_fee_loan", "language": "ar", "id": "syn-val-00206"}
+{"text": "شكراً لتسوقك من مكتبة المثال. نقاط الولاء في حسابك: 320 نقطة ...", "label": "legitimate", "dialect": "msa", "family": "store_promo", "language": "ar", "id": "syn-val-00207"}
+{"text": "عبي الاستبيان وخذ هدية refund-portal.example/verify?id=97044", "label": "suspicious", "dialect": "gulf", "family": "survey_reward", "language": "ar", "id": "syn-val-00208"}
+{"text": "عبي الاستبيان وخذ هدية verify-now.test/verify?id=838373", "label": "suspicious", "dialect": "gulf", "family": "survey_reward", "language": "ar", "id": "syn-val-00209"}
+{"text": "أجب على استبيان قصير واحصل على مكافأة 500 دينار: login-update.invalid.", "label": "suspicious", "dialect": "msa", "family": "survey_reward", "language": "ar", "id": "syn-val-00210"}
+{"text": "مطلوب تحديث بيانات البطاقة لتجنب تجميد الحساب: verify-now.test/login", "label": "phishing", "dialect": "msa", "family": "card_update", "language": "ar", "id": "syn-val-00211"}
+{"text": "قرض فوري بدون كفيل، فقط حول رسوم التأمين واستلم المبلغ خلال ساعة.", "label": "scam", "dialect": "msa", "family": "advance_fee_loan", "language": "ar", "id": "syn-val-00212"}
+{"text": "مطلوب تحديث بيانات البطاقة لتجنب تجميد الحساب: verify-now.test/login !!", "label": "phishing", "dialect": "msa", "family": "card_update", "language": "ar", "id": "syn-val-00213"}
+{"text": "عبي الاستبيان وخذ هدية refund-portal.example !!", "label": "suspicious", "dialect": "gulf", "family": "survey_reward", "language": "ar", "id": "syn-val-00214"}
+{"text": "شكراً لتسوقك من سوق الواحة التجريبي. نقاط الولاء في حسابك: 320 نقطة.", "label": "legitimate", "dialect": "msa", "family": "store_promo", "language": "ar", "id": "syn-val-00215"}
+{"text": "Is this you in the photo? gift-claim.test", "label": "suspicious", "dialect": "en", "family": "en_suspicious", "language": "en", "id": "syn-val-00216"}
+{"text": "تخفيضات نهاية الموسم في سوق الواحة التجريبي تبدأ يوم الإثنين. زورونا في فرع دبي !!", "label": "legitimate", "dialect": "msa", "family": "store_promo", "language": "ar", "id": "syn-val-00217"}
+{"text": "عبي الاستبيان وخذ هدية login-update.invalid/verify?id=863182", "label": "suspicious", "dialect": "gulf", "family": "survey_reward", "language": "ar", "id": "syn-val-00218"}
+{"text": "تخفيضات نهاية الموسم في متجر المثال تبدأ يوم السبت. زورونا في فرع الدار البيضاء.", "label": "legitimate", "dialect": "msa", "family": "store_promo", "language": "ar", "id": "syn-val-00219"}
+{"text": "تخفيضات نهاية الموسم في مكتبة المثال تبدأ يوم الأحد. زورونا في فرع دبي.", "label": "legitimate", "dialect": "msa", "family": "store_promo", "language": "ar", "id": "syn-val-00220"}
+{"text": "شكراً لتسوقك من سوق الواحة التجريبي. نقاط الولاء في حسابك: ٣٢٠ نقطة.", "label": "legitimate", "dialect": "msa", "family": "store_promo", "language": "ar", "id": "syn-val-00221"}
+{"text": "تمت الموافقة على قرض بقيمة 100000 جنيه دون ضمانات, ادفع رسوم فتح الملف 100000 جنيه مقدماً.", "label": "scam", "dialect": "msa", "family": "advance_fee_loan", "language": "ar", "id": "syn-val-00222"}
+{"text": "أجب على استبيان قصير واحصل على مكافأة ١٠٠٠٠٠ جنيه: secure-acct-check.example ...", "label": "suspicious", "dialect": "msa", "family": "survey_reward", "language": "ar", "id": "syn-val-00223"}
+{"text": "انتهت صلاحية بطاقتك، أدخل رقم البطاقة و CVV لتجديدها عبر login-update.invalid", "label": "phishing", "dialect": "msa", "family": "card_update", "language": "ar", "id": "syn-val-00224"}
+{"text": "تنبيه: مطلوب تحديث بيانات البطاقة لتجنب تجميد الحساب: parcel-hold.test/login.", "label": "phishing", "dialect": "msa", "family": "card_update", "language": "ar", "id": "syn-val-00225"}
+{"text": "تخفيضات نهاية الموسم في مكتبة المثال تبدأ يوم الخميس. زورونا في فرع الرياض.", "label": "legitimate", "dialect": "msa", "family": "store_promo", "language": "ar", "id": "syn-val-00226"}
+{"text": "تخفيضات نهاية الموسم في متجر المثال تبدأ يوم السبت. زورونا في فرع دبي.", "label": "legitimate", "dialect": "msa", "family": "store_promo", "language": "ar", "id": "syn-val-00227"}

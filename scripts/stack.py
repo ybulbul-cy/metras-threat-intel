@@ -110,7 +110,9 @@ def load() -> dict:
 
 
 def _bindable(port: int) -> bool:
+    # SO_REUSEADDR matches how uvicorn binds, so a port left in TIME_WAIT by a crashed process is still ours.
     with socket.socket() as s:
+        s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
         try:
             s.bind(("127.0.0.1", port))
             return True
@@ -118,10 +120,11 @@ def _bindable(port: int) -> bool:
             return False
 
 
-def fix_ports(cfg: dict, running: dict) -> dict:
+def fix_ports(cfg: dict, running: dict) -> tuple[dict, set]:
     """Moves a stopped component off a port that is now taken or inside the ephemeral range."""
     eph = _ephemeral_start()
     changed = False
+    moved = set()
     slots = [("redis", cfg["redis"]), ("smtp", cfg["smtp"])] + list(cfg["services"].items())
     for name, slot in slots:
         if name in running and alive(running[name]):
@@ -129,13 +132,29 @@ def fix_ports(cfg: dict, running: dict) -> dict:
         if slot["port"] >= eph or not _bindable(slot["port"]):
             slot["port"] = free_port()
             changed = True
+            moved.add(name)
     if changed:
         tmp = SECRETS.with_suffix(".tmp")
         fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
         with os.fdopen(fd, "w") as fh:
             json.dump(cfg, fh, indent=1)
         os.replace(tmp, SECRETS)
-    return cfg
+    return cfg, moved
+
+
+def stop_one(pid: int) -> None:
+    try:
+        os.killpg(pid, signal.SIGTERM)
+    except OSError:
+        return
+    deadline = time.time() + 10
+    while time.time() < deadline and alive(pid):
+        time.sleep(0.1)
+    if alive(pid):
+        try:
+            os.killpg(pid, signal.SIGKILL)
+        except OSError:
+            pass
 
 
 def ensure_secrets() -> dict:
@@ -347,6 +366,12 @@ def service_env(cfg: dict, name: str, mode: str = "test") -> dict:
         env["MTR_WEBHOOK_KEY"] = cfg["webhook_key"]
     if name == "compliance":
         env["MTR_LINK_SIGNING_KEY"] = cfg["link_signing_key"]
+    if name == "analysis" and mode == "test":
+        # Short lease and retention interval so crash-recovery and retention tests finish quickly;
+        # the crash hook is honoured only when MTR_ENV=test.
+        env.update({"MTR_TEST_HOOKS": "true", "MTR_JOB_LEASE_SECONDS": "4", "MTR_RETENTION_INTERVAL_S": "2"})
+    if name == "ml" and mode == "test":
+        env["MTR_ALLOW_EXPERIMENTAL_MODEL"] = "true"
     return env
 
 
@@ -375,7 +400,11 @@ def up(mode: str = "test") -> None:
     provision(cfg)
     migrate(cfg)
     running = pids()
-    cfg = fix_ports(cfg, running)
+    cfg, moved = fix_ports(cfg, running)
+    if moved:
+        # Every service is started with the others' addresses; a moved port makes those stale, so restart them.
+        for name in [n for n in SERVICES if n in running and alive(running[n])]:
+            stop_one(running.pop(name))
     rdir = data_root(cfg) / "redis"
     rdir.mkdir(mode=0o700, exist_ok=True)
     own(cfg, rdir)

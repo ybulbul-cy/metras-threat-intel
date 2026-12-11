@@ -1,0 +1,189 @@
+{
+ "model": "baseline-syn-v1",
+ "model_weights_sha256": "31ea9d599729c2a6ae2fe37b69a8b62df6033b37ddfb721606d00d586818ac88",
+ "dataset": "metras-synthetic",
+ "dataset_version": "synthetic-v1",
+ "split": "test",
+ "split_sha256": "3cd27522119683ad18e67d88c15e3fd00efc86b55b184d2c3e3f88255b753c43",
+ "examples": 514,
+ "licensed_real_world": false,
+ "model_only": {
+  "macro_f1": 0.6836,
+  "per_class": {
+   "legitimate": {
+    "precision": 0.5897,
+    "recall": 1.0,
+    "f1": 0.7419,
+    "support": 138
+   },
+   "suspicious": {
+    "precision": 0.6533,
+    "recall": 0.3657,
+    "f1": 0.4689,
+    "support": 134
+   },
+   "phishing": {
+    "precision": 0.7626,
+    "recall": 0.791,
+    "f1": 0.7766,
+    "support": 134
+   },
+   "scam": {
+    "precision": 0.9848,
+    "recall": 0.6019,
+    "f1": 0.7471,
+    "support": 108
+   }
+  },
+  "confusion_matrix": {
+   "labels": [
+    "legitimate",
+    "suspicious",
+    "phishing",
+    "scam"
+   ],
+   "rows_true_cols_pred": [
+    [
+     138,
+     0,
+     0,
+     0
+    ],
+    [
+     51,
+     49,
+     33,
+     1
+    ],
+    [
+     2,
+     26,
+     106,
+     0
+    ],
+    [
+     43,
+     0,
+     0,
+     65
+    ]
+   ]
+  },
+  "ece_10bin": 0.1413,
+  "per_dialect": {
+   "egypt": {
+    "examples": 26,
+    "macro_f1": 0.0,
+    "accuracy": 0.0
+   },
+   "en": {
+    "examples": 20,
+    "macro_f1": 1.0,
+    "accuracy": 1.0
+   },
+   "levant": {
+    "examples": 26,
+    "macro_f1": 1.0,
+    "accuracy": 1.0
+   },
+   "maghreb": {
+    "examples": 26,
+    "macro_f1": 0.0,
+    "accuracy": 0.0
+   },
+   "msa": {
+    "examples": 416,
+    "macro_f1": 0.7352,
+    "accuracy": 0.75
+   }
+  }
+ },
+ "rules_only": {
+  "macro_f1": 0.6341,
+  "per_class": {
+   "legitimate": {
+    "precision": 0.5074,
+    "recall": 1.0,
+    "f1": 0.6732,
+    "support": 138
+   },
+   "suspicious": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "support": 134
+   },
+   "phishing": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 134
+   },
+   "scam": {
+    "precision": 1.0,
+    "recall": 0.7593,
+    "f1": 0.8632,
+    "support": 108
+   }
+  },
+  "confusion_matrix": [
+   [
+    138,
+    0,
+    0,
+    0
+   ],
+   [
+    134,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    134,
+    0
+   ],
+   [
+    0,
+    26,
+    0,
+    82
+   ]
+  ]
+ },
+ "binary_threshold_0.30": {
+  "model_risk": {
+   "precision": 0.886,
+   "recall": 0.992
+  },
+  "rules_risk": {
+   "precision": 1.0,
+   "recall": 0.6436
+  },
+  "combined_risk_0.7_0.3": {
+   "precision": 0.9302,
+   "recall": 0.992
+  }
+ },
+ "gate": {
+  "criteria": {
+   "min_test_examples": 500,
+   "min_macro_f1": 0.75,
+   "min_recall_phishing": 0.8,
+   "min_recall_scam": 0.8,
+   "requires_licensed_real_world": true
+  },
+  "checks": {
+   "test_examples>=500": true,
+   "macro_f1>=0.75": false,
+   "recall_phishing>=0.80": false,
+   "recall_scam>=0.80": false,
+   "licensed_real_world_data": false,
+   "independent_split": true
+  },
+  "accepted": false,
+  "status": "experimental"
+ }
+}

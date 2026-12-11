@@ -147,3 +147,62 @@ def next_totp(totp: pyotp.TOTP) -> str:
     now = time.time()
     time.sleep(30 - (now % 30) + 0.2)
     return totp.now()
+
+
+def login_with_backup(st: Stack, user: dict) -> None:
+    """Fresh login that completes the MFA challenge with one unused backup code (no 30 s TOTP wait)."""
+    api = user["api"]
+    r = api.post("/v1/auth/login", {"email": user["email"], "password": user["password"]}, auth=False, org=False)
+    assert r.status_code == 200, r.text
+    code = user["backup_codes"].pop()
+    r = api.post("/v1/auth/2fa/verify", {"mfa_token": r.json()["data"]["mfa_token"], "backup_code": code},
+                 auth=False, org=False)
+    assert r.status_code == 200, r.text
+    api.token = r.json()["data"]["access_token"]
+
+
+def create_platform_user(st: Stack, roles: list[str]) -> dict:
+    import os
+    import subprocess
+    env = stack.service_env(st.cfg, "identity")
+    env["PYTHONPATH"] += os.pathsep + str(stack.ROOT / "services" / "identity")
+    addr = f"ops{secrets.token_hex(5)}@example.test"
+    out = subprocess.run([sys.executable, "-m", "identity_svc.cli", "create-admin", "--email", addr], env=env,
+                         capture_output=True, text=True, check=True).stdout
+    admin = {"api": st.api(), "email": addr, "password": out.strip().splitlines()[-1]}
+    r = admin["api"].post("/v1/auth/login", {"email": addr, "password": admin["password"]}, auth=False, org=False)
+    admin["api"].token = r.json()["data"]["access_token"]
+    st.enable_mfa(admin)
+    admin["id"] = admin["api"].get("/v1/account", org=False).json()["data"]["id"]
+    if roles != ["platform_admin"]:
+        r = admin["api"].post(f"/v1/admin/users/{admin['id']}/platform-roles", {"roles": roles, "reason": "test setup"},
+                              org=False)
+        assert r.status_code == 200, r.text
+        login_with_backup(st, admin)
+    return admin
+
+
+@pytest.fixture(scope="session")
+def platform_admin(st) -> dict:
+    return create_platform_user(st, ["platform_admin"])
+
+
+@pytest.fixture(scope="session")
+def reviewer(st) -> dict:
+    return create_platform_user(st, ["platform_admin", "intel_reviewer"])
+
+
+def idem() -> dict:
+    return {"Idempotency-Key": "k-" + secrets.token_hex(12)}
+
+
+def wait_analysis(api: Api, analysis_id: str, timeout: float = 30, headers=None) -> dict:
+    deadline = time.time() + timeout
+    while time.time() < deadline:
+        r = api.get(f"/v1/analyses/{analysis_id}", headers=headers)
+        assert r.status_code == 200, r.text
+        data = r.json()["data"]
+        if data["status"] in ("SUCCEEDED", "PARTIAL", "FAILED", "CANCELLED"):
+            return data
+        time.sleep(0.3)
+    raise AssertionError(f"analysis {analysis_id} not finished: {data['status']}")
