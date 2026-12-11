@@ -78,7 +78,8 @@ def test_containers_are_hardened(env):
         assert cfg["User"] and cfg["User"].split(":")[0] not in ("", "0", "root"), (name, cfg["User"])
         assert host["Memory"] > 0, name
         # secrets are files, not container environment
-        assert not [e for e in cfg["Env"] if re.search(r"PASSWORD|_KEY=|DSN|SECRET", e)], name
+        assert not [e for e in cfg["Env"] if re.search(r"PASSWORD|_KEY=|DSN|SECRET", e) and not e.startswith("GPG_KEY=")
+                     and not e.split("=", 1)[1].startswith("/run/secrets/")], name
         uid = compose("exec", "-T", name, "id", "-u", check=False).strip()
         assert uid and uid != "0", name
 

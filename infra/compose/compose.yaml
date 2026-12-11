@@ -137,7 +137,7 @@ services:
   gateway:
     <<: *backend
     command: ["gateway"]
-    networks: [app, edge]
+    networks: [data, app, edge]   # data: the rate limiter lives in the cache
     ports: ["127.0.0.1:${METRAS_GATEWAY_PORT:?}:8000"]
     secrets: [{source: gateway_env, target: service_env, uid: "10473", gid: "10473", mode: 0400}]
     volumes: [gateway_state:/var/lib/metras]
