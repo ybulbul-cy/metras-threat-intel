@@ -94,6 +94,19 @@ class Metrics:
         return "\n".join(lines) + "\n"
 
 
+# Operations an anonymous caller may reach. Everything else under /v1/ needs credentials, and a request without any is
+# refused here, before body or query validation, so anonymous callers learn nothing about the expected input.
+ANONYMOUS_ALLOWED: tuple[tuple[str, re.Pattern], ...] = (
+    ("POST", re.compile(r"^/v1/auth/(register|login|refresh|verify-email|logout|2fa/verify|password/reset(/confirm)?)$")),
+    ("POST", re.compile(r"^/v1/invitations/accept$")),
+    ("GET", re.compile(r"^/v1/compliance/evidence/[^/]+/download$")),  # authorised by a signed, expiring link
+)
+
+
+def anonymous_allowed(method: str, path: str) -> bool:
+    return any(method == m and rx.match(path) for m, rx in ANONYMOUS_ALLOWED)
+
+
 def create_app(service: str, *, max_body_bytes: int = 262_144, body_limits: dict[str, int] | None = None,
                ready_checks: list[Callable[[], bool]] | None = None) -> FastAPI:
     app = FastAPI(title=f"metras-{service}", docs_url=None, redoc_url=None, openapi_url=None)
@@ -122,6 +135,10 @@ def create_app(service: str, *, max_body_bytes: int = 262_144, body_limits: dict
             if len(body) > limit:
                 return _error(request, 413, "payload_too_large", "Request body exceeds the allowed size",
                               {"limit_bytes": limit})
+        path = request.url.path
+        if (path.startswith("/v1/") and request.method != "OPTIONS" and not request.headers.get("authorization")
+                and not request.headers.get("x-api-key") and not anonymous_allowed(request.method, path)):
+            return _error(request, 401, "unauthorized", "Authentication required")
         start = time.perf_counter()
         response = await call_next(request)
         elapsed = time.perf_counter() - start

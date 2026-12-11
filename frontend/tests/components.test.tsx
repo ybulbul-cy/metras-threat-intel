@@ -85,7 +85,7 @@ describe("components", () => {
       calls.push(url);
       if (url === "/api/session/refresh") return json(401, { error: { code: "no_session" } });
       if (url === "/api/session/login") {
-        expect(JSON.parse(String(init.body))).toEqual({ email: "x@example.test", password: "pw-long-enough" });
+        expect(JSON.parse(String(init.body))).toEqual({ email: "x@example.test", password: "pw-long-enough" }); // secret-scan: allow (test fixture)
         return json(200, { data: { mfa_required: true, mfa_token: "m1" } });
       }
       if (url === "/api/session/2fa") return json(200, { data: { access_token: "t1" } });
