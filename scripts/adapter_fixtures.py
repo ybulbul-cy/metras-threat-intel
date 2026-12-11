@@ -62,6 +62,11 @@ class AdapterHandler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(raw)
 
+    def do_POST(self):  # noqa: N802
+        if self.path.startswith("/hooks/"):
+            return _webhook_post(self)
+        return self._send(404, {"error": "not_found"})
+
     def do_GET(self):  # noqa: N802
         parts = urlsplit(self.path)
         auth = self.headers.get("Authorization", "")
@@ -92,6 +97,26 @@ class AdapterHandler(BaseHTTPRequestHandler):
             return self._send(200, b"<html>not json</html>")
         data = ctl.get("domains", {}).get(domain, {}).get(kind) or default(kind, domain)
         return self._send(200, dict(data) | {"fixture": True})
+
+
+WEBHOOK_CALLS: dict[str, int] = {}
+
+
+def _webhook_post(handler: "AdapterHandler") -> None:
+    """Test webhook receiver: POST /hooks/<name>. Records headers + raw body; replies with the next status from
+    control.json {"webhooks": {"<name>": {"statuses": [500, 200]}}} (last one repeats; default 200)."""
+    name = handler.path.split("/", 2)[2] if handler.path.count("/") >= 2 else ""
+    length = min(int(handler.headers.get("Content-Length", "0") or 0), 1_000_000)
+    raw = handler.rfile.read(length)
+    statuses = control().get("webhooks", {}).get(name, {}).get("statuses") or [200]
+    with LOCK:
+        n = WEBHOOK_CALLS.get(name, 0)
+        WEBHOOK_CALLS[name] = n + 1
+        status = int(statuses[min(n, len(statuses) - 1)])
+        with open(STATE / "webhook_hits.jsonl", "a") as fh:
+            fh.write(json.dumps({"name": name, "headers": {k: v for k, v in handler.headers.items()},
+                                 "body": raw.decode("utf-8", "replace"), "status": status, "t": time.time()}) + "\n")
+    handler._send(status, {"received": status < 300, "fixture": True})
 
 
 class CanaryHandler(BaseHTTPRequestHandler):

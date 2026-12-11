@@ -43,6 +43,7 @@ CONTEXTS = Literal["sms", "whatsapp", "email", "other"]
 DIALECTS = Literal["msa", "gulf", "levant", "egypt", "maghreb", "iraqi", "sudan", "other"]
 
 app = create_app("analysis", ready_checks=[limiter.ping])
+audit.mount_internal(app, rt)
 
 
 def now() -> datetime:
@@ -574,3 +575,38 @@ def _start():
             Worker(retention=i == 0).start()
         if rt.internal:
             outbox.OutboxDispatcher("analysis", rt.internal).start()
+
+
+# ---------------------------------------------------------------- dashboard stats + org purge (internal)
+@app.get("/internal/v1/org-stats")
+def org_stats(request: Request, org_id: uuid.UUID, since: datetime, _=rt.internal_only("integrations")):
+    org = str(org_id)
+    with db.tx() as conn:
+        by_status = db.all_rows(conn, """SELECT kind, status, count(*)::int AS n FROM submissions
+                WHERE org_id=%s AND created_at >= %s AND deleted_at IS NULL GROUP BY kind, status""", (org, since))
+        text_levels = db.all_rows(conn, """SELECT t.risk_level AS level, count(*)::int AS n FROM text_results t
+                JOIN submissions s ON s.id=t.submission_id WHERE t.org_id=%s AND s.created_at >= %s
+                AND s.deleted_at IS NULL GROUP BY t.risk_level""", (org, since))
+        text_labels = db.all_rows(conn, """SELECT coalesce(t.label, 'unlabelled') AS label, count(*)::int AS n
+                FROM text_results t JOIN submissions s ON s.id=t.submission_id WHERE t.org_id=%s
+                AND s.created_at >= %s AND s.deleted_at IS NULL GROUP BY 1""", (org, since))
+        url_levels = db.all_rows(conn, """SELECT coalesce(u.risk_level, 'unknown') AS level, count(*)::int AS n
+                FROM url_results u JOIN submissions s ON s.id=u.submission_id WHERE u.org_id=%s
+                AND s.created_at >= %s AND s.deleted_at IS NULL GROUP BY 1""", (org, since))
+    out = {"text": {"total": 0, "by_status": {}, "by_risk_level": {r["level"]: r["n"] for r in text_levels},
+                    "by_label": {r["label"]: r["n"] for r in text_labels}},
+           "url": {"total": 0, "by_status": {}, "by_risk_level": {r["level"]: r["n"] for r in url_levels}}}
+    for r in by_status:
+        out[r["kind"]]["total"] += r["n"]
+        out[r["kind"]]["by_status"][r["status"]] = r["n"]
+    return ok(request, out)
+
+
+@app.post("/internal/v1/purge-org")
+def purge_org(request: Request, body: dict, _=rt.internal_only("identity")):
+    org = str(uuid.UUID(str(body.get("org_id"))))
+    with db.tx() as conn:
+        n = db.execute(conn, "DELETE FROM submissions WHERE org_id=%s", (org,))  # results + jobs cascade
+        db.execute(conn, "DELETE FROM batches WHERE org_id=%s", (org,))
+        db.execute(conn, "DELETE FROM idempotency_keys WHERE org_id=%s", (org,))
+    return ok(request, {"deleted_submissions": n})

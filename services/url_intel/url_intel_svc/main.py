@@ -27,6 +27,7 @@ from .local import UrlRejected, parse
 
 rt = Runtime("url_intel")
 app = create_app("url_intel")
+audit.mount_internal(app, rt)
 CACHE_HOURS = 24
 
 

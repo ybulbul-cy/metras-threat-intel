@@ -387,6 +387,9 @@ def service_env(cfg: dict, name: str, mode: str = "test") -> dict:
                                               for k in ("dns", "rdap", "cert", "reputation")})
     if name == "integrations":
         env["MTR_WEBHOOK_KEY"] = cfg["webhook_key"]
+        if mode == "test":
+            # Fast retries so the retry/DLQ tests finish in seconds; production keeps the 30 s base.
+            env.update({"MTR_WEBHOOK_RETRY_BASE_S": "0.3", "MTR_WEBHOOK_MAX_ATTEMPTS": "4", "MTR_WEBHOOK_POLL_S": "0.2"})
     if name == "compliance":
         env["MTR_LINK_SIGNING_KEY"] = cfg["link_signing_key"]
     if name == "analysis" and mode == "test":

@@ -27,6 +27,7 @@ from .normalize import TYPES, InvalidIoc, normalize
 
 rt = Runtime("threat_intel")
 app = create_app("threat_intel", body_limits={"/v1/admin/feeds/": 2_000_000})
+audit.mount_internal(app, rt)
 REGION = r"^([A-Z]{2}|MENA|GLOBAL)$"
 REPORT_LICENCE = "member report under platform terms"
 
@@ -559,3 +560,12 @@ def stats(request: Request, _=rt.internal_only("integrations")):
 
 
 __all__ = ["app", "TYPES"]
+
+
+@app.get("/internal/v1/org-stats")
+def org_stats(request: Request, org_id: uuid.UUID, since: datetime, _=rt.internal_only("integrations")):
+    with db.tx() as conn:
+        rows = db.all_rows(conn, """SELECT i.status, count(*)::int AS n FROM ioc_reports r JOIN iocs i ON i.id=r.ioc_id
+                WHERE r.org_id=%s AND r.created_at >= %s GROUP BY i.status""", (str(org_id), since))
+    by = {r["status"]: r["n"] for r in rows}
+    return ok(request, {"reports": {"total": sum(by.values()), "by_current_status": by}})

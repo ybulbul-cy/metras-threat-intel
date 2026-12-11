@@ -32,7 +32,7 @@ ROUTES: list[tuple[str, str]] = sorted([
     ("/v1/admin/feeds", "threat_intel"),
     ("/v1/compliance/", "compliance"), ("/v1/admin/frameworks", "compliance"),
     ("/v1/webhooks", "integrations"), ("/v1/dashboard/", "integrations"), ("/v1/plans", "integrations"),
-    ("/v1/admin/audit", "integrations"), ("/v1/notifications", "integrations"),
+    ("/v1/admin/audit", "integrations"), ("/v1/notifications", "integrations"), ("/v1/audit", "integrations"),
 ], key=lambda r: -len(r[0]))
 FORWARD = {"authorization", "x-api-key", "x-org-id", "content-type", "accept", "accept-language",
            "idempotency-key", "if-match"}

@@ -165,14 +165,7 @@ def internal_org(request: Request, org_id: uuid.UUID, _=rt.internal_only(*ALL_SE
     return ok(request, jsonable(org))
 
 
-@app.get("/internal/v1/audit")
-def internal_audit(request: Request, org_id: uuid.UUID | None = None, limit_: int = Query(100, alias="limit"),
-                   _=rt.internal_only("integrations")):
-    with db.tx() as conn:
-        rows = db.all_rows(conn, """SELECT event_id, occurred_at, actor, action, resource_type, resource_id, result,
-                org_id, request_id FROM audit_events WHERE (%s::uuid IS NULL OR org_id=%s::uuid)
-                ORDER BY seq DESC LIMIT %s""", (org_id, org_id, min(limit_, 500)))
-    return ok(request, [jsonable(r) for r in rows])
+audit.mount_internal(app, rt)
 
 
 # --------------------------------------------------------------------------- sessions
@@ -968,3 +961,55 @@ def admin_mail(request: Request):
         rows = db.all_rows(conn, """SELECT id, template, locale, status, attempts, last_error, created_at, sent_at
                                     FROM mail_outbox ORDER BY created_at DESC LIMIT 200""")
     return ok(request, [jsonable(r) for r in rows])
+
+
+# --------------------------------------------------------------------------- organization deletion (FR-31)
+PURGE_TARGETS = (("analysis", "/internal/v1/purge-org"), ("url_intel", "/internal/v1/purge-org"),
+                 ("ml", "/internal/v1/feedback/purge-org"), ("threat_intel", "/internal/v1/purge-org"),
+                 ("compliance", "/internal/v1/purge-org"), ("integrations", "/internal/v1/purge-org"))
+
+
+class OrgDeleteIn(BaseModel):
+    password: str = Field(min_length=1, max_length=256)
+    confirm_slug: str = Field(min_length=3, max_length=49)
+
+
+@app.delete("/v1/organizations/{org_id}")
+def org_delete(request: Request, org_id: uuid.UUID, body: OrgDeleteIn):
+    """Owner-only, MFA + password step-up + typed slug. The org is disabled first, then every service purges its
+    data; identity rows go last. A failed purge leaves the org disabled so the same call can be repeated."""
+    org = str(org_id)
+    p = principal(request, org_id=org, roles=OWNER_ROLES, require_mfa=True)
+    with db.tx() as conn:
+        user = db.one(conn, "SELECT password_hash FROM users WHERE id=%s", (p.user_id,))
+        row = db.one(conn, "SELECT * FROM organizations WHERE id=%s FOR UPDATE", (org,))
+        if not verify_password(user["password_hash"], body.password):
+            raise unauthorized("Password is incorrect", "step_up_failed")
+        if not constant_eq(body.confirm_slug.encode(), row["slug"].encode()):
+            raise unprocessable("confirmation_mismatch", "Type the organization's slug to confirm deletion")
+        db.execute(conn, """UPDATE organizations SET status='disabled', disabled_reason='deletion_in_progress',
+                version=version+1, updated_at=now() WHERE id=%s""", (org,))
+        audit.record(conn, actor=p.actor, action="org.delete_requested", resource_type="organization",
+                     resource_id=org, org_id=org, request_id=rid(request))
+    results, failed = {}, []
+    for service, path in PURGE_TARGETS:
+        try:
+            results[service] = rt.internal.json(service, "POST", path, {"org_id": org}, request_id=rid(request))
+        except ApiError as exc:
+            failed.append({"service": service, "code": exc.code})
+    if failed:
+        with db.tx() as conn:
+            audit.record(conn, actor=p.actor, action="org.delete", resource_type="organization", resource_id=org,
+                         result="failure", org_id=org, request_id=rid(request),
+                         meta={"failed": [f["service"] for f in failed]})
+        raise ApiError(503, "purge_incomplete", "Some services could not purge yet; the organization stays disabled "
+                       "and the deletion can be repeated", {"failed": failed})
+    with db.tx() as conn:
+        counts = {"members": db.execute(conn, "DELETE FROM memberships WHERE org_id=%s", (org,)),
+                  "api_keys": db.execute(conn, "DELETE FROM api_keys WHERE org_id=%s", (org,)),
+                  "invitations": db.execute(conn, "DELETE FROM invitations WHERE org_id=%s", (org,))}
+        db.execute(conn, "DELETE FROM organizations WHERE id=%s", (org,))
+        audit.record(conn, actor=p.actor, action="org.delete", resource_type="organization", resource_id=org,
+                     org_id=org, request_id=rid(request),
+                     meta={k: v for k, v in counts.items()} | {"services": len(results)})
+    return ok(request, {"deleted": True, "org_id": org, "identity": counts, "services": results})

@@ -37,6 +37,7 @@ SCORING = {"version": "score-2026.12.1", "model_weight": 0.7, "rules_weight": 0.
            "levels": [["low", 0.30], ["medium", 0.60], ["high", 0.85], ["critical", 1.01]]}
 
 app = create_app("ml")
+audit.mount_internal(app, rt)
 
 
 class State:

@@ -8,7 +8,9 @@ from __future__ import annotations
 import hashlib
 import json
 import uuid
+from datetime import datetime
 
+from fastapi import Query, Request
 from psycopg import Connection
 
 _ALLOWED_META = (str, int, float, bool, type(None))
@@ -96,3 +98,49 @@ CREATE TRIGGER audit_events_no_change BEFORE UPDATE OR DELETE ON audit_events
 GRANT SELECT, INSERT ON audit_events TO :app_role;
 GRANT USAGE ON SEQUENCE audit_events_seq_seq TO :app_role;
 """
+
+
+def query(conn: Connection, *, org_id: str | None, since=None, until=None, action: str | None = None,
+          result: str | None = None, limit: int = 100) -> list[dict]:
+    """Audit rows for the admin views: identifiers and outcome only (meta is reduced to key names)."""
+    with conn.cursor() as cur:
+        cur.execute("""SELECT event_id, occurred_at, actor, action, resource_type, resource_id, result, org_id,
+                request_id, meta FROM audit_events
+                WHERE (%(org)s::uuid IS NULL OR org_id=%(org)s::uuid)
+                  AND (%(since)s::timestamptz IS NULL OR occurred_at >= %(since)s::timestamptz)
+                  AND (%(until)s::timestamptz IS NULL OR occurred_at < %(until)s::timestamptz)
+                  AND (%(action)s::text IS NULL OR action LIKE %(action)s::text || '%%')
+                  AND (%(result)s::text IS NULL OR result=%(result)s::text)
+                ORDER BY seq DESC LIMIT %(limit)s""",
+                    {"org": org_id, "since": since, "until": until, "action": action, "result": result,
+                     "limit": max(1, min(limit, 500))})
+        rows = cur.fetchall()
+    out = []
+    for r in rows:
+        out.append({"event_id": str(r["event_id"]), "occurred_at": r["occurred_at"].isoformat(), "actor": r["actor"],
+                    "action": r["action"], "resource_type": r["resource_type"], "resource_id": r["resource_id"],
+                    "result": r["result"], "org_id": str(r["org_id"]) if r["org_id"] else None,
+                    "request_id": r["request_id"], "meta_keys": sorted((r["meta"] or {}).keys())})
+    return out
+
+
+def mount_internal(app, rt) -> None:
+    """GET /internal/v1/audit on a service, callable only by integrations (the aggregator)."""
+    from . import db
+    from .api import ok
+
+    @app.get("/internal/v1/audit")
+    def internal_audit(request: Request, org_id: str | None = None, since: datetime | None = None,
+                       until: datetime | None = None, action: str | None = Query(None, max_length=80),
+                       result: str | None = Query(None, pattern="^(success|denied|failure)$"),
+                       limit_: int = Query(100, alias="limit", ge=1, le=500), verify: bool = False,
+                       _=rt.internal_only("integrations")):
+        import uuid as _uuid
+        org = str(_uuid.UUID(org_id)) if org_id else None
+        with db.tx() as conn:
+            events = query(conn, org_id=org, since=since, until=until, action=action, result=result, limit=limit_)
+            chain = None
+            if verify:
+                good, n = verify_chain(conn)
+                chain = {"ok": good, "verified_rows": n}
+        return ok(request, {"service": rt.service, "events": events, "chain": chain})

@@ -30,6 +30,7 @@ from .evidence import MAX_BYTES, EvidenceError, Links, Store, check_content, cle
 
 rt = Runtime("compliance")
 app = create_app("compliance", body_limits={"/v1/compliance/assessments/": MAX_BYTES + 65536})
+audit.mount_internal(app, rt)
 STATE = Path(env("MTR_STATE_DIR") or "var/state/compliance")
 if not rt.settings.data_key_b64 or not env("MTR_LINK_SIGNING_KEY"):
     raise ConfigError("compliance needs MTR_DATA_KEY and MTR_LINK_SIGNING_KEY")
@@ -574,3 +575,20 @@ def purge_org(request: Request, body: dict, _=rt.internal_only("identity")):
     for k in keys:
         STORE.delete(k)
     return ok(request, {"deleted_assessments": n, "deleted_evidence": len(keys)})
+
+
+@app.get("/internal/v1/org-stats")
+def org_stats(request: Request, org_id: uuid.UUID, since: datetime, _=rt.internal_only("integrations")):
+    org = str(org_id)
+    with db.tx() as conn:
+        states = db.all_rows(conn, """SELECT state, count(*)::int AS n FROM assessments WHERE org_id=%s
+                AND created_at >= %s GROUP BY state""", (org, since))
+        latest = db.one(conn, """SELECT r.assessment_id, r.version, r.content->>'score_percent' AS score,
+                r.created_at FROM report_versions r WHERE r.org_id=%s AND r.final ORDER BY r.created_at DESC LIMIT 1""",
+                        (org,))
+    by = {r["state"]: r["n"] for r in states}
+    return ok(request, {"assessments": {"total": sum(by.values()), "by_state": by},
+                        "latest_final_report": None if not latest else {
+                            "assessment_id": str(latest["assessment_id"]), "version": latest["version"],
+                            "score_percent": float(latest["score"]) if latest["score"] is not None else None,
+                            "created_at": latest["created_at"].isoformat()}})
