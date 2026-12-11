@@ -1,0 +1,40 @@
+{
+ "tool": "npm audit (npm 10.9.9, registry advisory database)",
+ "run_at": "2026-12-11",
+ "production_only": {
+  "vulnerabilities": {
+   "info": 0,
+   "low": 0,
+   "moderate": 0,
+   "high": 0,
+   "critical": 0,
+   "total": 0
+  },
+  "dependencies": {
+   "prod": 17,
+   "dev": 109,
+   "optional": 79,
+   "peer": 47,
+   "peerOptional": 0,
+   "total": 175
+  }
+ },
+ "all_dependencies": {
+  "vulnerabilities": {
+   "info": 0,
+   "low": 0,
+   "moderate": 0,
+   "high": 0,
+   "critical": 0,
+   "total": 0
+  },
+  "dependencies": {
+   "prod": 17,
+   "dev": 109,
+   "optional": 79,
+   "peer": 47,
+   "peerOptional": 0,
+   "total": 175
+  }
+ }
+}
