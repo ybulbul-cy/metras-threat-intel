@@ -239,7 +239,10 @@ def test_fr29_notifications_from_events_and_read_state(st, platform_admin):
     assert r.status_code == 200, r.text
     for _ in range(3):
         api.post("/v1/analyze/text", {"text": BENIGN, "context": "sms"}, headers=idem())
-    data = wait_for(lambda: (lambda d: d if any(n["topic"] == "quota.exhausted" for n in d["items"]) else None)(
+    # quota.exhausted is written synchronously by integrations; analysis.high_risk arrives through the
+    # analysis outbox relay, so wait until every expected topic is there.
+    expected = {"quota.exhausted"} | ({"analysis.high_risk"} if level in ("high", "critical") else set())
+    data = wait_for(lambda: (lambda d: d if expected <= {n["topic"] for n in d["items"]} else None)(
         api.get("/v1/notifications").json()["data"]))
     topics = [n["topic"] for n in data["items"]]
     assert topics.count("quota.exhausted") == 1, "one quota notice per day, not one per refused request"
