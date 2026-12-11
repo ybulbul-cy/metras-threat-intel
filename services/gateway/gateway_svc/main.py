@@ -47,7 +47,7 @@ HSTS = env_bool("MTR_HSTS", rt.settings.is_prod)
 client = httpx.AsyncClient(timeout=httpx.Timeout(30.0, connect=3.0), follow_redirects=False, trust_env=False,
                       limits=httpx.Limits(max_connections=200, max_keepalive_connections=50))
 
-app = create_app("gateway", max_body_bytes=rt.settings.max_body_bytes, body_limits={UPLOAD_PREFIX: UPLOAD_LIMIT},
+app = create_app("gateway", max_body_bytes=rt.settings.max_body_bytes, body_limits={UPLOAD_PREFIX: UPLOAD_LIMIT, "/v1/admin/feeds/": 2_000_000},
                  ready_checks=[limiter.ping])
 
 
