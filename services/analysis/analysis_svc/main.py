@@ -46,6 +46,18 @@ app = create_app("analysis", ready_checks=[limiter.ping])
 audit.mount_internal(app, rt)
 
 
+def _queue_stats() -> dict:
+    with db.tx() as conn:
+        return db.one(conn, """SELECT count(*) AS depth,
+                 COALESCE(EXTRACT(EPOCH FROM now() - min(created_at)), 0) AS oldest
+                 FROM jobs WHERE status IN ('queued','running')""")
+
+
+# Queue gauges for the alert rules in infra/monitoring/alerts.yml (counts only, no tenant labels).
+app.state.metrics.gauges["mtr_analysis_queue_depth"] = lambda: _queue_stats()["depth"]
+app.state.metrics.gauges["mtr_analysis_queue_oldest_seconds"] = lambda: _queue_stats()["oldest"]
+
+
 def now() -> datetime:
     return datetime.now(timezone.utc)
 

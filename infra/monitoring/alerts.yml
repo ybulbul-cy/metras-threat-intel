@@ -1,0 +1,32 @@
+# Prometheus alerting rules for METRAS (NFR-11). The same thresholds are evaluated by
+# scripts/alert_check.py, which the test suite runs against live scrapes.
+groups:
+  - name: metras
+    rules:
+      - alert: MetrasServiceDown
+        expr: up{job="metras"} == 0
+        for: 2m
+        labels: {severity: page}
+        annotations: {summary: "A METRAS service has not answered its /metrics scrape for 2 minutes"}
+      - alert: MetrasHighErrorRate
+        expr: |
+          (sum by (service) (rate(mtr_http_requests_total{status=~"5.."}[5m]))
+            / sum by (service) (rate(mtr_http_requests_total[5m]))) > 0.05
+          and sum by (service) (rate(mtr_http_requests_total[5m])) > 0.05
+        for: 10m
+        labels: {severity: page}
+        annotations: {summary: "More than 5% of requests to a service end in a 5xx error"}
+      - alert: MetrasAnalysisQueueBacklog
+        expr: mtr_analysis_queue_depth > 200
+        for: 10m
+        labels: {severity: ticket}
+        annotations: {summary: "More than 200 analysis jobs are waiting or running"}
+      - alert: MetrasAnalysisQueueStale
+        expr: mtr_analysis_queue_oldest_seconds > 300
+        for: 5m
+        labels: {severity: page}
+        annotations: {summary: "The oldest unfinished analysis job is older than 5 minutes"}
+      - alert: MetrasWebhookDeadLetters
+        expr: delta(mtr_webhook_deliveries_dlq[1h]) > 0
+        labels: {severity: ticket}
+        annotations: {summary: "Webhook deliveries moved to the dead-letter queue in the last hour"}

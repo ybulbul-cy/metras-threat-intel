@@ -87,10 +87,11 @@ class Metrics:
                 lines.append(f'mtr_http_request_seconds_count{{service="{self.service}",route="{route}"}} {count}')
         for name, fn in self.gauges.items():
             try:
-                lines.append(f"# TYPE {name} gauge")
-                lines.append(f'{name}{{service="{self.service}"}} {float(fn())}')
-            except Exception:  # noqa: BLE001
+                value = float(fn())
+            except Exception:  # noqa: BLE001 - a failing gauge is left out, the scrape still succeeds
                 continue
+            lines.append(f"# TYPE {name} gauge")
+            lines.append(f'{name}{{service="{self.service}"}} {value}')
         return "\n".join(lines) + "\n"
 
 

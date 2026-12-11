@@ -24,6 +24,15 @@ rt = Runtime("integrations")
 HASH_KEY = keyed_hash(env("MTR_DATA_KEY", required=True).encode(), "usage-idempotency")
 DEFAULT_PLAN = "community"
 app = create_app("integrations")
+
+
+def _delivery_count(status: str) -> int:
+    with db.tx() as conn:
+        return db.one(conn, "SELECT count(*) AS n FROM webhook_deliveries WHERE status=%s", (status,))["n"]
+
+
+app.state.metrics.gauges["mtr_webhook_deliveries_pending"] = lambda: _delivery_count("pending")
+app.state.metrics.gauges["mtr_webhook_deliveries_dlq"] = lambda: _delivery_count("dlq")
 if not env("MTR_WEBHOOK_KEY"):
     raise ConfigError("integrations needs MTR_WEBHOOK_KEY")
 SEALER = Sealer(env("MTR_WEBHOOK_KEY"))
