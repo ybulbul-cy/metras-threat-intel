@@ -1,0 +1,203 @@
+# METRAS on one host. Run `python infra/compose/setup.py` first: it writes .env and .secrets/ (never committed).
+# Only the web app and the API gateway are published, and only on 127.0.0.1; every other container sits on
+# internal networks with no route out. All app containers run read-only, without capabilities, as non-root.
+name: ${COMPOSE_PROJECT_NAME:?run infra/compose/setup.py first}
+
+x-hardening: &hardening
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  tmpfs: ["/tmp:size=64m,mode=1777"]
+  restart: unless-stopped
+  logging: {driver: json-file, options: {max-size: "10m", max-file: "3"}}
+
+x-backend: &backend
+  <<: *hardening
+  image: metras-backend:1.0.0
+  environment:
+    MTR_ENV_FILE: /run/secrets/service_env
+  mem_limit: 512m
+  pids_limit: 128
+  networks: [data, app]
+  depends_on:
+    provision: {condition: service_completed_successfully}
+    cache: {condition: service_healthy}
+  healthcheck:
+    test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(urllib.request.urlopen('http://127.0.0.1:8000/health/ready',timeout=3).status!=200)"]
+    interval: 5s
+    timeout: 4s
+    retries: 30
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER_FILE: /run/secrets/db_superuser
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+      POSTGRES_INITDB_ARGS: "--auth-host=scram-sha-256 --auth-local=scram-sha-256"
+    secrets: [db_superuser, db_password]
+    volumes: [db_data:/var/lib/postgresql/data]
+    networks: [data]
+    security_opt: ["no-new-privileges:true"]
+    shm_size: 128m
+    mem_limit: 1g
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "PGPASSWORD=\"$$(cat /run/secrets/db_password)\" psql -q -h 127.0.0.1 -U \"$$(cat /run/secrets/db_superuser)\" -d postgres -c 'select 1' >/dev/null"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+
+  cache:
+    <<: *hardening
+    image: valkey/valkey:8.1-alpine
+    user: "10474:10474"
+    entrypoint: ["valkey-server"]
+    command: ["/run/secrets/cache_conf"]
+    secrets:
+      - {source: cache_conf, target: cache_conf, uid: "10474", gid: "10474", mode: 0400}
+    networks: [data]
+    mem_limit: 320m
+    healthcheck:
+      test: ["CMD-SHELL", "valkey-cli -a \"$$(sed -n 's/^requirepass //p' /run/secrets/cache_conf)\" --no-auth-warning ping | grep -q PONG"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  provision:
+    <<: *backend
+    build:
+      context: ../..
+      dockerfile: infra/docker/backend.Dockerfile
+      secrets: [extra_ca]
+    restart: "no"
+    command: ["provision"]
+    environment:
+      MTR_CFG_FILE: /run/secrets/deploy_cfg
+      MTR_PG_HOST: db
+    secrets:
+      - {source: deploy_cfg, target: deploy_cfg, uid: "10473", gid: "10473", mode: 0400}
+    networks: [data]
+    depends_on:
+      db: {condition: service_healthy}
+    healthcheck: {disable: true}
+
+  mailsink:
+    <<: *hardening
+    image: metras-backend:1.0.0
+    command: ["mailsink"]
+    volumes: [mail:/var/lib/metras]
+    networks: [app]
+    mem_limit: 128m
+    depends_on:
+      provision: {condition: service_completed_successfully}
+
+  identity:
+    <<: *backend
+    command: ["identity"]
+    secrets: [{source: identity_env, target: service_env, uid: "10473", gid: "10473", mode: 0400}]
+    volumes: [identity_state:/var/lib/metras]
+  ml:
+    <<: *backend
+    command: ["ml"]
+    secrets: [{source: ml_env, target: service_env, uid: "10473", gid: "10473", mode: 0400}]
+    volumes: [ml_state:/var/lib/metras]
+  url-intel:
+    <<: *backend
+    command: ["url_intel"]
+    networks: [data, app, egress]
+    secrets: [{source: url_intel_env, target: service_env, uid: "10473", gid: "10473", mode: 0400}]
+    volumes: [url_intel_state:/var/lib/metras]
+  threat-intel:
+    <<: *backend
+    command: ["threat_intel"]
+    networks: [data, app, egress]
+    secrets: [{source: threat_intel_env, target: service_env, uid: "10473", gid: "10473", mode: 0400}]
+    volumes: [threat_intel_state:/var/lib/metras]
+  analysis:
+    <<: *backend
+    command: ["analysis"]
+    secrets: [{source: analysis_env, target: service_env, uid: "10473", gid: "10473", mode: 0400}]
+    volumes: [analysis_state:/var/lib/metras]
+  compliance:
+    <<: *backend
+    command: ["compliance"]
+    secrets: [{source: compliance_env, target: service_env, uid: "10473", gid: "10473", mode: 0400}]
+    volumes: [compliance_state:/var/lib/metras]
+  integrations:
+    <<: *backend
+    command: ["integrations"]
+    networks: [data, app, egress]
+    secrets: [{source: integrations_env, target: service_env, uid: "10473", gid: "10473", mode: 0400}]
+    volumes: [integrations_state:/var/lib/metras]
+  gateway:
+    <<: *backend
+    command: ["gateway"]
+    networks: [app, edge]
+    ports: ["127.0.0.1:${METRAS_GATEWAY_PORT:?}:8000"]
+    secrets: [{source: gateway_env, target: service_env, uid: "10473", gid: "10473", mode: 0400}]
+    volumes: [gateway_state:/var/lib/metras]
+    depends_on:
+      identity: {condition: service_healthy}
+      analysis: {condition: service_healthy}
+      url-intel: {condition: service_healthy}
+      threat-intel: {condition: service_healthy}
+      compliance: {condition: service_healthy}
+      integrations: {condition: service_healthy}
+      ml: {condition: service_started}
+
+  web:
+    <<: *hardening
+    image: metras-web:1.0.0
+    build:
+      context: ../../frontend
+      dockerfile: ../infra/docker/web.Dockerfile
+      secrets: [extra_ca]
+    tmpfs: ["/tmp:size=64m,mode=1777", "/app/.next/cache:size=64m,uid=10475,gid=10475"]
+    environment:
+      METRAS_GATEWAY_URL: http://gateway:8000
+      METRAS_COOKIE_SECURE: "false"   # loopback demo over plain HTTP; set "true" behind TLS
+    networks: [edge]
+    ports: ["127.0.0.1:${METRAS_WEB_PORT:?}:3000"]
+    mem_limit: 512m
+    pids_limit: 256
+    depends_on:
+      gateway: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/login').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 5s
+      timeout: 4s
+      retries: 30
+
+networks:
+  data: {internal: true}
+  app: {internal: true}
+  edge: {}
+  egress: {}
+
+volumes:
+  db_data: {}
+  mail: {}
+  identity_state: {}
+  ml_state: {}
+  url_intel_state: {}
+  threat_intel_state: {}
+  analysis_state: {}
+  compliance_state: {}
+  integrations_state: {}
+  gateway_state: {}
+
+secrets:
+  extra_ca: {file: "${METRAS_BUILD_CA:-./.secrets/no_ca}"}
+  deploy_cfg: {file: .secrets/cfg.json}
+  db_superuser: {file: .secrets/db_superuser}
+  db_password: {file: .secrets/db_password}
+  cache_conf: {file: .secrets/cache.conf}
+  identity_env: {file: .secrets/identity.env}
+  ml_env: {file: .secrets/ml.env}
+  url_intel_env: {file: .secrets/url_intel.env}
+  threat_intel_env: {file: .secrets/threat_intel.env}
+  analysis_env: {file: .secrets/analysis.env}
+  compliance_env: {file: .secrets/compliance.env}
+  integrations_env: {file: .secrets/integrations.env}
+  gateway_env: {file: .secrets/gateway.env}

@@ -269,13 +269,13 @@ def pg_up(cfg: dict) -> None:
 
 def super_dsn(cfg: dict, db: str | None = None) -> str:
     pg = cfg["pg"]
-    return psycopg.conninfo.make_conninfo(host="127.0.0.1", port=pg["port"], user=pg["superuser"],
+    return psycopg.conninfo.make_conninfo(host=os.environ.get("MTR_PG_HOST", "127.0.0.1"), port=pg["port"], user=pg["superuser"],
                                           password=pg["password"], dbname=db or "postgres")
 
 
 def role_dsn(cfg: dict, user: str, password: str) -> str:
     pg = cfg["pg"]
-    return psycopg.conninfo.make_conninfo(host="127.0.0.1", port=pg["port"], user=user, password=password,
+    return psycopg.conninfo.make_conninfo(host=os.environ.get("MTR_PG_HOST", "127.0.0.1"), port=pg["port"], user=user, password=password,
                                           dbname=pg["db"])
 
 

@@ -25,7 +25,8 @@ class Sink:
 
 def main():
     port, directory = int(sys.argv[1]), Path(sys.argv[2])
-    controller = Controller(Sink(directory), hostname="127.0.0.1", port=port)
+    host = sys.argv[3] if len(sys.argv) > 3 else "127.0.0.1"  # a container listens on its own network only
+    controller = Controller(Sink(directory), hostname=host, port=port)
     controller.start()
     try:
         while True:

@@ -1,0 +1,12 @@
+**/.venv
+**/node_modules
+**/.next
+**/__pycache__
+**/*.pyc
+var
+run
+dist
+.git
+infra/compose/.secrets
+**/.env*
+frontend/coverage
