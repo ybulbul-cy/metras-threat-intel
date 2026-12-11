@@ -1,0 +1,121 @@
+{
+ "code": "DEMO-SYNTH",
+ "version": "1.0.0",
+ "title_ar": "إطار تجريبي اصطناعي (ليس NCA/NESA)",
+ "title_en": "Synthetic demo framework (not NCA/NESA)",
+ "published_at": "2026-12-01",
+ "source_url": null,
+ "licence": "CC0-1.0; written for the METRAS test suite; not an official control text",
+ "is_demo": true,
+ "controls": [
+  {
+   "control_code": "GOV-1",
+   "domain": "governance",
+   "question_ar": "هل لدى المؤسسة سياسة أمن معلومات معتمدة ومراجعة خلال آخر 12 شهراً؟",
+   "question_en": "Does the organisation have an approved information security policy reviewed in the last 12 months?",
+   "guidance_ar": "اعتمد سياسة مكتوبة وحدد مالكها وموعد مراجعتها السنوية.",
+   "guidance_en": "Adopt a written policy, name its owner and set an annual review date.",
+   "weight": 3
+  },
+  {
+   "control_code": "GOV-2",
+   "domain": "governance",
+   "question_ar": "هل توجد سجلات بالأصول الرقمية الحساسة ومالكيها؟",
+   "question_en": "Is there an inventory of sensitive digital assets and their owners?",
+   "guidance_ar": "أنشئ سجلاً للأصول يحدد التصنيف والمالك.",
+   "guidance_en": "Create an asset register with classification and owner.",
+   "weight": 2
+  },
+  {
+   "control_code": "GOV-3",
+   "domain": "governance",
+   "question_ar": "هل يتلقى الموظفون توعية دورية بالتصيد والهندسة الاجتماعية؟",
+   "question_en": "Do staff receive regular phishing and social-engineering awareness training?",
+   "guidance_ar": "نفذ برنامج توعية فصلياً مع اختبارات محاكاة.",
+   "guidance_en": "Run a quarterly awareness programme with simulations.",
+   "weight": 2
+  },
+  {
+   "control_code": "IAM-1",
+   "domain": "identity",
+   "question_ar": "هل التحقق متعدد العوامل مفعّل لكل الحسابات الإدارية؟",
+   "question_en": "Is multi-factor authentication enforced for all administrative accounts?",
+   "guidance_ar": "فعّل MFA إلزامياً للحسابات الإدارية والوصول عن بعد.",
+   "guidance_en": "Enforce MFA for admin accounts and remote access.",
+   "weight": 4
+  },
+  {
+   "control_code": "IAM-2",
+   "domain": "identity",
+   "question_ar": "هل تُراجع صلاحيات المستخدمين دورياً وتُلغى عند انتهاء الحاجة؟",
+   "question_en": "Are user privileges reviewed regularly and removed when no longer needed?",
+   "guidance_ar": "راجع الصلاحيات كل ربع سنة ووثّق الإلغاء.",
+   "guidance_en": "Review privileges quarterly and document removals.",
+   "weight": 3
+  },
+  {
+   "control_code": "IAM-3",
+   "domain": "identity",
+   "question_ar": "هل تُمنع الحسابات المشتركة وكلمات المرور الافتراضية؟",
+   "question_en": "Are shared accounts and default passwords prohibited?",
+   "guidance_ar": "استبدل الحسابات المشتركة بحسابات فردية وغيّر كل كلمة مرور افتراضية.",
+   "guidance_en": "Replace shared accounts with individual ones and change every default password.",
+   "weight": 3
+  },
+  {
+   "control_code": "PRT-1",
+   "domain": "protection",
+   "question_ar": "هل تُطبَّق تحديثات الأمان الحرجة خلال مدة محددة؟",
+   "question_en": "Are critical security updates applied within a defined time?",
+   "guidance_ar": "حدد مهلة لا تتجاوز 14 يوماً للتحديثات الحرجة.",
+   "guidance_en": "Set a deadline of at most 14 days for critical updates.",
+   "weight": 3
+  },
+  {
+   "control_code": "PRT-2",
+   "domain": "protection",
+   "question_ar": "هل البيانات الحساسة مشفرة أثناء النقل والتخزين؟",
+   "question_en": "Is sensitive data encrypted in transit and at rest?",
+   "guidance_ar": "استخدم TLS للنقل وتشفيراً معتمداً للتخزين.",
+   "guidance_en": "Use TLS in transit and approved encryption at rest.",
+   "weight": 3
+  },
+  {
+   "control_code": "PRT-3",
+   "domain": "protection",
+   "question_ar": "هل توجد نسخ احتياطية منفصلة ومختبرة للاستعادة؟",
+   "question_en": "Are there separate, restore-tested backups?",
+   "guidance_ar": "احتفظ بنسخة منفصلة واختبر الاستعادة مرة كل ربع سنة على الأقل.",
+   "guidance_en": "Keep an isolated copy and test restores at least quarterly.",
+   "weight": 3
+  },
+  {
+   "control_code": "RSP-1",
+   "domain": "response",
+   "question_ar": "هل لدى المؤسسة خطة استجابة للحوادث محددة الأدوار؟",
+   "question_en": "Does the organisation have an incident response plan with defined roles?",
+   "guidance_ar": "وثّق الخطة وحدد جهات الاتصال والتصعيد.",
+   "guidance_en": "Document the plan with contacts and escalation.",
+   "weight": 3
+  },
+  {
+   "control_code": "RSP-2",
+   "domain": "response",
+   "question_ar": "هل تُجمع السجلات الأمنية وتُحفظ لمدة محددة؟",
+   "question_en": "Are security logs collected and retained for a defined period?",
+   "guidance_ar": "اجمع السجلات مركزياً واحتفظ بها 12 شهراً على الأقل.",
+   "guidance_en": "Centralise logs and retain them for at least 12 months.",
+   "weight": 2
+  },
+  {
+   "control_code": "RSP-3",
+   "domain": "response",
+   "question_ar": "هل تُجرى تمارين حوادث دورية وتُوثّق الدروس المستفادة؟",
+   "question_en": "Are incident exercises held regularly with lessons documented?",
+   "guidance_ar": "نفذ تمريناً سنوياً على الأقل وتابع الإجراءات التصحيحية.",
+   "guidance_en": "Hold at least one exercise a year and track corrective actions.",
+   "weight": 2
+  }
+ ],
+ "content_hash": "e9b851815b43aefc971560a81ac02387ad9a9fc1998708fd46914fcb5a32ea00"
+}
