@@ -72,7 +72,7 @@ sources, and enables the experimental model for comparison (it is still not used
 ## Docker Compose (production mode)
 
 ```
-python3 infra/compose/setup.py                    # random secrets, project name and ports; --rotate replaces them
+.venv/bin/python infra/compose/setup.py           # needs the project venv (psycopg, cryptography); random secrets, project name and ports; --rotate replaces them
 docker compose --project-directory infra/compose up -d --build
 METRAS_COMPOSE_DIR=$PWD .venv/bin/python -m pytest -q tests/deploy
 ```
