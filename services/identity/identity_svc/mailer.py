@@ -55,6 +55,8 @@ class MailWorker:
         self.starttls = env_bool("MTR_SMTP_STARTTLS", True)
         if env("MTR_ENV", "dev") == "prod" and not self.starttls:
             raise RuntimeError("MTR_SMTP_STARTTLS must be on in prod")
+        # Optional private CA for a relay with an internal certificate; the hostname is still verified.
+        self.ca_file = env("MTR_SMTP_CA_FILE")
         self.user = env("MTR_SMTP_USER")
         self.password = env("MTR_SMTP_PASSWORD")
         self._stop = threading.Event()
@@ -70,7 +72,7 @@ class MailWorker:
         msg.set_content(body.format(**payload))
         with smtplib.SMTP(self.host, self.port, timeout=10) as smtp:
             if self.starttls:
-                smtp.starttls(context=ssl.create_default_context())
+                smtp.starttls(context=ssl.create_default_context(cafile=self.ca_file))
             if self.user:
                 smtp.login(self.user, self.password)
             smtp.send_message(msg)

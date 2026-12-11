@@ -23,10 +23,20 @@ sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "services" / "common")]
 import stack  # noqa: E402
 
 OUT = HERE / ".secrets"
+APP_UID, CACHE_UID = 10473, 10474  # numeric, nameless accounts used inside the images
+
+
+def hand_to(path: Path, uid: int) -> None:
+    """Compose bind-mounts secret files with their host owner, so give each file to the one UID that reads it."""
+    if os.geteuid() == 0:
+        os.chown(path, uid, uid)
+        os.chmod(path, 0o400)
 APP_SERVICES = [n for n in stack.SERVICES]
 
 
 def write_private(path: Path, text: str) -> None:
+    if path.exists():
+        os.chmod(path, 0o600)
     fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
     with os.fdopen(fd, "w", encoding="utf-8") as fh:
         fh.write(text)
@@ -44,6 +54,39 @@ def deployment_cfg() -> dict:
     return cfg
 
 
+def mail_tls(out: Path) -> None:
+    """A private CA and a certificate for the in-cluster mail sink, so identity keeps STARTTLS on (prod rule)."""
+    if (out / "mail_ca.pem").exists():
+        return
+    from datetime import datetime, timedelta, timezone
+
+    from cryptography import x509
+    from cryptography.hazmat.primitives import hashes, serialization
+    from cryptography.hazmat.primitives.asymmetric import ec
+    from cryptography.x509.oid import NameOID
+
+    now = datetime.now(timezone.utc)
+    ca_key = ec.generate_private_key(ec.SECP256R1())
+    ca_name = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, f"metras-mail-ca-{secrets.token_hex(4)}")])
+    ca = (x509.CertificateBuilder().subject_name(ca_name).issuer_name(ca_name).public_key(ca_key.public_key())
+          .serial_number(x509.random_serial_number()).not_valid_before(now).not_valid_after(now + timedelta(days=365))
+          .add_extension(x509.BasicConstraints(ca=True, path_length=0), critical=True)
+          .add_extension(x509.KeyUsage(False, False, False, False, False, True, True, False, False), critical=True)
+          .sign(ca_key, hashes.SHA256()))
+    key = ec.generate_private_key(ec.SECP256R1())
+    cert = (x509.CertificateBuilder().subject_name(x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, "mailsink")]))
+            .issuer_name(ca_name).public_key(key.public_key()).serial_number(x509.random_serial_number())
+            .not_valid_before(now).not_valid_after(now + timedelta(days=365))
+            .add_extension(x509.SubjectAlternativeName([x509.DNSName("mailsink")]), critical=False)
+            .add_extension(x509.ExtendedKeyUsage([x509.oid.ExtendedKeyUsageOID.SERVER_AUTH]), critical=False)
+            .sign(ca_key, hashes.SHA256()))
+    pem = serialization.Encoding.PEM
+    write_private(out / "mail_ca.pem", ca.public_bytes(pem).decode())
+    write_private(out / "mail_cert.pem", cert.public_bytes(pem).decode())
+    write_private(out / "mail_key.pem", key.private_bytes(pem, serialization.PrivateFormat.PKCS8,
+                                                          serialization.NoEncryption()).decode())
+
+
 def service_env(cfg: dict, name: str) -> dict:
     env = stack.service_env(cfg, name, mode="prod")
     for key in ("PATH", "HOME", "PYTHONPATH", "MTR_STATE_DIR", "LANG", "PYTHONDONTWRITEBYTECODE"):
@@ -56,7 +99,8 @@ def service_env(cfg: dict, name: str) -> dict:
                              f"password={svc['app_password']} sslmode=disable")
     env["MTR_REDIS_URL"] = f"redis://:{cfg['redis']['password']}@cache:6379/0"
     if name == "identity":
-        env.update({"MTR_SMTP_HOST": "mailsink", "MTR_SMTP_PORT": "2525",
+        env.update({"MTR_SMTP_HOST": "mailsink", "MTR_SMTP_PORT": "2525", "MTR_SMTP_STARTTLS": "true",
+                    "MTR_SMTP_CA_FILE": "/run/secrets/mail_ca",
                     "MTR_PUBLIC_BASE_URL": f"http://127.0.0.1:{cfg['published']['web']}"})
     return env
 
@@ -73,6 +117,7 @@ def main() -> None:
     else:
         cfg = deployment_cfg()
         write_private(cfg_path, json.dumps(cfg, indent=2))
+    mail_tls(OUT)
     for name in APP_SERVICES:
         env = service_env(cfg, name)
         write_private(OUT / f"{name}.env", "".join(f"{k}={v}\n" for k, v in sorted(env.items())))
@@ -87,6 +132,13 @@ def main() -> None:
     write_private(HERE / ".env", f"COMPOSE_PROJECT_NAME={cfg['project']}\n"
                                  f"METRAS_WEB_PORT={cfg['published']['web']}\n"
                                  f"METRAS_GATEWAY_PORT={cfg['published']['gateway']}\n")
+    for f in OUT.iterdir():
+        if f.name.endswith((".env", ".pem")) or f.name == "cfg.json":
+            hand_to(f, APP_UID)
+        elif f.name == "cache.conf":
+            hand_to(f, CACHE_UID)
+    if os.geteuid() != 0:
+        print("note: not root, so secret files keep your UID; with rootless Docker map it to the image UIDs")
     print(f"secrets in {OUT.relative_to(ROOT)}; project {cfg['project']}; "
           f"web on 127.0.0.1:{cfg['published']['web']}, API on 127.0.0.1:{cfg['published']['gateway']}")
 

@@ -86,6 +86,10 @@ services:
     <<: *hardening
     image: metras-backend:1.0.0
     command: ["mailsink"]
+    environment:
+      MTR_SMTP_TLS_CERT: /run/secrets/mail_cert
+      MTR_SMTP_TLS_KEY: /run/secrets/mail_key
+    secrets: [mail_cert, mail_key]
     volumes: [mail:/var/lib/metras]
     networks: [app]
     mem_limit: 128m
@@ -95,7 +99,7 @@ services:
   identity:
     <<: *backend
     command: ["identity"]
-    secrets: [{source: identity_env, target: service_env, uid: "10473", gid: "10473", mode: 0400}]
+    secrets: [{source: identity_env, target: service_env, uid: "10473", gid: "10473", mode: 0400}, mail_ca]
     volumes: [identity_state:/var/lib/metras]
   ml:
     <<: *backend
@@ -193,6 +197,9 @@ secrets:
   db_superuser: {file: .secrets/db_superuser}
   db_password: {file: .secrets/db_password}
   cache_conf: {file: .secrets/cache.conf}
+  mail_ca: {file: .secrets/mail_ca.pem}
+  mail_cert: {file: .secrets/mail_cert.pem}
+  mail_key: {file: .secrets/mail_key.pem}
   identity_env: {file: .secrets/identity.env}
   ml_env: {file: .secrets/ml.env}
   url_intel_env: {file: .secrets/url_intel.env}

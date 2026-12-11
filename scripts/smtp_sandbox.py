@@ -26,7 +26,16 @@ class Sink:
 def main():
     port, directory = int(sys.argv[1]), Path(sys.argv[2])
     host = sys.argv[3] if len(sys.argv) > 3 else "127.0.0.1"  # a container listens on its own network only
-    controller = Controller(Sink(directory), hostname=host, port=port)
+    cert, key = os.environ.get("MTR_SMTP_TLS_CERT"), os.environ.get("MTR_SMTP_TLS_KEY")
+    if cert and key:
+        import ssl
+
+        tls = ssl.create_default_context(ssl.Purpose.CLIENT_AUTH)
+        tls.minimum_version = ssl.TLSVersion.TLSv1_2
+        tls.load_cert_chain(cert, key)
+        controller = Controller(Sink(directory), hostname=host, port=port, tls_context=tls, require_starttls=True)
+    else:
+        controller = Controller(Sink(directory), hostname=host, port=port)
     controller.start()
     try:
         while True:

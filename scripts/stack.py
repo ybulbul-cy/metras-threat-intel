@@ -373,7 +373,7 @@ def service_env(cfg: dict, name: str, mode: str = "test") -> dict:
                     "MTR_PUBLIC_BASE_URL": f"http://127.0.0.1:{cfg['services']['gateway']['port']}",
                     "MTR_SMTP_HOST": "127.0.0.1", "MTR_SMTP_PORT": str(cfg["smtp"]["port"]),
                     "MTR_SMTP_FROM": cfg["smtp"]["from"], "MTR_SMTP_STARTTLS": "false"})
-    if name in ("url_intel", "integrations", "threat_intel"):
+    if name in ("url_intel", "integrations", "threat_intel") and mode == "test":
         # Local test receivers live on this loopback address only; refused in prod by ServiceSettings.
         env["MTR_EGRESS_ALLOW_CIDRS"] = "127.0.0.77/32"
         env["MTR_EGRESS_ALLOW_HTTP"] = "true"
