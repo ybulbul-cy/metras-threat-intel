@@ -1,0 +1,29 @@
+{
+  "backup_file": "metras-20261211T131737Z-e2a475.mtrbak",
+  "backup_bytes": 13660456,
+  "snapshot_at": "2026-12-11T13:17:36.081589+00:00",
+  "tables": 75,
+  "rows": 215658,
+  "tables_mismatched": [],
+  "tables_missing": [],
+  "tables_extra": [],
+  "invalid_indexes_after_reindex": 0,
+  "schema_owners_restored": true,
+  "evidence_files": 7,
+  "evidence_verified": true,
+  "timings_s": {
+    "decrypt_and_unpack": 0.03,
+    "cluster_and_restore": 2.04,
+    "verify_and_reindex": 1.6,
+    "rto_total": 3.67
+  },
+  "rpo_at_drill_s": 5.8,
+  "environment": {
+    "cpus": 4,
+    "postgres": "pg_restore (PostgreSQL) 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)"
+  },
+  "verdict": {
+    "data_consistent": true,
+    "rto_le_4h": true
+  }
+}
