@@ -1,0 +1,6 @@
+[project]
+name = "mtr-common"
+version = "1.0.0"
+requires-python = ">=3.12"
+[tool.setuptools]
+packages = ["mtr_common"]

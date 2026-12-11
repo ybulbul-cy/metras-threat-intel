@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+.next/
+/var/
+/run/
+*.env.local
+.env*
+!.env.example
+/dist/
+/frontend/coverage/
+*.npz.tmp
