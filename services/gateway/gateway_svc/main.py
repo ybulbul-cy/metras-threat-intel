@@ -12,6 +12,7 @@ from fastapi import Request
 from fastapi.responses import Response
 from starlette.concurrency import run_in_threadpool
 
+from mtr_common import client_addr
 from mtr_common.api import create_app
 from mtr_common.config import env_bool, env_int, env_json
 from mtr_common.errors import ApiError, not_found, too_many, unavailable
@@ -52,19 +53,8 @@ app = create_app("gateway", max_body_bytes=rt.settings.max_body_bytes, body_limi
 
 
 def client_ip(request: Request) -> str:
-    peer = request.client.host if request.client else "0.0.0.0"
-    try:
-        peer_ip = ipaddress.ip_address(peer)
-    except ValueError:
-        return "0.0.0.0"
-    # X-Forwarded-For is honoured only when the direct peer is a configured load balancer.
-    if any(peer_ip in net for net in TRUSTED_PROXIES):
-        fwd = request.headers.get("x-forwarded-for", "").split(",")[0].strip()
-        try:
-            return str(ipaddress.ip_address(fwd))
-        except ValueError:
-            pass
-    return str(peer_ip)
+    return client_addr.resolve(request.client.host if request.client else None,
+                               request.headers.get("x-forwarded-for"), TRUSTED_PROXIES)
 
 
 def route_for(path: str) -> str | None:
