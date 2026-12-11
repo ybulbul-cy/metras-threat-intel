@@ -20,4 +20,5 @@ First release, built in the SRS phase order.
 - Phase 8: OpenAPI contracts and tests, security tests, hardened Docker Compose, Kubernetes manifests
   and Terraform, performance and restore measurements, SBOM and licence policy, alert rules.
 
-Known limitations are listed in `docs/ACCEPTANCE_MATRIX.md` and `docs/ARCHITECTURE.md`.
+Acceptance: 39 of 48 requirements PASS (81.25%); test results in `docs/TEST_REPORT.md`. Known limitations
+are listed in `docs/ACCEPTANCE_MATRIX.md` and `docs/ARCHITECTURE.md`.
