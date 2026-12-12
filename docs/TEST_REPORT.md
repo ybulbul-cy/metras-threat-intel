@@ -1,6 +1,6 @@
 # METRAS v1.0.0: test report
 
-Run date: 2026-12-11. Every number here comes from a run on this date; the raw files are listed with
+Run dates: 2026-12-11, plus the Kubernetes deployment and pip-audit runs on 2026-12-12. Every number here comes from a run on the date given; the raw files are listed with
 each section. Statuses per requirement are in `docs/ACCEPTANCE_MATRIX.md`.
 
 ## Environment
@@ -25,8 +25,9 @@ each section. Statuses per requirement are in `docs/ACCEPTANCE_MATRIX.md`.
 | of which security | `tests/security` | 35 | |
 | of which e2e | `tests/e2e` (real `next build` + `next start` behind the gateway) | 3 | |
 | Frontend | `cd frontend && npx vitest run` | 25 in 5 files | 25 passed |
-| Deployment (compose) | `METRAS_COMPOSE_DIR=<clean clone> .venv/bin/python -m pytest -q tests/deploy` | 5 | 5 passed, 13 services healthy, from a fresh clone at commit `ad3de7d` (later commits change only tests and docs, plus the README setup line), then `down -v` |
-| Secret scan | `.venv/bin/python scripts/secret_scan.py` | 195 tracked files | 0 findings |
+| Deployment (compose) | `METRAS_COMPOSE_DIR=<clean clone> .venv/bin/python -m pytest -q tests/deploy/test_compose.py` | 5 | 5 passed, 13 services healthy, from a fresh clone at commit `ad3de7d` (later commits change only tests and docs, plus the README setup line), then `down -v` |
+| Deployment (Kubernetes, 2026-12-12) | `METRAS_K8S_CONTEXT=kind-<name> .venv/bin/python -m pytest -q tests/deploy/test_k8s.py` | 7 | 7 passed on a live `kind` cluster after `tofu apply` and `kubectl apply` (details below) |
+| Secret scan | `.venv/bin/python scripts/secret_scan.py` | 201 tracked files (2026-12-12) | 0 findings |
 
 The backend suite runs against the local stack (`scripts/stack.py up`), which generates every name,
 port and secret at random on first run.
@@ -56,7 +57,26 @@ seed 20261211 (`tests/unit/test_ml_reproducible.py`).
 **NFR-14 supply chain**: CycloneDX 1.5 SBOM `docs/supply-chain/sbom.cdx.json`, 231 components (117
 runtime, each with a licence), checked by `scripts/sbom.py --check`. `npm audit` (npm 10.9.9): 0
 vulnerabilities, production and all 175 dependencies (`docs/supply-chain/npm-audit.json`). Licence
-policy test refuses GPL, AGPL, SSPL, BUSL and similar in runtime dependencies.
+policy test refuses GPL, AGPL, SSPL, BUSL and similar in runtime dependencies. `pip-audit` 2.10.1
+(`--no-deps --disable-pip -r`, 2026-12-12): `requirements.lock` 51 packages, `requirements-dev.lock`
+5 packages, 0 known vulnerabilities, 0 skipped (`docs/supply-chain/pip-audit-*.json`). No CI pipeline.
+
+**NFR-15 / TC-22 Kubernetes deployment** (2026-12-12, this cloud VM only). Tools, each checked against
+the publisher's SHA-256: kind v0.29.0, kubectl v1.33.1, kubeconform v0.7.0, OpenTofu v1.10.5, provider
+hashicorp/kubernetes 2.36.0 (from releases.hashicorp.com, checksum matched the published SHA256SUMS).
+
+- `kubeconform -strict -kubernetes-version 1.33.1 infra/k8s/metras.yaml`: 54 resources, 54 valid, 0 invalid.
+- `tofu fmt -check` and `tofu validate`: success. `tofu apply` on a fresh `kind` cluster (node v1.33.1,
+  random cluster name): 13 resources added (namespace with restricted Pod Security labels, 12 Secrets
+  from freshly generated setup secrets).
+- `kubectl apply -f infra/k8s/metras.yaml`: all 10 Deployments and 2 StatefulSets ready, Job
+  `provision-v1-0-0` complete, every Service ClusterIP, no Ingress.
+- `METRAS_K8S_CONTEXT=kind-<name> pytest tests/deploy/test_k8s.py`: 7 passed in 4.45 s (readiness,
+  restricted PSS, hardened live pod specs and non-root uid, ClusterIP only, default-deny policies cover
+  every workload, register / verify / login / analyze journey through the gateway, web nonce CSP and BFF).
+- Test-cluster limits: single node; kindnet does not enforce NetworkPolicy; this VM has no
+  CAP_SYS_RESOURCE, so a runtime shim raised negative `oom_score_adj` to 0; the local-path
+  provisioner's helper pods needed one retry. The cluster was deleted after the run.
 
 **NFR-11 monitoring**: `scripts/alert_check.py` on the live stack: no alerts firing (exit 0). A stale
 job inserted on purpose raised `MetrasAnalysisQueueStale` (`tests/integration/test_monitoring.py`).
@@ -71,8 +91,7 @@ job inserted on purpose raised `MetrasAnalysisQueueStale` (`tests/integration/te
 | NFR-04 TLS in deployment | Compose publishes plain HTTP on 127.0.0.1 | A TLS reverse proxy with a real certificate |
 | NFR-06 malware scan before availability | No scanning engine with a confirmed licence and signatures | An AV scanning step in the evidence pipeline |
 | NFR-13 manual accessibility pass | Needs a person with keyboard and screen reader | Manual review of the journeys |
-| NFR-14 Python vulnerability scan, CI | Scanner install needs approval; no CI service configured | Run `pip-audit` on the locks; add a CI pipeline |
-| NFR-15 / TC-22 Kubernetes deployment | `kind`, `kubectl`, `kubeconform`, OpenTofu downloaded but not yet approved to run | Approve them, then run the reference deploy test |
+| NFR-14 CI pipeline | No CI service configured (pip-audit and npm audit ran by hand, 0 findings) | Add a CI pipeline that runs the scans as a gate |
 
 ## Fixes made during the final runs
 

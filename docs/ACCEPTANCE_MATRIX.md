@@ -1,14 +1,14 @@
 # METRAS v1.0.0: acceptance matrix
 
 Every row below was checked against its acceptance criterion in `docs/SRS.md` (sections 5 and 6) on
-2026-12-11. Status values: **PASS** (criterion met and shown by a test that ran), **IMPLEMENTED**
+2026-12-11, with the Kubernetes deployment and Python vulnerability scan added on 2026-12-12. Status values: **PASS** (criterion met and shown by a test that ran), **IMPLEMENTED**
 (built, part of the criterion shown by tests, part not executed), **NOT EXECUTED** (cannot be shown
 here, reason given), **FAIL**, **NOT STARTED**. No row has FAIL or NOT STARTED.
 
 Test ids are pytest paths under `tests/` (backend) or `frontend/tests/` (vitest). Commands and counts
 are in `docs/TEST_REPORT.md`.
 
-**Score: 39 / 48 PASS = 81.25%** (FR 30/33, NFR 9/15).
+**Score: 40 / 48 PASS = 83.33%** (FR 30/33, NFR 10/15).
 
 ## Functional requirements
 
@@ -65,8 +65,8 @@ are in `docs/TEST_REPORT.md`.
 | NFR-11 | Monitoring | `integration/test_monitoring.py` (4); `test_security.py::test_nfr11_metrics_have_route_templates_only_and_request_ids_propagate`; `infra/monitoring/alerts.yml`; `scripts/alert_check.py` | PASS | Alert rules are evaluated by the bundled checker; a Prometheus server was not run. |
 | NFR-12 | Restore | `integration/test_backup_restore.py` (8); `docs/backup/restore-drill-latest.json`: 75 tables, 215,658 rows, 0 mismatched, RTO 3.67 s, RPO at drill 5.8 s | PASS | |
 | NFR-13 | Accessibility | `frontend/tests/components.test.tsx` (axe-core in both languages, labelled form fields) | IMPLEMENTED | Automated checks PASS. The manual keyboard and screen-reader pass over the journeys was NOT EXECUTED. axe colour-contrast is disabled in jsdom. |
-| NFR-14 | Supply chain | `requirements*.lock`, `frontend/package-lock.json`; `docs/supply-chain/sbom.cdx.json` (231 components); `docs/supply-chain/npm-audit.json` (0 vulnerabilities); `unit/test_supply_chain.py` | IMPLEMENTED | The Python dependency vulnerability scan was NOT EXECUTED (the scanner install needs approval), and no CI pipeline is configured. |
-| NFR-15 | Operations | `deploy/test_compose.py` (5/5 from a clean clone); `unit/test_infra.py` (static k8s/Terraform checks); `unit/test_catalogue.py::test_demo_catalogue_loads_in_test_mode_and_is_refused_in_prod` | IMPLEMENTED | Compose from a clean checkout PASS. The reference Kubernetes deployment test was NOT EXECUTED: the downloaded `kind`, `kubectl`, `kubeconform` and OpenTofu binaries need approval before they run. |
+| NFR-14 | Supply chain | `requirements*.lock`, `frontend/package-lock.json`; `docs/supply-chain/sbom.cdx.json` (231 components); `docs/supply-chain/npm-audit.json` (0 vulnerabilities); `docs/supply-chain/pip-audit-runtime.json` and `pip-audit-dev.json` (pip-audit 2.10.1, 56 locked packages, 0 vulnerabilities); `unit/test_supply_chain.py` | IMPLEMENTED | Locked dependencies, SBOM and both vulnerability scans ran with 0 findings on 2026-12-12. No CI pipeline is configured, so the scans do not yet run as a CI gate. |
+| NFR-15 | Operations | `deploy/test_compose.py` (5/5 from a clean clone); `deploy/test_k8s.py` (7/7 on a live `kind` cluster); `unit/test_infra.py` (static k8s/Terraform checks); `unit/test_catalogue.py::test_demo_catalogue_loads_in_test_mode_and_is_refused_in_prod` | PASS | Compose from a clean checkout PASS. Reference Kubernetes deployment PASS on 2026-12-12: kubeconform 54/54 valid, `tofu apply` created the namespace and 12 Secrets, all 13 workloads ready, provisioning Job complete, full register, verify, login and analyze journey through the cluster. Limits of the test cluster: single node; kindnet does not enforce NetworkPolicy (policies applied and checked, not enforced); a runtime shim raised negative `oom_score_adj` to 0 because this VM lacks CAP_SYS_RESOURCE. |
 
 ## Test cases (SRS section 6)
 
@@ -93,4 +93,4 @@ are in `docs/TEST_REPORT.md`.
 | TC-19 | PASS | `test_analysis.py::test_tc19_*` |
 | TC-20 | PASS | `test_backup_restore.py::test_restore_drill_into_separate_cluster` (PostgreSQL; search runs on PostgreSQL, so the search index is rebuilt by REINDEX in the drill) |
 | TC-21 | NOT EXECUTED | No real-browser automation here. |
-| TC-22 | IMPLEMENTED | Load and restore PASS; compose deployment PASS; Kubernetes deployment NOT EXECUTED. |
+| TC-22 | PASS | Load and restore PASS; compose deployment PASS; Kubernetes deployment PASS (`deploy/test_k8s.py`, 7/7). |

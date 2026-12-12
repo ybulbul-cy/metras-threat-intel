@@ -1,0 +1,1 @@
+{"dependencies": [{"name": "iniconfig", "version": "2.3.1", "vulns": []}, {"name": "pluggy", "version": "1.7.0", "vulns": []}, {"name": "pygments", "version": "2.21.0", "vulns": []}, {"name": "pytest", "version": "9.2.0", "vulns": []}, {"name": "pyyaml", "version": "6.0.4", "vulns": []}], "fixes": []}

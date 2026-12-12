@@ -92,8 +92,8 @@ docker compose --project-directory infra/compose exec identity python -m identit
 
 `python infra/k8s/render.py` regenerates `infra/k8s/metras.yaml` (`--check` reports drift);
 `infra/terraform` creates the namespace and Secrets from the files produced by the compose setup.
-These are checked statically by `tests/unit/test_infra.py`. A live deployment test on `kind` and
-`kubeconform` / `tofu validate` were not run; see the acceptance matrix.
+These are checked statically by `tests/unit/test_infra.py`. `tests/deploy/test_k8s.py` checks a live
+deployment (set `METRAS_K8S_CONTEXT` to the cluster's kubectl context); it passed 7/7 on `kind`.
 
 ## Backup and restore
 
