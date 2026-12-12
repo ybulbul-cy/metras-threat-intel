@@ -1,5 +1,6 @@
-# METRAS CI. Every job runs with read-only repository access and no secrets: each test stack generates its own
-# random credentials at start-up and throws them away with the runner.
+# METRAS CI. Every job that runs project or third-party code has read-only repository access and no secrets: each
+# test stack generates its own random credentials at start-up and throws them away with the runner. Only
+# publish-screenshots may write, runs no project code, and only touches the ci-screenshots branch.
 name: ci
 
 on:
@@ -150,3 +151,29 @@ jobs:
         run: sudo docker compose --project-directory infra/compose -f infra/compose/compose.yaml logs --no-color --tail 200
       - if: always()
         run: sudo docker compose --project-directory infra/compose -f infra/compose/compose.yaml down -v
+
+  publish-screenshots:
+    name: Publish UI screenshots to the ci-screenshots branch
+    needs: integration
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: ui-screenshots
+          path: shots
+      - name: Push the screenshots as a single orphan commit
+        env:
+          TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          cd shots
+          test "$(ls *.png | wc -l)" -ge 14
+          git init -q -b ci-screenshots
+          git add -- *.png
+          git -c user.name=metras-ci -c user.email=ci@metras.invalid commit -q -m "UI screenshots from ${GITHUB_SHA}"
+          auth=$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)
+          git -c http.extraheader="AUTHORIZATION: basic ${auth}" push -q -f "https://github.com/${REPO}.git" ci-screenshots

@@ -72,28 +72,48 @@ sources, and enables the experimental model for comparison (it is still not used
 ## Docker Compose (production mode)
 
 ```
-.venv/bin/python infra/compose/setup.py           # needs the project venv (psycopg, cryptography); random secrets, project name and ports; --rotate replaces them
-docker compose --project-directory infra/compose up -d --build
-METRAS_COMPOSE_DIR=$PWD .venv/bin/python -m pytest -q tests/deploy
+sudo .venv/bin/python infra/compose/setup.py      # must run as root: random secrets, project name and ports, owned by each service's uid; --rotate replaces them
+sudo docker compose --project-directory infra/compose up -d --build --wait
+sudo env METRAS_COMPOSE_DIR=$PWD PATH=$PATH .venv/bin/python -m pytest -q tests/deploy/test_compose.py
 ```
 
+Setup prints the HTTPS port. The only published port is the TLS edge (nginx, TLS 1.2 and 1.3 only,
+HSTS), bound to `127.0.0.1`; the web app and the API are served from the same `https://` origin
+(`/gw/v1/*`). Setup issues a private CA for the edge: trust `infra/compose/.secrets/edge_ca.pem`, or
+replace `edge.crt`/`edge.key` with a certificate for your own host name. The gateway counts the
+client's address as the edge reports it and ignores `X-Forwarded-For` from anyone else.
+
+Evidence uploads are scanned by ClamAV (`clamav/clamav:1.4`, GPL-2.0, its own container on the
+internal network) before they are stored: an infected file is refused with `422 malware_detected`
+and never written, and a file that was not scanned clean cannot be downloaded. Signatures are those
+baked into the image; rebuild or pull the image to update them.
+
 Behind a TLS-intercepting proxy, pass its CA to the build only as a BuildKit secret
-(`--secret id=extra_ca,src=/path/ca.crt`); it never enters an image layer. Only the web app and the
-gateway publish ports, both on `127.0.0.1`. Put a TLS-terminating reverse proxy in front of the web
-port for any non-local use (see `docs/ARCHITECTURE.md`, deviations).
+(`--secret id=extra_ca,src=/path/ca.crt`); it never enters an image layer.
 
 Create the first platform administrator inside the identity container:
 
 ```
-docker compose --project-directory infra/compose exec identity python -m identity_svc.cli create-admin --email <operator address>
+sudo docker compose --project-directory infra/compose exec identity python -m identity_svc.cli create-admin --email <operator address>
 ```
 
 ## Kubernetes and Terraform
 
-`python infra/k8s/render.py` regenerates `infra/k8s/metras.yaml` (`--check` reports drift);
-`infra/terraform` creates the namespace and Secrets from the files produced by the compose setup.
-These are checked statically by `tests/unit/test_infra.py`. `tests/deploy/test_k8s.py` checks a live
-deployment (set `METRAS_K8S_CONTEXT` to the cluster's kubectl context); it passed 7/7 on `kind`.
+`python infra/k8s/render.py` regenerates `infra/k8s/metras.yaml` (`--check` reports drift; `--pod-cidr`
+sets the pod range the gateway trusts as proxies, default `10.244.0.0/16`). `infra/terraform` creates the
+namespace and Secrets from the files produced by the compose setup (variable `pod_cidr`). These are
+checked statically by `tests/unit/test_infra.py`. `tests/deploy/test_k8s.py` checks a live deployment
+(set `METRAS_K8S_CONTEXT` to the cluster's kubectl context and `METRAS_EDGE_CA` if the CA is elsewhere);
+it passed 10/10 on `kind`, TLS edge and ClamAV included.
+
+## Continuous integration
+
+`.github/workflows/ci.yml` runs on every push and pull request, with read-only repository permissions:
+secret scan, contract and manifest drift checks, unit tests; the supply-chain gate (SBOM check,
+pip-audit on both lock files and `npm audit`, any known vulnerability fails the build); frontend type
+check and tests; the full integration, contract, security and browser suite (Playwright Chromium drives
+the whole journey in Arabic and English and uploads the screenshots as the `ui-screenshots` artifact);
+and the compose deployment from a clean checkout with the real TLS edge and ClamAV.
 
 ## Backup and restore
 
