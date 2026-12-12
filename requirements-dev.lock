@@ -1,6 +1,8 @@
 # Test-only additions on top of requirements.lock.
 -r requirements.lock
+greenlet==3.5.6
 iniconfig==2.3.1
+playwright==1.66.0
 pluggy==1.7.0
 Pygments==2.21.0
 pytest==9.2.0

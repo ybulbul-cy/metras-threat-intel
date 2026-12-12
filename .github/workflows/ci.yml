@@ -1,0 +1,151 @@
+# METRAS CI. Every job runs with read-only repository access and no secrets: each test stack generates its own
+# random credentials at start-up and throws them away with the runner.
+name: ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+  NEXT_TELEMETRY_DISABLED: "1"
+
+jobs:
+  checks:
+    name: Static checks and unit tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: python -m venv .venv && .venv/bin/pip install -q -r requirements-dev.lock
+      - name: No secrets in tracked files
+        run: .venv/bin/python scripts/secret_scan.py
+      - name: API contracts match the services
+        run: .venv/bin/python scripts/export_openapi.py --check
+      - name: Kubernetes manifests match the generator
+        run: .venv/bin/python infra/k8s/render.py --check
+      - name: Unit tests
+        run: .venv/bin/python -m pytest -q tests/unit
+
+  supply-chain:
+    name: Vulnerability scans (NFR-14 gate)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - run: python -m venv .venv && .venv/bin/pip install -q -r requirements-dev.lock
+      - name: SBOM matches the lock files
+        run: .venv/bin/python scripts/sbom.py --check
+      - name: pip-audit (runtime and test dependencies; any known vulnerability fails the build)
+        run: |
+          python -m venv /tmp/audit && /tmp/audit/bin/pip install -q pip-audit==2.10.1
+          /tmp/audit/bin/pip-audit --progress-spinner off -r requirements.lock
+          /tmp/audit/bin/pip-audit --progress-spinner off -r requirements-dev.lock
+      - name: npm audit (high or critical fails the build)
+        working-directory: frontend
+        run: npm audit --package-lock-only --audit-level=high
+
+  frontend:
+    name: Frontend type check and tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - working-directory: frontend
+        run: npm ci --ignore-scripts && npm run typecheck && npm test
+
+  integration:
+    name: Integration, security, contract and browser tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      PLAYWRIGHT_BROWSERS_PATH: /opt/pw-browsers
+      METRAS_SCREENSHOT_DIR: ${{ github.workspace }}/var/screenshots
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - name: PostgreSQL 16 and Redis-compatible cache binaries
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q redis-server
+          sudo systemctl stop redis-server || true
+          ls /usr/lib/postgresql/16/bin/pg_ctl
+      - run: python -m venv .venv && .venv/bin/pip install -q -r requirements-dev.lock
+      - working-directory: frontend
+        run: npm ci --ignore-scripts
+      - name: Chromium for the browser journey
+        run: |
+          sudo mkdir -p "$PLAYWRIGHT_BROWSERS_PATH" && sudo chown "$USER" "$PLAYWRIGHT_BROWSERS_PATH"
+          .venv/bin/python -m playwright install --with-deps chromium
+      - name: Start the local stack (random secrets and ports)
+        run: .venv/bin/python scripts/stack.py up
+      - name: Tests
+        run: .venv/bin/python -m pytest -q -rs tests/integration tests/contract tests/security tests/e2e
+      - name: Browser journey must have run
+        run: test "$(ls var/screenshots/*.png | wc -l)" -ge 14
+      - name: Screenshots of the AR/EN journey
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ui-screenshots
+          path: var/screenshots/
+          if-no-files-found: ignore
+          retention-days: 30
+      - name: Service logs on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: stack-logs
+          path: var/log/
+          retention-days: 7
+      - if: always()
+        run: .venv/bin/python scripts/stack.py down
+
+  deploy-compose:
+    name: Compose deployment with TLS edge and ClamAV
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: python -m venv .venv && .venv/bin/pip install -q -r requirements-dev.lock
+      - name: Build images
+        run: |
+          docker build -q -f infra/docker/backend.Dockerfile -t metras-backend:1.0.0 .
+          docker build -q -f infra/docker/web.Dockerfile -t metras-web:1.0.0 frontend
+      - name: Generate secrets and start
+        run: |
+          .venv/bin/python infra/compose/setup.py
+          docker compose --project-directory infra/compose -f infra/compose/compose.yaml up -d --wait --wait-timeout 600
+      - name: Deployment tests
+        run: METRAS_COMPOSE_DIR=$PWD .venv/bin/python -m pytest -q -rs tests/deploy/test_compose.py
+      - name: Container logs on failure
+        if: failure()
+        run: docker compose --project-directory infra/compose -f infra/compose/compose.yaml logs --no-color --tail 200
+      - if: always()
+        run: docker compose --project-directory infra/compose -f infra/compose/compose.yaml down -v
