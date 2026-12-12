@@ -36,7 +36,9 @@ resource "kubernetes_secret_v1" "service_env" {
     namespace = kubernetes_namespace_v1.sandbox.metadata[0].name
   }
   data = {
-    service_env = file("${var.secrets_dir}/${each.key}.env")
+    # The compose file trusts the compose edge network; in the cluster the gateway trusts the pod range instead.
+    service_env = each.key == "gateway" ? replace(file("${var.secrets_dir}/${each.key}.env"),
+    "/MTR_TRUSTED_PROXIES=.*/", "MTR_TRUSTED_PROXIES=${jsonencode([var.pod_cidr])}") : file("${var.secrets_dir}/${each.key}.env")
   }
 }
 
@@ -80,5 +82,16 @@ resource "kubernetes_secret_v1" "mail_tls" {
     "ca.pem"   = file("${var.secrets_dir}/mail_ca.pem")
     "cert.pem" = file("${var.secrets_dir}/mail_cert.pem")
     "key.pem"  = file("${var.secrets_dir}/mail_key.pem")
+  }
+}
+
+resource "kubernetes_secret_v1" "edge_tls" {
+  metadata {
+    name      = "edge-tls"
+    namespace = kubernetes_namespace_v1.sandbox.metadata[0].name
+  }
+  data = {
+    "cert.pem" = file("${var.secrets_dir}/edge_cert.pem")
+    "key.pem"  = file("${var.secrets_dir}/edge_key.pem")
   }
 }

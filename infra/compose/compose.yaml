@@ -1,6 +1,8 @@
 # METRAS on one host. Run `python infra/compose/setup.py` first: it writes .env and .secrets/ (never committed).
-# Only the web app and the API gateway are published, and only on 127.0.0.1; every other container sits on
-# internal networks with no route out. All app containers run read-only, without capabilities, as non-root.
+# Only the TLS edge is published, and only on 127.0.0.1: it serves the web app at / and the API at /v1/ over
+# TLS 1.2+. The database, cache, mail sink, scanner and most services sit on internal networks with no route out;
+# only the URL and threat-intel adapters and integrations join the egress network. All app containers run
+# read-only, without capabilities, as non-root.
 name: ${COMPOSE_PROJECT_NAME:?run infra/compose/setup.py first}
 
 x-hardening: &hardening
@@ -96,6 +98,22 @@ services:
     depends_on:
       provision: {condition: service_completed_successfully}
 
+  scanner:
+    <<: *hardening
+    image: clamav/clamav:1.4
+    user: "10477:10477"
+    entrypoint: ["clamd", "--foreground", "--config-file=/etc/metras/clamd.conf"]
+    configs: [{source: clamd_conf, target: /etc/metras/clamd.conf}]
+    networks: [app]
+    mem_limit: 2g
+    pids_limit: 64
+    healthcheck:
+      test: ["CMD-SHELL", "printf 'zPING\\0' | nc -w 3 127.0.0.1 3310 | grep -q PONG"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+      start_period: 30s
+
   identity:
     <<: *backend
     command: ["identity"]
@@ -126,6 +144,10 @@ services:
   compliance:
     <<: *backend
     command: ["compliance"]
+    depends_on:
+      provision: {condition: service_completed_successfully}
+      cache: {condition: service_healthy}
+      scanner: {condition: service_healthy}
     secrets: [{source: compliance_env, target: service_env, uid: "10473", gid: "10473", mode: 0400}]
     volumes: [compliance_state:/var/lib/metras]
   integrations:
@@ -138,7 +160,6 @@ services:
     <<: *backend
     command: ["gateway"]
     networks: [data, app, edge]   # data: the rate limiter lives in the cache
-    ports: ["127.0.0.1:${METRAS_GATEWAY_PORT:?}:8000"]
     secrets: [{source: gateway_env, target: service_env, uid: "10473", gid: "10473", mode: 0400}]
     volumes: [gateway_state:/var/lib/metras]
     depends_on:
@@ -160,9 +181,9 @@ services:
     tmpfs: ["/tmp:size=64m,mode=1777", "/app/.next/cache:size=64m,uid=10475,gid=10475"]
     environment:
       METRAS_GATEWAY_URL: http://gateway:8000
-      METRAS_COOKIE_SECURE: "false"   # loopback demo over plain HTTP; set "true" behind TLS
+      METRAS_COOKIE_SECURE: "true"    # served only through the TLS edge
+      METRAS_TRUST_PROXY: "1"         # the edge is the one reverse proxy in front
     networks: [edge]
-    ports: ["127.0.0.1:${METRAS_WEB_PORT:?}:3000"]
     mem_limit: 512m
     pids_limit: 256
     depends_on:
@@ -173,11 +194,36 @@ services:
       timeout: 4s
       retries: 30
 
+  tls-edge:
+    <<: *hardening
+    image: nginxinc/nginx-unprivileged:1.28-alpine
+    user: "10476:10476"
+    entrypoint: ["nginx", "-c", "/etc/metras/nginx.conf", "-g", "daemon off;"]
+    configs: [{source: edge_conf, target: /etc/metras/nginx.conf}]
+    secrets: [edge_cert, edge_key]
+    networks: [edge]
+    ports: ["127.0.0.1:${METRAS_HTTPS_PORT:?}:8443"]
+    mem_limit: 128m
+    pids_limit: 64
+    depends_on:
+      web: {condition: service_healthy}
+      gateway: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "nc", "-z", "127.0.0.1", "8443"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
 networks:
   data: {internal: true}
   app: {internal: true}
-  edge: {}
+  edge:
+    ipam: {config: [{subnet: "${METRAS_EDGE_SUBNET:?}"}]}
   egress: {}
+
+configs:
+  edge_conf: {file: edge/nginx.conf}
+  clamd_conf: {file: scanner/clamd.conf}
 
 volumes:
   db_data: {}
@@ -200,6 +246,8 @@ secrets:
   mail_ca: {file: .secrets/mail_ca.pem}
   mail_cert: {file: .secrets/mail_cert.pem}
   mail_key: {file: .secrets/mail_key.pem}
+  edge_cert: {file: .secrets/edge_cert.pem}
+  edge_key: {file: .secrets/edge_key.pem}
   identity_env: {file: .secrets/identity.env}
   ml_env: {file: .secrets/ml.env}
   url_intel_env: {file: .secrets/url_intel.env}

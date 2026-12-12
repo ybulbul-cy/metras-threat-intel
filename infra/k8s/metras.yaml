@@ -802,6 +802,22 @@
             }
           }
         ]
+      },
+      {
+        "ports": [
+          {
+            "port": 3310
+          }
+        ],
+        "to": [
+          {
+            "podSelector": {
+              "matchLabels": {
+                "app.kubernetes.io/name": "scanner"
+              }
+            }
+          }
+        ]
       }
     ],
     "ingress": [
@@ -1097,6 +1113,13 @@
             "podSelector": {
               "matchLabels": {
                 "app.kubernetes.io/name": "web"
+              }
+            }
+          },
+          {
+            "podSelector": {
+              "matchLabels": {
+                "app.kubernetes.io/name": "tls-edge"
               }
             }
           }
@@ -1413,6 +1436,13 @@
                 "metras/ingress": "true"
               }
             }
+          },
+          {
+            "podSelector": {
+              "matchLabels": {
+                "app.kubernetes.io/name": "tls-edge"
+              }
+            }
           }
         ],
         "ports": [
@@ -1425,6 +1455,143 @@
     "podSelector": {
       "matchLabels": {
         "app.kubernetes.io/name": "web"
+      }
+    },
+    "policyTypes": [
+      "Ingress",
+      "Egress"
+    ]
+  }
+}
+---
+{
+  "apiVersion": "networking.k8s.io/v1",
+  "kind": "NetworkPolicy",
+  "metadata": {
+    "name": "scanner-traffic",
+    "namespace": "metras"
+  },
+  "spec": {
+    "egress": [],
+    "ingress": [
+      {
+        "from": [
+          {
+            "podSelector": {
+              "matchLabels": {
+                "app.kubernetes.io/name": "compliance"
+              }
+            }
+          }
+        ],
+        "ports": [
+          {
+            "port": 3310
+          }
+        ]
+      }
+    ],
+    "podSelector": {
+      "matchLabels": {
+        "app.kubernetes.io/name": "scanner"
+      }
+    },
+    "policyTypes": [
+      "Ingress",
+      "Egress"
+    ]
+  }
+}
+---
+{
+  "apiVersion": "networking.k8s.io/v1",
+  "kind": "NetworkPolicy",
+  "metadata": {
+    "name": "tls-edge-traffic",
+    "namespace": "metras"
+  },
+  "spec": {
+    "egress": [
+      {
+        "ports": [
+          {
+            "port": 53,
+            "protocol": "UDP"
+          },
+          {
+            "port": 53,
+            "protocol": "TCP"
+          }
+        ],
+        "to": [
+          {
+            "namespaceSelector": {
+              "matchLabels": {
+                "kubernetes.io/metadata.name": "kube-system"
+              }
+            },
+            "podSelector": {
+              "matchLabels": {
+                "k8s-app": "kube-dns"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "ports": [
+          {
+            "port": 3000
+          }
+        ],
+        "to": [
+          {
+            "podSelector": {
+              "matchLabels": {
+                "app.kubernetes.io/name": "web"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "ports": [
+          {
+            "port": 8000
+          }
+        ],
+        "to": [
+          {
+            "podSelector": {
+              "matchLabels": {
+                "app.kubernetes.io/name": "gateway"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "ingress": [
+      {
+        "from": [
+          {
+            "namespaceSelector": {
+              "matchLabels": {
+                "metras/ingress": "true"
+              }
+            }
+          }
+        ],
+        "ports": [
+          {
+            "port": 8443
+          }
+        ]
+      }
+    ],
+    "podSelector": {
+      "matchLabels": {
+        "app.kubernetes.io/name": "tls-edge"
       }
     },
     "policyTypes": [
@@ -3877,6 +4044,381 @@
     ],
     "selector": {
       "app.kubernetes.io/name": "web"
+    }
+  }
+}
+---
+{
+  "apiVersion": "v1",
+  "automountServiceAccountToken": false,
+  "kind": "ServiceAccount",
+  "metadata": {
+    "name": "scanner",
+    "namespace": "metras"
+  }
+}
+---
+{
+  "apiVersion": "v1",
+  "data": {
+    "clamd.conf": "# clamd for METRAS evidence uploads (NFR-06). Listens on the internal app network only; signatures are the ones\n# shipped in the pinned image (no update daemon: the internal network has no route out). Limits sit above the\n# 10 MB evidence cap so a whole file is always scanned.\nForeground yes\nLogFile /dev/stdout\nLogTime yes\nLogVerbose no\nTCPSocket 3310\nTCPAddr 0.0.0.0\nDatabaseDirectory /var/lib/clamav\nTemporaryDirectory /tmp\nStreamMaxLength 12M\nMaxFileSize 12M\nMaxScanSize 60M\nMaxThreads 4\nReadTimeout 30\nCommandReadTimeout 10\nExitOnOOM yes\nAlertExceedsMax yes\nAlertEncrypted no\nDetectPUA no\n"
+  },
+  "kind": "ConfigMap",
+  "metadata": {
+    "name": "scanner-conf",
+    "namespace": "metras"
+  }
+}
+---
+{
+  "apiVersion": "apps/v1",
+  "kind": "Deployment",
+  "metadata": {
+    "labels": {
+      "app.kubernetes.io/name": "scanner",
+      "app.kubernetes.io/part-of": "metras",
+      "metras/tier": "support"
+    },
+    "name": "scanner",
+    "namespace": "metras"
+  },
+  "spec": {
+    "replicas": 1,
+    "selector": {
+      "matchLabels": {
+        "app.kubernetes.io/name": "scanner"
+      }
+    },
+    "template": {
+      "metadata": {
+        "labels": {
+          "app.kubernetes.io/name": "scanner",
+          "app.kubernetes.io/part-of": "metras",
+          "metras/tier": "support"
+        }
+      },
+      "spec": {
+        "automountServiceAccountToken": false,
+        "containers": [
+          {
+            "command": [
+              "clamd",
+              "--foreground",
+              "--config-file=/etc/metras/clamd.conf"
+            ],
+            "image": "clamav/clamav:1.4",
+            "imagePullPolicy": "IfNotPresent",
+            "livenessProbe": {
+              "periodSeconds": 20,
+              "tcpSocket": {
+                "port": 3310
+              }
+            },
+            "name": "scanner",
+            "ports": [
+              {
+                "containerPort": 3310,
+                "name": "tcp"
+              }
+            ],
+            "readinessProbe": {
+              "periodSeconds": 5,
+              "tcpSocket": {
+                "port": 3310
+              }
+            },
+            "resources": {
+              "limits": {
+                "cpu": "1",
+                "memory": "2Gi"
+              },
+              "requests": {
+                "cpu": "100m",
+                "memory": "1Gi"
+              }
+            },
+            "securityContext": {
+              "allowPrivilegeEscalation": false,
+              "capabilities": {
+                "drop": [
+                  "ALL"
+                ]
+              },
+              "readOnlyRootFilesystem": true,
+              "runAsGroup": 10477,
+              "runAsNonRoot": true,
+              "runAsUser": 10477,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "startupProbe": {
+              "failureThreshold": 60,
+              "periodSeconds": 5,
+              "tcpSocket": {
+                "port": 3310
+              }
+            },
+            "volumeMounts": [
+              {
+                "mountPath": "/etc/metras",
+                "name": "config",
+                "readOnly": true
+              },
+              {
+                "mountPath": "/tmp",
+                "name": "tmp"
+              }
+            ]
+          }
+        ],
+        "securityContext": {
+          "fsGroup": 10477,
+          "runAsGroup": 10477,
+          "runAsNonRoot": true,
+          "runAsUser": 10477,
+          "seccompProfile": {
+            "type": "RuntimeDefault"
+          }
+        },
+        "serviceAccountName": "scanner",
+        "volumes": [
+          {
+            "configMap": {
+              "name": "scanner-conf"
+            },
+            "name": "config"
+          },
+          {
+            "emptyDir": {
+              "medium": "Memory",
+              "sizeLimit": "64Mi"
+            },
+            "name": "tmp"
+          }
+        ]
+      }
+    }
+  }
+}
+---
+{
+  "apiVersion": "v1",
+  "kind": "Service",
+  "metadata": {
+    "labels": {
+      "app.kubernetes.io/name": "scanner",
+      "app.kubernetes.io/part-of": "metras",
+      "metras/tier": "support"
+    },
+    "name": "scanner",
+    "namespace": "metras"
+  },
+  "spec": {
+    "ports": [
+      {
+        "name": "tcp",
+        "port": 3310
+      }
+    ],
+    "selector": {
+      "app.kubernetes.io/name": "scanner"
+    }
+  }
+}
+---
+{
+  "apiVersion": "v1",
+  "automountServiceAccountToken": false,
+  "kind": "ServiceAccount",
+  "metadata": {
+    "name": "tls-edge",
+    "namespace": "metras"
+  }
+}
+---
+{
+  "apiVersion": "v1",
+  "data": {
+    "nginx.conf": "# TLS edge for METRAS (NFR-04). The only published port: TLS 1.2 and 1.3, AEAD ciphers, HSTS.\n# /v1/ goes to the API gateway, everything else to the web app. Runs read-only as an unprivileged UID.\nworker_processes 2;\npid /tmp/nginx.pid;\nerror_log /dev/stderr warn;\n\nevents { worker_connections 1024; }\n\nhttp {\n    server_tokens off;\n    access_log /dev/stdout;\n    client_body_temp_path /tmp/client_body;\n    proxy_temp_path /tmp/proxy;\n    fastcgi_temp_path /tmp/fastcgi;\n    uwsgi_temp_path /tmp/uwsgi;\n    scgi_temp_path /tmp/scgi;\n\n    client_max_body_size 11m;          # evidence uploads are capped at 10 MB by the service\n    client_body_timeout 15s;\n    client_header_timeout 15s;\n    keepalive_timeout 30s;\n    send_timeout 30s;\n\n    ssl_protocols TLSv1.2 TLSv1.3;\n    ssl_ciphers ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-RSA-CHACHA20-POLY1305:ECDHE-RSA-AES128-GCM-SHA256;\n    ssl_prefer_server_ciphers off;\n    ssl_session_cache shared:tls:10m;\n    ssl_session_timeout 1h;\n    ssl_session_tickets off;\n\n    resolver kube-dns.kube-system.svc.cluster.local valid=10s ipv6=off;\n\n    server {\n        listen 8443 ssl default_server;\n        http2 on;\n        server_name _;\n        ssl_certificate /run/secrets/edge_cert;\n        ssl_certificate_key /run/secrets/edge_key;\n\n        # A plain-HTTP request on the TLS port gets an error page, never content.\n        error_page 497 =400 /tls-required;\n        location = /tls-required { internal; return 400 \"TLS required\\n\"; }\n\n        add_header Strict-Transport-Security \"max-age=63072000; includeSubDomains\" always;\n        add_header X-Content-Type-Options \"nosniff\" always;\n\n        proxy_http_version 1.1;\n        proxy_set_header Host $http_host;\n        proxy_set_header X-Forwarded-For $remote_addr;   # the peer only: a client-sent value is dropped\n        proxy_set_header X-Forwarded-Proto https;\n        proxy_set_header Connection \"\";\n        proxy_read_timeout 60s;\n\n        location /v1/ {\n            set $api http://gateway.metras.svc.cluster.local:8000;\n            proxy_pass $api;\n        }\n        location /health/ { return 404; }\n        location / {\n            set $web http://web.metras.svc.cluster.local:3000;\n            proxy_pass $web;\n        }\n    }\n}\n"
+  },
+  "kind": "ConfigMap",
+  "metadata": {
+    "name": "tls-edge-conf",
+    "namespace": "metras"
+  }
+}
+---
+{
+  "apiVersion": "apps/v1",
+  "kind": "Deployment",
+  "metadata": {
+    "labels": {
+      "app.kubernetes.io/name": "tls-edge",
+      "app.kubernetes.io/part-of": "metras",
+      "metras/tier": "edge"
+    },
+    "name": "tls-edge",
+    "namespace": "metras"
+  },
+  "spec": {
+    "replicas": 2,
+    "selector": {
+      "matchLabels": {
+        "app.kubernetes.io/name": "tls-edge"
+      }
+    },
+    "template": {
+      "metadata": {
+        "labels": {
+          "app.kubernetes.io/name": "tls-edge",
+          "app.kubernetes.io/part-of": "metras",
+          "metras/tier": "edge"
+        }
+      },
+      "spec": {
+        "automountServiceAccountToken": false,
+        "containers": [
+          {
+            "command": [
+              "nginx",
+              "-c",
+              "/etc/metras/nginx.conf",
+              "-g",
+              "daemon off;"
+            ],
+            "image": "nginxinc/nginx-unprivileged:1.28-alpine",
+            "imagePullPolicy": "IfNotPresent",
+            "livenessProbe": {
+              "periodSeconds": 20,
+              "tcpSocket": {
+                "port": 8443
+              }
+            },
+            "name": "tls-edge",
+            "ports": [
+              {
+                "containerPort": 8443,
+                "name": "tcp"
+              }
+            ],
+            "readinessProbe": {
+              "periodSeconds": 5,
+              "tcpSocket": {
+                "port": 8443
+              }
+            },
+            "resources": {
+              "limits": {
+                "cpu": "500m",
+                "memory": "128Mi"
+              },
+              "requests": {
+                "cpu": "50m",
+                "memory": "32Mi"
+              }
+            },
+            "securityContext": {
+              "allowPrivilegeEscalation": false,
+              "capabilities": {
+                "drop": [
+                  "ALL"
+                ]
+              },
+              "readOnlyRootFilesystem": true,
+              "runAsGroup": 10476,
+              "runAsNonRoot": true,
+              "runAsUser": 10476,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "volumeMounts": [
+              {
+                "mountPath": "/etc/metras",
+                "name": "config",
+                "readOnly": true
+              },
+              {
+                "mountPath": "/tmp",
+                "name": "tmp"
+              },
+              {
+                "mountPath": "/run/secrets",
+                "name": "tls",
+                "readOnly": true
+              }
+            ]
+          }
+        ],
+        "securityContext": {
+          "fsGroup": 10476,
+          "runAsGroup": 10476,
+          "runAsNonRoot": true,
+          "runAsUser": 10476,
+          "seccompProfile": {
+            "type": "RuntimeDefault"
+          }
+        },
+        "serviceAccountName": "tls-edge",
+        "volumes": [
+          {
+            "configMap": {
+              "name": "tls-edge-conf"
+            },
+            "name": "config"
+          },
+          {
+            "emptyDir": {
+              "medium": "Memory",
+              "sizeLimit": "64Mi"
+            },
+            "name": "tmp"
+          },
+          {
+            "name": "tls",
+            "secret": {
+              "defaultMode": 256,
+              "items": [
+                {
+                  "key": "cert.pem",
+                  "path": "edge_cert"
+                },
+                {
+                  "key": "key.pem",
+                  "path": "edge_key"
+                }
+              ],
+              "secretName": "edge-tls"
+            }
+          }
+        ]
+      }
+    }
+  }
+}
+---
+{
+  "apiVersion": "v1",
+  "kind": "Service",
+  "metadata": {
+    "labels": {
+      "app.kubernetes.io/name": "tls-edge",
+      "app.kubernetes.io/part-of": "metras",
+      "metras/tier": "edge"
+    },
+    "name": "tls-edge",
+    "namespace": "metras"
+  },
+  "spec": {
+    "ports": [
+      {
+        "name": "tcp",
+        "port": 8443
+      }
+    ],
+    "selector": {
+      "app.kubernetes.io/name": "tls-edge"
     }
   }
 }

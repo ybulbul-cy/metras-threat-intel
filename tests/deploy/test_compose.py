@@ -1,7 +1,8 @@
-"""Smoke tests for a running compose deployment (NFR-15). Point METRAS_COMPOSE_DIR at the checkout whose
-infra/compose stack is up; without it these tests are skipped.
+"""Smoke tests for a running compose deployment (NFR-04 TLS, NFR-06 ClamAV, NFR-15). Point METRAS_COMPOSE_DIR at the checkout
+whose infra/compose stack is up; without it these tests are skipped. Every request goes through the TLS edge and
+verifies its certificate against the CA that setup.py generated.
 
-    METRAS_COMPOSE_DIR=/path/to/clone .venv/bin/python -m pytest -q tests/deploy
+    METRAS_COMPOSE_DIR=/path/to/clone .venv/bin/python -m pytest -q tests/deploy/test_compose.py
 """
 from __future__ import annotations
 
@@ -10,6 +11,8 @@ import json
 import os
 import re
 import secrets
+import socket
+import ssl
 import subprocess
 import time
 import uuid
@@ -23,6 +26,7 @@ DIR = os.environ.get("METRAS_COMPOSE_DIR")
 pytestmark = pytest.mark.skipif(not DIR, reason="METRAS_COMPOSE_DIR not set")
 
 APP = ["identity", "ml", "url-intel", "threat-intel", "analysis", "compliance", "integrations", "gateway"]
+EDGE_CA = Path(DIR or ".", "infra/compose/.secrets/edge_ca.pem")
 
 
 def compose(*args: str, check=True) -> str:
@@ -34,8 +38,12 @@ def compose(*args: str, check=True) -> str:
 @pytest.fixture(scope="module")
 def env():
     values = dict(line.split("=", 1) for line in Path(DIR, "infra/compose/.env").read_text().split())
-    return {"api": f"http://127.0.0.1:{values['METRAS_GATEWAY_PORT']}", "web": f"http://127.0.0.1:{values['METRAS_WEB_PORT']}",
-            "project": values["COMPOSE_PROJECT_NAME"]}
+    base = f"https://127.0.0.1:{values['METRAS_HTTPS_PORT']}"
+    return {"api": base, "web": base, "port": int(values["METRAS_HTTPS_PORT"]), "project": values["COMPOSE_PROJECT_NAME"]}
+
+
+def client(env) -> httpx.Client:
+    return httpx.Client(base_url=env["web"], timeout=15, trust_env=False, verify=ssl.create_default_context(cafile=EDGE_CA))
 
 
 def latest_mail(to_addr: str, after: float, timeout=30) -> email.message.EmailMessage:
@@ -55,20 +63,20 @@ def latest_mail(to_addr: str, after: float, timeout=30) -> email.message.EmailMe
     raise AssertionError("verification mail did not arrive")
 
 
-def test_all_services_healthy_and_only_two_ports_published(env):
+def test_all_services_healthy_and_only_the_tls_port_published(env):
     rows = [json.loads(line) for line in compose("ps", "--format", "json").splitlines() if line.strip()]
     state = {r["Service"]: r for r in rows}
-    for name in APP + ["web", "db", "cache", "mailsink"]:
+    for name in APP + ["web", "db", "cache", "mailsink", "tls-edge"]:
         assert state[name]["State"] == "running", name
-    for name in APP + ["web", "db", "cache"]:
+    for name in APP + ["web", "db", "cache", "tls-edge"]:
         assert "healthy" in state[name]["Status"], (name, state[name]["Status"])
     published = [p for r in rows for p in r.get("Publishers") or [] if p.get("PublishedPort")]
-    assert sorted(r["TargetPort"] for r in published) == [3000, 8000]
+    assert [(p["TargetPort"], p["PublishedPort"]) for p in published] == [(8443, env["port"])]
     assert all(p["URL"] in ("127.0.0.1",) for p in published), published
 
 
 def test_containers_are_hardened(env):
-    for name in APP + ["web", "cache", "mailsink"]:
+    for name in APP + ["web", "cache", "mailsink", "tls-edge", "scanner"]:
         cid = compose("ps", "-q", name).strip()
         info = json.loads(subprocess.run(["docker", "inspect", cid], capture_output=True, text=True, check=True).stdout)[0]
         host, cfg = info["HostConfig"], info["Config"]
@@ -85,7 +93,7 @@ def test_containers_are_hardened(env):
 
 
 def test_internal_services_not_reachable_from_host(env):
-    for name in ["identity", "analysis", "db", "cache"]:
+    for name in ["identity", "analysis", "db", "cache", "web", "gateway"]:
         cid = compose("ps", "-q", name).strip()
         nets = json.loads(subprocess.run(["docker", "inspect", cid], capture_output=True, text=True,
                                          check=True).stdout)[0]["NetworkSettings"]["Ports"]
@@ -93,7 +101,7 @@ def test_internal_services_not_reachable_from_host(env):
 
 
 def test_end_to_end_register_verify_login_analyze(env):
-    c = httpx.Client(base_url=env["api"], timeout=15, trust_env=False)
+    c = client(env)
     addr = f"s{secrets.token_hex(6)}@example.test"
     pw = "Cmp-" + secrets.token_urlsafe(18)
     t0 = time.time()
@@ -123,9 +131,10 @@ def test_end_to_end_register_verify_login_analyze(env):
 
 
 def test_web_app_served_with_nonce_csp_and_bff(env):
-    c = httpx.Client(base_url=env["web"], timeout=15, trust_env=False)
+    c = client(env)
     r = c.get("/login")
     assert r.status_code == 200
+    assert "secure" in "".join(r.headers.get_list("set-cookie")).lower() or not r.headers.get_list("set-cookie")
     csp = r.headers["content-security-policy"]
     nonce = re.search(r"'nonce-([^']+)'", csp).group(1)
     assert "frame-ancestors 'none'" in csp and f'nonce="{nonce}"' in r.text
@@ -134,3 +143,93 @@ def test_web_app_served_with_nonce_csp_and_bff(env):
     r = c.post("/api/session/login", json={"email": "nobody@example.test", "password": "Wrong-" + secrets.token_hex(8)},
                headers={"X-Metras-CSRF": "1"})
     assert r.status_code == 401 and r.json()["error"]["code"] == "invalid_credentials"
+
+
+def tls_handshake(port: int, version: ssl.TLSVersion) -> str:
+    ctx = ssl.create_default_context(cafile=EDGE_CA)
+    ctx.minimum_version = ctx.maximum_version = version
+    with socket.create_connection(("127.0.0.1", port), timeout=5) as raw:
+        with ctx.wrap_socket(raw, server_hostname="localhost") as tls:
+            return tls.version()
+
+
+def test_edge_speaks_tls12_and_tls13_and_presents_a_verifiable_certificate(env):
+    assert tls_handshake(env["port"], ssl.TLSVersion.TLSv1_3) == "TLSv1.3"
+    assert tls_handshake(env["port"], ssl.TLSVersion.TLSv1_2) == "TLSv1.2"
+    with pytest.raises(ssl.SSLCertVerificationError):   # a client without the deployment CA refuses the edge
+        ctx = ssl.create_default_context()
+        with socket.create_connection(("127.0.0.1", env["port"]), timeout=5) as raw:
+            ctx.wrap_socket(raw, server_hostname="localhost").close()
+
+
+def test_edge_refuses_tls10_and_tls11(env):
+    for old in (ssl.TLSVersion.TLSv1, ssl.TLSVersion.TLSv1_1):
+        ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+        ctx.check_hostname, ctx.verify_mode = False, ssl.CERT_NONE
+        try:
+            ctx.minimum_version = ctx.maximum_version = old
+            ctx.set_ciphers("ALL:@SECLEVEL=0")
+        except (ValueError, ssl.SSLError):
+            continue     # this client's OpenSSL cannot even offer it
+        with socket.create_connection(("127.0.0.1", env["port"]), timeout=5) as raw:
+            with pytest.raises((ssl.SSLError, ConnectionResetError)):
+                ctx.wrap_socket(raw, server_hostname="localhost").close()
+
+
+def test_plain_http_on_the_published_port_gets_no_content(env):
+    r = httpx.get(f"http://127.0.0.1:{env['port']}/login", timeout=10, trust_env=False)
+    assert r.status_code == 400 and "nonce" not in r.text and "METRAS" not in r.text
+
+
+def test_edge_sends_hsts_hides_version_and_keeps_health_internal(env):
+    c = client(env)
+    r = c.get("/login")
+    assert r.headers["strict-transport-security"].startswith("max-age=63072000")
+    assert r.headers.get("server") == "nginx"   # no version
+    assert c.get("/health/ready").status_code == 404
+    assert c.get("/v1/account").status_code == 401   # API reachable through the edge, still needs a token
+
+
+def test_client_supplied_forwarded_for_is_not_trusted(env):
+    """The edge overwrites X-Forwarded-For with the peer address, so a spoofed value cannot pick the rate-limit key."""
+    spoof = f"198.51.100.{secrets.randbelow(250) + 1}"
+    assert client(env).get("/v1/account", headers={"X-Forwarded-For": spoof}).status_code == 401
+    cli = ("valkey-cli -a \"$(sed -n 's/^requirepass //p' /run/secrets/cache_conf)\" --no-auth-warning "
+           "--scan --pattern 'gw:ip:*'")
+    keys = compose("exec", "-T", "cache", "sh", "-c", cli).split()
+    assert keys, "the gateway counted the request"
+    assert not [k for k in keys if spoof in k], keys
+
+
+# ---------------------------------------------------------------- NFR-06 against the real ClamAV
+# EICAR, built from parts so that no file in the repository matches it, is sent on stdin.
+EICAR = rb"X5O!P%@AP[4\PZX54(P^)7CC)7}$" + b"EICAR-STANDARD-ANTIVIRUS-" + b"TEST-FILE!$H+H*"
+SCAN_PROBE = """
+import json, os, sys
+from compliance_svc.evidence import EvidenceError, Scanner
+scanner = Scanner(os.environ["MTR_EVIDENCE_SCAN"], prod=True)
+data = sys.stdin.buffer.read()
+out = {"spec": os.environ["MTR_EVIDENCE_SCAN"]}
+try:
+    out["clean"] = scanner.scan(b"%PDF-1.4\\nclean evidence\\n%%EOF\\n")
+    out["eicar"] = scanner.scan(data)
+except EvidenceError as exc:
+    out["error"] = [exc.status, exc.code]
+print(json.dumps(out))
+"""
+
+
+def test_compliance_scans_evidence_with_the_real_clamav(env):
+    cmd = ["docker", "compose", "--project-directory", f"{DIR}/infra/compose", "-f", f"{DIR}/infra/compose/compose.yaml",
+           "exec", "-T", "compliance", "python", "-c", SCAN_PROBE]
+    out = json.loads(subprocess.run(cmd, input=EICAR, capture_output=True, check=True).stdout)
+    assert out["spec"] == "clamd://scanner:3310"
+    assert out["clean"].startswith("ClamAV 1.")
+    assert out["error"] == [422, "malware_detected"] and "eicar" not in out
+
+
+def test_scanner_is_only_reachable_from_the_app_network(env):
+    cid = compose("ps", "-q", "scanner").strip()
+    info = json.loads(subprocess.run(["docker", "inspect", cid], capture_output=True, text=True, check=True).stdout)[0]
+    assert not info["HostConfig"]["PortBindings"]
+    assert set(info["NetworkSettings"]["Networks"]) == {f"{env['project']}_app"}

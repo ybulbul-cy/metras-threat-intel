@@ -26,7 +26,7 @@ from mtr_common.errors import ApiError, conflict, not_found, unprocessable
 from mtr_common.runtime import Runtime, jsonable, page_params
 
 from .catalogue import CatalogueError, canonical, validate
-from .evidence import MAX_BYTES, EvidenceError, Links, Store, check_content, clean_filename
+from .evidence import MAX_BYTES, EvidenceError, Links, Scanner, Store, check_content, clean_filename
 
 rt = Runtime("compliance")
 app = create_app("compliance", body_limits={"/v1/compliance/assessments/": MAX_BYTES + 65536})
@@ -36,6 +36,10 @@ if not rt.settings.data_key_b64 or not env("MTR_LINK_SIGNING_KEY"):
     raise ConfigError("compliance needs MTR_DATA_KEY and MTR_LINK_SIGNING_KEY")
 STORE = Store(STATE / "evidence", rt.settings.data_key_b64)
 LINKS = Links(env("MTR_LINK_SIGNING_KEY"))
+try:
+    SCANNER = Scanner(env("MTR_EVIDENCE_SCAN"), prod=rt.settings.is_prod)
+except ValueError as exc:
+    raise ConfigError(str(exc))
 STATUS_VALUE = {"compliant": 1.0, "partial": 0.5, "non_compliant": 0.0}
 DISCLAIMER_EN = ("Self-assessment based on the answers and evidence your organisation supplied. It is not a "
                  "certification, audit opinion or approval by any authority.")
@@ -343,10 +347,24 @@ async def upload_evidence(request: Request, aid: uuid.UUID, filename: str = Quer
         ctype = check_content(request.headers.get("content-type", ""), data)
     except EvidenceError as exc:
         raise _err(exc)
-    return await run_in_threadpool(_store_evidence, request, p, aid, name, ctype, data)
+    try:
+        engine = await run_in_threadpool(SCANNER.scan, data)
+    except EvidenceError as exc:
+        if exc.code == "malware_detected":
+            await run_in_threadpool(_record_refusal, request, p, aid, name, ctype, data)
+        raise _err(exc)
+    return await run_in_threadpool(_store_evidence, request, p, aid, name, ctype, data, engine)
 
 
-def _store_evidence(request: Request, p, aid, name: str, ctype: str, data: bytes):
+def _record_refusal(request: Request, p, aid, name: str, ctype: str, data: bytes):
+    with db.tx() as conn:
+        audit.record(conn, actor=p.actor, action="evidence.malware_refused", resource_type="assessment",
+                     resource_id=str(aid), org_id=p.org_id, request_id=request.state.request_id,
+                     meta={"filename": name, "type": ctype, "size": len(data),
+                           "sha256": hashlib.sha256(data).hexdigest()})
+
+
+def _store_evidence(request: Request, p, aid, name: str, ctype: str, data: bytes, engine: str = "off"):
     eid, key = str(uuid.uuid4()), uuid.uuid4().hex
     digest = hashlib.sha256(data).hexdigest()
     with db.tx() as conn:
@@ -356,8 +374,10 @@ def _store_evidence(request: Request, p, aid, name: str, ctype: str, data: bytes
         STORE.put(key, eid, data)
         try:
             db.execute(conn, """INSERT INTO evidence_objects (id, org_id, assessment_id, filename, content_type,
-                    size_bytes, sha256, storage_key, uploaded_by) VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s)""",
-                       (eid, p.org_id, a["id"], name, ctype, len(data), digest, key, p.actor))
+                    size_bytes, sha256, storage_key, uploaded_by, scan_status, scan_engine, scanned_at)
+                    VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,now())""",
+                       (eid, p.org_id, a["id"], name, ctype, len(data), digest, key, p.actor,
+                        "clean" if SCANNER.enabled else "off", engine[:120] if SCANNER.enabled else None))
             audit.record(conn, actor=p.actor, action="evidence.upload", resource_type="evidence", resource_id=eid,
                          org_id=p.org_id, request_id=request.state.request_id,
                          meta={"assessment": str(a["id"]), "size": len(data), "type": ctype})
@@ -365,7 +385,8 @@ def _store_evidence(request: Request, p, aid, name: str, ctype: str, data: bytes
             STORE.delete(key)
             raise
     return ok(request, {"id": eid, "filename": name, "content_type": ctype, "size_bytes": len(data),
-                        "sha256": digest}, 201)
+                        "sha256": digest, "scan": {"status": "clean" if SCANNER.enabled else "off",
+                                                    "engine": engine if SCANNER.enabled else None}}, 201)
 
 
 class LinkIn(BaseModel):
@@ -398,6 +419,8 @@ def download_evidence(request: Request, eid: uuid.UUID, exp: int = Query(...), s
                     (str(eid), p.org_id))
         if not ev:
             raise not_found("Evidence not found")
+        if SCANNER.enabled and ev["scan_status"] != "clean":
+            raise ApiError(409, "evidence_not_scanned", "This file has not passed the malware scan")
         audit.record(conn, actor=p.actor, action="evidence.download", resource_type="evidence",
                      resource_id=str(ev["id"]), org_id=p.org_id, request_id=request.state.request_id)
     data = STORE.get(ev["storage_key"], str(ev["id"]))

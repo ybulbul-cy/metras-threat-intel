@@ -244,3 +244,54 @@ def test_tc15_private_evidence_temporary_links_and_immutable_reports(st, framewo
             break
         time.sleep(0.3)
     assert seen == 1
+
+
+# ---------------------------------------------------------------- NFR-06 malware scan before availability
+# The local test stack runs scripts/clamd_fixture.py in place of clamd; the deployment tests use the real ClamAV.
+EICAR = rb"X5O!P%@AP[4\PZX54(P^)7CC)7}$" + b"EICAR-STANDARD-ANTIVIRUS-" + b"TEST-FILE!$H+H*"
+CLAMD_MODE = stack.VAR / "state" / "clamd" / "mode"
+
+
+def evidence_rows(st, aid: str) -> int:
+    with st.db("compliance") as conn:
+        return conn.execute("SELECT count(*) AS n FROM evidence_objects WHERE assessment_id=%s",
+                            (aid,)).fetchone()["n"]
+
+
+def test_nfr06_uploads_are_scanned_and_infected_files_never_stored(st, framework):
+    owner = st.new_user()["api"]
+    aid = start(owner, framework["id"]).json()["data"]["id"]
+    blobs_before = {p for p in EVIDENCE_DIR.rglob("*") if p.is_file()}
+    r = upload(owner, aid, EICAR, "text/plain", "eicar.txt")
+    assert r.status_code == 422 and r.json()["error"]["code"] == "malware_detected", r.text
+    assert evidence_rows(st, aid) == 0
+    assert {p for p in EVIDENCE_DIR.rglob("*") if p.is_file()} == blobs_before
+    with st.db("compliance") as conn:
+        row = conn.execute("""SELECT meta FROM audit_events WHERE resource_id=%s
+                              AND action='evidence.malware_refused'""", (aid,)).fetchone()
+    assert row and row["meta"]["filename"] == "eicar.txt" and len(row["meta"]["sha256"]) == 64
+    # a clean file is stored and marked with the engine that passed it
+    clean = upload(owner, aid, pdf("clean"), "application/pdf")
+    assert clean.status_code == 201, clean.text
+    ev = clean.json()["data"]
+    assert ev["scan"]["status"] == "clean" and ev["scan"]["engine"].startswith("ClamAV")
+    with st.db("compliance") as conn:
+        stored = conn.execute("SELECT scan_status, scanned_at FROM evidence_objects WHERE id=%s",
+                              (ev["id"],)).fetchone()
+    assert stored["scan_status"] == "clean" and stored["scanned_at"] is not None
+    # a file that has not passed the scan is never served, even with a valid link
+    link = owner.post(f"/v1/compliance/evidence/{ev['id']}/link", {"ttl_seconds": 30}).json()["data"]
+    assert owner.get(link["url"]).status_code == 200
+    with st.db("compliance") as conn:
+        conn.execute("UPDATE evidence_objects SET scan_status='unscanned' WHERE id=%s", (ev["id"],))
+    blocked = owner.get(link["url"])
+    assert blocked.status_code == 409 and blocked.json()["error"]["code"] == "evidence_not_scanned"
+    # when the scanner fails, the upload fails closed: nothing is stored
+    CLAMD_MODE.write_text("error")
+    try:
+        r = upload(owner, aid, pdf("while-down"), "application/pdf")
+        assert r.status_code == 503 and r.json()["error"]["code"] == "scanner_error", r.text
+    finally:
+        CLAMD_MODE.unlink()
+    assert evidence_rows(st, aid) == 1
+    assert upload(owner, aid, pdf("after"), "application/pdf").status_code == 201

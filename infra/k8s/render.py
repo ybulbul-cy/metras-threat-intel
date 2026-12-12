@@ -19,9 +19,12 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 NS = "metras"
-APP_UID, CACHE_UID, WEB_UID, DB_UID = 10473, 10474, 10475, 70
+APP_UID, CACHE_UID, WEB_UID, EDGE_UID, SCAN_UID, DB_UID = 10473, 10474, 10475, 10476, 10477, 70
 BACKEND_IMAGE = "metras-backend:1.0.0"
 WEB_IMAGE = "metras-web:1.0.0"
+EDGE_IMAGE = "nginxinc/nginx-unprivileged:1.28-alpine"
+SCAN_IMAGE = "clamav/clamav:1.4"
+COMPOSE = HERE.parent / "compose"
 
 # service -> (k8s name, needs internet egress, callers allowed in besides the gateway)
 SERVICES = {
@@ -135,7 +138,7 @@ def network_policies() -> list[dict]:
     internet = {"to": [{"ipBlock": {"cidr": "0.0.0.0/0", "except": PRIVATE_CIDRS}}], "ports": [{"port": 443}]}
     out = [np("default-deny", {}, ingress=[], egress=[])]
     for svc, (name, needs_internet, callers) in SERVICES.items():
-        sources = ["web"] if name == "gateway" else ["gateway", *callers]
+        sources = ["web", "tls-edge"] if name == "gateway" else ["gateway", *callers]
         ingress = [{"from": ingress_from(sources), "ports": [{"port": 8000}]}]
         if name == "gateway":
             ingress.append({"from": [{"namespaceSelector": {"matchLabels": {"metras/ingress": "true"}}}],
@@ -143,6 +146,8 @@ def network_policies() -> list[dict]:
         egress = [dns, app_8000, data]
         if name == "identity":
             egress.append({"to": ingress_from(["mailsink"]), "ports": [{"port": 2525}]})
+        if name == "compliance":
+            egress.append({"to": ingress_from(["scanner"]), "ports": [{"port": 3310}]})
         if needs_internet:
             egress.append(internet)
         out.append(np(f"{name}-traffic", {"matchLabels": {"app.kubernetes.io/name": name}}, ingress, egress))
@@ -156,10 +161,57 @@ def network_policies() -> list[dict]:
     out.append(np("provision-traffic", {"matchLabels": {"app.kubernetes.io/name": "provision"}},
                   [], [dns, {"to": ingress_from(["db"]), "ports": [{"port": 5432}]}]))
     out.append(np("web-traffic", {"matchLabels": {"app.kubernetes.io/name": "web"}},
-                  [{"from": [{"namespaceSelector": {"matchLabels": {"metras/ingress": "true"}}}],
-                    "ports": [{"port": 3000}]}],
+                  [{"from": [{"namespaceSelector": {"matchLabels": {"metras/ingress": "true"}}},
+                             *ingress_from(["tls-edge"])], "ports": [{"port": 3000}]}],
                   [dns, {"to": ingress_from(["gateway"]), "ports": [{"port": 8000}]}]))
+    out.append(np("scanner-traffic", {"matchLabels": {"app.kubernetes.io/name": "scanner"}},
+                  [{"from": ingress_from(["compliance"]), "ports": [{"port": 3310}]}], []))
+    out.append(np("tls-edge-traffic", {"matchLabels": {"app.kubernetes.io/name": "tls-edge"}},
+                  [{"from": [{"namespaceSelector": {"matchLabels": {"metras/ingress": "true"}}}],
+                    "ports": [{"port": 8443}]}],
+                  [dns, {"to": ingress_from(["web"]), "ports": [{"port": 3000}]},
+                   {"to": ingress_from(["gateway"]), "ports": [{"port": 8000}]}]))
     return out
+
+
+def edge_conf() -> str:
+    """The compose edge config, with names the in-cluster resolver can find (nginx's resolver ignores search domains)."""
+    conf = (COMPOSE / "edge" / "nginx.conf").read_text()
+    for a, b in [("resolver 127.0.0.11 valid=10s ipv6=off;",
+                  "resolver kube-dns.kube-system.svc.cluster.local valid=10s ipv6=off;"),
+                 ("http://gateway:8000", f"http://gateway.{NS}.svc.cluster.local:8000"),
+                 ("http://web:3000", f"http://web.{NS}.svc.cluster.local:3000")]:
+        assert a in conf, a
+        conf = conf.replace(a, b)
+    return conf
+
+
+def simple_deployment(name: str, tier: str, image: str, uid: int, port: int, *, replicas: int, command: list[str],
+                      config: tuple[str, str], extra_mounts: list, extra_volumes: list, resources: dict,
+                      probe_: dict, startup: dict | None = None) -> list[dict]:
+    lab = labels(name, tier)
+    cfg_key, cfg_text = config
+    container = {"name": name, "image": image, "imagePullPolicy": "IfNotPresent", "command": command,
+                 "ports": [{"name": "tcp", "containerPort": port}], "readinessProbe": probe_,
+                 "livenessProbe": {**probe_, "periodSeconds": 20}, "resources": resources,
+                 "securityContext": container_security(uid),
+                 "volumeMounts": [{"name": "config", "mountPath": "/etc/metras", "readOnly": True},
+                                  {"name": "tmp", "mountPath": "/tmp"}, *extra_mounts]}
+    if startup:
+        container["startupProbe"] = startup
+    return [service_account(name),
+            {"apiVersion": "v1", "kind": "ConfigMap", "metadata": {"name": f"{name}-conf", "namespace": NS},
+             "data": {cfg_key: cfg_text}},
+            {"apiVersion": "apps/v1", "kind": "Deployment", "metadata": {"name": name, "namespace": NS, "labels": lab},
+             "spec": {"replicas": replicas, "selector": {"matchLabels": {"app.kubernetes.io/name": name}},
+                      "template": {"metadata": {"labels": lab}, "spec": {
+                          "serviceAccountName": name, "automountServiceAccountToken": False,
+                          "securityContext": pod_security(uid), "containers": [container],
+                          "volumes": [{"name": "config", "configMap": {"name": f"{name}-conf"}},
+                                      {"name": "tmp", "emptyDir": {"medium": "Memory", "sizeLimit": "64Mi"}},
+                                      *extra_volumes]}}}},
+            {"apiVersion": "v1", "kind": "Service", "metadata": {"name": name, "namespace": NS, "labels": lab},
+             "spec": {"selector": {"app.kubernetes.io/name": name}, "ports": [{"name": "tcp", "port": port}]}}]
 
 
 def stateful(name: str, image: str, uid: int, port: int, args: list[str], env: list[dict], secret_mounts: list,
@@ -287,6 +339,25 @@ def manifests() -> list[dict]:
              {"apiVersion": "v1", "kind": "Service", "metadata": {"name": "web", "namespace": NS, "labels": lab},
               "spec": {"selector": {"app.kubernetes.io/name": "web"}, "ports": [{"name": "http", "port": 3000,
                                                                                   "targetPort": "http"}]}}]
+    # malware scanner for evidence uploads (NFR-06): signatures ship in the pinned image, no update daemon
+    docs += simple_deployment(
+        "scanner", "support", SCAN_IMAGE, SCAN_UID, 3310, replicas=1,
+        command=["clamd", "--foreground", "--config-file=/etc/metras/clamd.conf"],
+        config=("clamd.conf", (COMPOSE / "scanner" / "clamd.conf").read_text()), extra_mounts=[], extra_volumes=[],
+        resources={"requests": {"cpu": "100m", "memory": "1Gi"}, "limits": {"cpu": "1", "memory": "2Gi"}},
+        probe_={"tcpSocket": {"port": 3310}, "periodSeconds": 5},
+        startup={"tcpSocket": {"port": 3310}, "periodSeconds": 5, "failureThreshold": 60})
+    # TLS edge (NFR-04): the one entry point an ingress or load balancer should forward to
+    docs += simple_deployment(
+        "tls-edge", "edge", EDGE_IMAGE, EDGE_UID, 8443, replicas=2,
+        command=["nginx", "-c", "/etc/metras/nginx.conf", "-g", "daemon off;"],
+        config=("nginx.conf", edge_conf()),
+        extra_mounts=[{"name": "tls", "mountPath": "/run/secrets", "readOnly": True}],
+        extra_volumes=[{"name": "tls", "secret": {"secretName": "edge-tls", "defaultMode": 0o400,
+                                                  "items": [{"key": "cert.pem", "path": "edge_cert"},
+                                                            {"key": "key.pem", "path": "edge_key"}]}}],
+        resources={"requests": {"cpu": "50m", "memory": "32Mi"}, "limits": {"cpu": "500m", "memory": "128Mi"}},
+        probe_={"tcpSocket": {"port": 8443}, "periodSeconds": 5})
     return docs
 
 
@@ -296,7 +367,16 @@ def to_yaml(docs: list[dict]) -> str:
     return head + "".join(f"---\n{json.dumps(d, indent=2, sort_keys=True)}\n" for d in docs)
 
 
-def secrets_from_compose() -> list[dict]:
+def cluster_env(text: str, pod_cidr: str) -> str:
+    """The compose gateway trusts the compose edge network; in the cluster it trusts the pod range instead
+    (NetworkPolicy lets only web and tls-edge reach the gateway, so only they can set X-Forwarded-For)."""
+    import ipaddress
+    ipaddress.ip_network(pod_cidr)
+    lines = [ln for ln in text.splitlines() if not ln.startswith("MTR_TRUSTED_PROXIES=")]
+    return "\n".join(lines + [f"MTR_TRUSTED_PROXIES={json.dumps([pod_cidr])}"]) + "\n"
+
+
+def secrets_from_compose(pod_cidr: str = "10.244.0.0/16") -> list[dict]:
     out = HERE.parent / "compose" / ".secrets"
     if not (out / "cfg.json").exists():
         raise SystemExit("run infra/compose/setup.py first")
@@ -305,12 +385,15 @@ def secrets_from_compose() -> list[dict]:
     def secret(name, data):
         return {"apiVersion": "v1", "kind": "Secret", "type": "Opaque",
                 "metadata": {"name": name, "namespace": NS}, "data": data}
-    docs = [secret(f"{SERVICES[s][0]}-env", {"service_env": b(out / f"{s}.env")}) for s in SERVICES]
+    docs = [secret(f"{SERVICES[s][0]}-env", {"service_env": b(out / f"{s}.env")}) for s in SERVICES if s != "gateway"]
+    gw = cluster_env((out / "gateway.env").read_text(encoding="utf-8"), pod_cidr)
+    docs.append(secret(f"{SERVICES['gateway'][0]}-env", {"service_env": base64.b64encode(gw.encode()).decode()}))
     docs.append(secret("deploy-cfg", {"cfg.json": b(out / "cfg.json")}))
     docs.append(secret("db-auth", {"superuser": b(out / "db_superuser"), "password": b(out / "db_password")}))
     docs.append(secret("cache-conf", {"cache.conf": b(out / "cache.conf")}))
     docs.append(secret("mail-tls", {"ca.pem": b(out / "mail_ca.pem"), "cert.pem": b(out / "mail_cert.pem"),
                                     "key.pem": b(out / "mail_key.pem")}))
+    docs.append(secret("edge-tls", {"cert.pem": b(out / "edge_cert.pem"), "key.pem": b(out / "edge_key.pem")}))
     return docs
 
 
@@ -318,9 +401,10 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--secrets", action="store_true", help="print Secret objects to stdout (never to a file)")
+    ap.add_argument("--pod-cidr", default="10.244.0.0/16", help="the cluster's pod range (with --secrets)")
     args = ap.parse_args()
     if args.secrets:
-        sys.stdout.write("".join(f"---\n{json.dumps(d)}\n" for d in secrets_from_compose()))
+        sys.stdout.write("".join(f"---\n{json.dumps(d)}\n" for d in secrets_from_compose(args.pod_cidr)))
         return
     text = to_yaml(manifests())
     target = HERE / "metras.yaml"

@@ -19,3 +19,14 @@ variable "namespace" {
   type        = string
   default     = "metras"
 }
+
+variable "pod_cidr" {
+  description = "The cluster's pod address range. The gateway reads X-Forwarded-For only from peers inside it; NetworkPolicy lets only web and tls-edge reach the gateway, so only they can set it."
+  type        = string
+  default     = "10.244.0.0/16"
+
+  validation {
+    condition     = can(cidrhost(var.pod_cidr, 0))
+    error_message = "pod_cidr must be a CIDR range such as 10.244.0.0/16."
+  }
+}

@@ -1,4 +1,4 @@
-"""Reference Kubernetes deployment test (NFR-15, TC-22). Run against a cluster where infra/terraform has created the
+"""Reference Kubernetes deployment test (NFR-15, TC-22; NFR-04 TLS edge and NFR-06 ClamAV in the cluster). Run against a cluster where infra/terraform has created the
 namespace and Secrets and infra/k8s/metras.yaml has been applied; without METRAS_K8S_CONTEXT these tests are skipped.
 
     METRAS_K8S_CONTEXT=kind-<name> .venv/bin/python -m pytest -q tests/deploy/test_k8s.py
@@ -13,11 +13,13 @@ import os
 import re
 import secrets
 import socket
+import ssl
 import subprocess
 import time
 import uuid
 from contextlib import contextmanager
 from email import policy
+from pathlib import Path
 
 import httpx
 import pytest
@@ -25,6 +27,9 @@ import pytest
 CTX = os.environ.get("METRAS_K8S_CONTEXT")
 NS = os.environ.get("METRAS_K8S_NAMESPACE", "metras")
 KUBECTL = os.environ.get("KUBECTL", "kubectl")
+# The CA that infra/compose/setup.py generated for the edge certificate (the Secret edge-tls carries its leaf).
+EDGE_CA = os.environ.get("METRAS_EDGE_CA",
+                         str(Path(__file__).resolve().parents[2] / "infra/compose/.secrets/edge_ca.pem"))
 pytestmark = pytest.mark.skipif(not CTX, reason="METRAS_K8S_CONTEXT not set")
 
 
@@ -173,3 +178,78 @@ def test_web_app_served_with_nonce_csp():
         r = c.post("/api/session/login", json={"email": "nobody@example.test", "password": "Wrong-" + secrets.token_hex(8)},
                    headers={"X-Metras-CSRF": "1"})
         assert r.status_code == 401 and r.json()["error"]["code"] == "invalid_credentials"
+
+
+# ---------------------------------------------------------------- NFR-04 TLS edge in the cluster
+def test_tls_edge_serves_web_and_api_over_tls12_and_tls13_only():
+    with forward("tls-edge", 8443) as base:
+        port = int(base.rsplit(":", 1)[1])
+        for version, name in ((ssl.TLSVersion.TLSv1_3, "TLSv1.3"), (ssl.TLSVersion.TLSv1_2, "TLSv1.2")):
+            ctx = ssl.create_default_context(cafile=EDGE_CA)
+            ctx.minimum_version = ctx.maximum_version = version
+            with socket.create_connection(("127.0.0.1", port), timeout=5) as raw:
+                with ctx.wrap_socket(raw, server_hostname="localhost") as tls:
+                    assert tls.version() == name
+        old = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+        old.check_hostname, old.verify_mode = False, ssl.CERT_NONE
+        try:
+            old.minimum_version = old.maximum_version = ssl.TLSVersion.TLSv1_1
+            old.set_ciphers("ALL:@SECLEVEL=0")
+            offered = True
+        except (ValueError, ssl.SSLError):
+            offered = False
+        if offered:
+            with socket.create_connection(("127.0.0.1", port), timeout=5) as raw:
+                with pytest.raises((ssl.SSLError, ConnectionResetError)):
+                    old.wrap_socket(raw, server_hostname="localhost").close()
+        c = httpx.Client(base_url=f"https://127.0.0.1:{port}", timeout=15, trust_env=False,
+                         verify=ssl.create_default_context(cafile=EDGE_CA))
+        r = c.get("/login")
+        assert r.status_code == 200 and r.headers["strict-transport-security"].startswith("max-age=63072000")
+        assert r.headers.get("server") == "nginx" and "secure" in r.headers.get("set-cookie", "secure").lower()
+        assert c.get("/v1/account").status_code == 401
+        assert c.get("/health/ready").status_code == 404
+        plain = httpx.get(f"http://127.0.0.1:{port}/login", timeout=10, trust_env=False)
+        assert plain.status_code == 400 and "nonce" not in plain.text
+
+
+def test_gateway_counts_the_client_address_not_the_proxy_pod():
+    spoof = f"203.0.113.{secrets.randbelow(200) + 20}"
+    with forward("tls-edge", 8443) as base:
+        port = int(base.rsplit(":", 1)[1])
+        c = httpx.Client(base_url=f"https://127.0.0.1:{port}", timeout=15, trust_env=False,
+                         verify=ssl.create_default_context(cafile=EDGE_CA))
+        assert c.get("/v1/account", headers={"X-Forwarded-For": spoof}).status_code == 401
+    pod = kubectl("get", "pods", "-l", "app.kubernetes.io/name=cache", "-o", "jsonpath={.items[0].metadata.name}")
+    cli = ("valkey-cli -a \"$(sed -n 's/^requirepass //p' /run/secrets/cache/cache.conf)\" --no-auth-warning "
+           "--scan --pattern 'gw:ip:*'")
+    keys = kubectl("exec", pod, "--", "sh", "-c", cli, check=False).split()
+    assert keys, "the gateway rate limiter recorded the request"
+    assert not [k for k in keys if spoof in k], keys
+    edge_ips = {p["status"].get("podIP") for p in objects("pods")
+                if p["metadata"]["labels"].get("app.kubernetes.io/name") in ("tls-edge", "web")}
+    assert not [k for k in keys if k.split(":")[2] in edge_ips], (keys, edge_ips)
+
+
+# ---------------------------------------------------------------- NFR-06 ClamAV in the cluster
+EICAR = rb"X5O!P%@AP[4\PZX54(P^)7CC)7}$" + b"EICAR-STANDARD-ANTIVIRUS-" + b"TEST-FILE!$H+H*"
+SCAN_PROBE = """
+import json, os, sys
+from compliance_svc.evidence import EvidenceError, Scanner
+scanner = Scanner(os.environ["MTR_EVIDENCE_SCAN"], prod=True)
+data = sys.stdin.buffer.read()
+out = {"spec": os.environ["MTR_EVIDENCE_SCAN"]}
+try:
+    out["clean"] = scanner.scan(b"%PDF-1.4\\nclean evidence\\n%%EOF\\n")
+    out["eicar"] = scanner.scan(data)
+except EvidenceError as exc:
+    out["error"] = [exc.status, exc.code]
+print(json.dumps(out))
+"""
+
+
+def test_compliance_scans_evidence_with_the_real_clamav():
+    cmd = [KUBECTL, "--context", CTX, "-n", NS, "exec", "-i", "deploy/compliance", "--", "python", "-c", SCAN_PROBE]
+    out = json.loads(subprocess.run(cmd, input=EICAR, capture_output=True, check=True, timeout=120).stdout)
+    assert out["spec"] == "clamd://scanner:3310" and out["clean"].startswith("ClamAV 1.")
+    assert out["error"] == [422, "malware_detected"] and "eicar" not in out

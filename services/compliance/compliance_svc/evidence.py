@@ -111,3 +111,63 @@ class Links:
             raise EvidenceError(403, "invalid_link", "This download link is not valid")
         if exp < int(time.time()):
             raise EvidenceError(410, "link_expired", "This download link has expired; request a new one")
+
+
+# ---------------------------------------------------------------- malware scan before availability (NFR-06)
+class Scanner:
+    """Scans a whole upload with clamd's INSTREAM command before the file is stored. Anything but a clean verdict
+    keeps the file out: a detection is refused (422) and a scanner that cannot be reached or answers with an error
+    fails closed (503). `MTR_EVIDENCE_SCAN` is `clamd://host:port` or `off`; prod refuses `off`."""
+
+    CHUNK = 64 * 1024
+
+    def __init__(self, spec: str | None, *, prod: bool, timeout: float = 30.0):
+        spec = (spec or ("" if prod else "off")).strip()
+        self.timeout = timeout
+        if spec == "off":
+            if prod:
+                raise ValueError("evidence malware scanning cannot be off in prod")
+            self.host = None
+            return
+        m = re.fullmatch(r"clamd://([A-Za-z0-9.\-]+):(\d{1,5})", spec)
+        if not m:
+            raise ValueError("MTR_EVIDENCE_SCAN must be clamd://host:port or off")
+        self.host, self.port = m.group(1), int(m.group(2))
+
+    @property
+    def enabled(self) -> bool:
+        return self.host is not None
+
+    def _call(self, command: bytes, payload: bytes | None = None) -> str:
+        import socket
+        try:
+            with socket.create_connection((self.host, self.port), timeout=self.timeout) as s:
+                s.sendall(b"z" + command + b"\0")
+                if payload is not None:
+                    for i in range(0, len(payload), self.CHUNK):
+                        chunk = payload[i:i + self.CHUNK]
+                        s.sendall(len(chunk).to_bytes(4, "big") + chunk)
+                    s.sendall(b"\0\0\0\0")
+                reply = b""
+                while not reply.endswith(b"\0"):
+                    part = s.recv(4096)
+                    if not part:
+                        break
+                    reply += part
+        except OSError:
+            raise EvidenceError(503, "scanner_unavailable", "The malware scanner is not reachable; try again later")
+        return reply.rstrip(b"\0").decode("utf-8", "replace").strip()
+
+    def version(self) -> str:
+        return self._call(b"VERSION")
+
+    def scan(self, data: bytes) -> str:
+        """Return the engine/signature version for a clean file; raise EvidenceError otherwise."""
+        if not self.enabled:
+            return "off"
+        reply = self._call(b"INSTREAM", data)
+        if reply == "stream: OK":
+            return self.version()
+        if reply.startswith("stream: ") and reply.endswith(" FOUND"):
+            raise EvidenceError(422, "malware_detected", "The file was refused by the malware scan")
+        raise EvidenceError(503, "scanner_error", "The malware scanner could not check this file; try again later")

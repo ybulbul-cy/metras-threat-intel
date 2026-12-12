@@ -133,6 +133,9 @@ def ensure_fixture_cfg(cfg: dict) -> dict:
     if "fixtures" not in cfg:
         cfg["fixtures"] = {"port": free_port(), "canary_port": free_port(), "key": secrets.token_urlsafe(32)}
         save_cfg(cfg)
+    if "clamd" not in cfg:
+        cfg["clamd"] = {"port": free_port()}
+        save_cfg(cfg)
     return cfg
 
 
@@ -142,6 +145,8 @@ def fix_ports(cfg: dict, running: dict) -> tuple[dict, set]:
     changed = False
     moved = set()
     slots = [("redis", cfg["redis"]), ("smtp", cfg["smtp"])] + list(cfg["services"].items())
+    if "clamd" in cfg:
+        slots.append(("clamd", cfg["clamd"]))
     if "fixtures" in cfg:
         slots.append(("fixtures", cfg["fixtures"]))
         if not ("fixtures" in running and alive(running["fixtures"])) and not _bindable(cfg["fixtures"]["canary_port"]):
@@ -392,6 +397,9 @@ def service_env(cfg: dict, name: str, mode: str = "test") -> dict:
             env.update({"MTR_WEBHOOK_RETRY_BASE_S": "0.3", "MTR_WEBHOOK_MAX_ATTEMPTS": "4", "MTR_WEBHOOK_POLL_S": "0.2"})
     if name == "compliance":
         env["MTR_LINK_SIGNING_KEY"] = cfg["link_signing_key"]
+        if mode == "test" and "clamd" in cfg:
+            # Test stand-in for clamd (scripts/clamd_fixture.py); deployments point this at the real ClamAV.
+            env["MTR_EVIDENCE_SCAN"] = f"clamd://127.0.0.1:{cfg['clamd']['port']}"
     if name == "analysis" and mode == "test":
         # Short lease and retention interval so crash-recovery and retention tests finish quickly;
         # the crash hook is honoured only when MTR_ENV=test.
@@ -455,6 +463,10 @@ def up(mode: str = "test") -> None:
                 "MTR_FIXTURE_KEY": cfg["fixtures"]["key"]}
         spawn("fixtures", [PY, str(ROOT / "scripts" / "adapter_fixtures.py"), str(cfg["fixtures"]["port"]),
                            str(cfg["fixtures"]["canary_port"]), str(fdir)], fenv, running)
+        cdir = VAR / "state" / "clamd"
+        cdir.mkdir(mode=0o700, parents=True, exist_ok=True)
+        spawn("clamd", [PY, str(ROOT / "scripts" / "clamd_fixture.py"), str(cfg["clamd"]["port"]), str(cdir)],
+              {"PATH": os.environ.get("PATH", "/usr/bin:/bin"), "LANG": "C.UTF-8"}, running)
     started = []
     for name, (directory, app, _) in SERVICES.items():
         if not present(name):

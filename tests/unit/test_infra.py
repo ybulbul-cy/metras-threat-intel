@@ -104,11 +104,11 @@ def test_secrets_are_referenced_not_embedded():
     assert '"${each.value}-env"' in tf
 
 
-def test_compose_publishes_only_web_and_gateway_on_loopback():
+def test_compose_publishes_only_the_tls_edge_on_loopback():
     compose = yaml.safe_load((ROOT / "infra/compose/compose.yaml").read_text())
     published = {n: s["ports"] for n, s in compose["services"].items() if s.get("ports")}
-    assert set(published) == {"web", "gateway"}
-    assert all(p.startswith("127.0.0.1:") for ports in published.values() for p in ports)
+    assert published == {"tls-edge": ["127.0.0.1:${METRAS_HTTPS_PORT:?}:8443"]}
+    assert compose["services"]["web"]["environment"]["METRAS_COOKIE_SECURE"] == "true"
     assert compose["networks"]["data"]["internal"] is True and compose["networks"]["app"]["internal"] is True
     for name, svc in compose["services"].items():
         if name == "db":
@@ -120,6 +120,18 @@ def test_compose_publishes_only_web_and_gateway_on_loopback():
         assert set(compose["services"][name]["networks"]) == {"data"}, name
     text = (ROOT / "infra/compose/compose.yaml").read_text()
     assert not re.search(r"(?i)(password|secret)\s*:\s*[\"']?[A-Za-z0-9+/_-]{12,}", text)
+
+
+def test_tls_edge_allows_only_tls12_and_13_with_aead_ciphers_and_hsts():
+    conf = (ROOT / "infra/compose/edge/nginx.conf").read_text()
+    assert re.search(r"^\s*ssl_protocols TLSv1\.2 TLSv1\.3;", conf, re.M)
+    ciphers = re.search(r"ssl_ciphers ([^;]+);", conf).group(1).split(":")
+    assert ciphers and all(c.startswith("ECDHE-") and ("GCM" in c or "CHACHA20" in c) for c in ciphers)
+    assert "Strict-Transport-Security" in conf and "server_tokens off" in conf
+    assert not re.search(r"^\s*listen\s+(?!8443 ssl)", conf, re.M), "every listener is TLS"
+    assert "proxy_set_header X-Forwarded-For $remote_addr;" in conf
+    edge = yaml.safe_load((ROOT / "infra/compose/compose.yaml").read_text())["services"]["tls-edge"]
+    assert re.fullmatch(r"[1-9]\d{3,}:[1-9]\d{3,}", edge["user"])
 
 
 def test_images_run_as_numeric_non_root_users():
@@ -143,3 +155,16 @@ def test_terraform_holds_no_credentials():
 def test_generated_secrets_are_git_ignored(path):
     text = (ROOT / path).read_text()
     assert (".secrets/" in text and ".env" in text) or ".env*" in text
+
+
+def test_cluster_gateway_trusts_the_pod_range_instead_of_the_compose_edge_network():
+    sys.path.insert(0, str(ROOT / "infra/k8s"))
+    import render
+    text = "MTR_ENV=prod\nMTR_TRUSTED_PROXIES=[\"10.211.4.0/24\"]\nMTR_DB_SCHEMA=x\n"
+    out = render.cluster_env(text, "10.244.0.0/16")
+    assert out.count("MTR_TRUSTED_PROXIES=") == 1 and 'MTR_TRUSTED_PROXIES=["10.244.0.0/16"]' in out
+    assert "MTR_ENV=prod" in out and "MTR_DB_SCHEMA=x" in out and "10.211.4.0" not in out
+    with pytest.raises(ValueError):
+        render.cluster_env(text, "not-a-range")
+    tf = (ROOT / "infra/terraform/main.tf").read_text()
+    assert 'MTR_TRUSTED_PROXIES=${jsonencode([var.pod_cidr])}' in tf
