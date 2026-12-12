@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { ErrorNote, Shell } from "@/components/ui";
+import { useSignedIn } from "@/components/auth";
 import { useI18n } from "@/i18n";
 import { api } from "@/lib/api";
 
@@ -8,10 +9,11 @@ type N = { id: string; severity: string; title_ar: string; title_en: string; cre
 
 export default function NotificationsPage() {
   const { t, lang } = useI18n();
+  const signedIn = useSignedIn();
   const [items, setItems] = useState<N[] | null>(null);
   const [error, setError] = useState<unknown>(null);
   const load = () => api<{ items: N[] }>("/v1/notifications?limit=50").then((d) => setItems(d.items), setError);
-  useEffect(() => { void load(); }, []);
+  useEffect(() => { if (signedIn) void load(); }, [signedIn]); // eslint-disable-line react-hooks/exhaustive-deps
   const mark = async (path: string) => {
     try { await api(path, { method: "POST", body: {} }); await load(); } catch (e) { setError(e); }
   };

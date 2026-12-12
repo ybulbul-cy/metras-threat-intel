@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ErrorNote, Shell } from "@/components/ui";
+import { useSignedIn } from "@/components/auth";
 import { useI18n } from "@/i18n";
 import type { Key } from "@/i18n/en";
 import { api } from "@/lib/api";
@@ -11,6 +12,7 @@ type Item = { id: string; title: string; state: string; framework: string; answe
 
 export default function CompliancePage() {
   const { t, lang } = useI18n();
+  const signedIn = useSignedIn();
   const [fws, setFws] = useState<Fw[] | null>(null);
   const [items, setItems] = useState<Item[] | null>(null);
   const [error, setError] = useState<unknown>(null);
@@ -21,7 +23,7 @@ export default function CompliancePage() {
       setFws(f.items); setItems(a.items);
     } catch (e) { setError(e); }
   }
-  useEffect(() => { void load(); }, []);
+  useEffect(() => { if (signedIn) void load(); }, [signedIn]); // eslint-disable-line react-hooks/exhaustive-deps
   async function start(fw: Fw) {
     setError(null);
     try {

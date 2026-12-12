@@ -2,6 +2,7 @@
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ErrorNote, Shell } from "@/components/ui";
+import { useSignedIn } from "@/components/auth";
 import { useI18n } from "@/i18n";
 import type { Key } from "@/i18n/en";
 import { api } from "@/lib/api";
@@ -17,6 +18,7 @@ type Report = { version: number; final: boolean; hash_verified: boolean; content
 
 export default function AssessmentPage() {
   const { t, lang } = useI18n();
+  const signedIn = useSignedIn();
   const { id } = useParams<{ id: string }>();
   const [a, setA] = useState<Assessment | null>(null);
   const [draft, setDraft] = useState<Record<string, string>>({});
@@ -32,7 +34,7 @@ export default function AssessmentPage() {
       setDraft(Object.fromEntries(x.controls.filter((c) => c.answer).map((c) => [c.control_code, c.answer!.status])));
     } catch (e) { setError(e); }
   }
-  useEffect(() => { void load(); }, [id]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (signedIn) void load(); }, [id, signedIn]); // eslint-disable-line react-hooks/exhaustive-deps
 
   async function act(fn: () => Promise<void>) {
     setError(null); setNote(null);

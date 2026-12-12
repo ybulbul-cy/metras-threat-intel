@@ -5,6 +5,7 @@ self-assessment. A screenshot of every step is written to METRAS_SCREENSHOT_DIR 
 Skipped when Playwright or its Chromium is not installed. The catalogue is the synthetic DEMO-SYNTH framework."""
 from __future__ import annotations
 
+import contextlib
 import copy
 import hashlib
 import json
@@ -136,5 +137,9 @@ def test_tc21_full_journey_in_a_real_browser(st, web, browser, framework, lang):
         assert report.locator("li").count() == 1          # the one partial control is the only gap
         shot(page, "07-report")
         assert not errors, errors
+    except BaseException:
+        with contextlib.suppress(Exception):
+            shot(page, "99-failure")                      # the page as it stood when the journey broke
+        raise
     finally:
         ctx.close()

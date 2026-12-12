@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState, type FormEvent } from "react";
 import { ErrorNote, Field, Shell } from "@/components/ui";
+import { useSignedIn } from "@/components/auth";
 import { useI18n } from "@/i18n";
 import type { Key } from "@/i18n/en";
 import { api, idemKey } from "@/lib/api";
@@ -11,6 +12,7 @@ const LEVELS = ["low", "medium", "high", "critical"] as const;
 
 export default function IntelPage() {
   const { t, lang } = useI18n();
+  const signedIn = useSignedIn();
   const [items, setItems] = useState<Ioc[] | null>(null);
   const [q, setQ] = useState("");
   const [error, setError] = useState<unknown>(null);
@@ -27,7 +29,7 @@ export default function IntelPage() {
       setItems((await api<{ items: Ioc[] }>(path)).items);
     } catch (e) { setError(e); }
   }
-  useEffect(() => { void load(""); }, []);
+  useEffect(() => { if (signedIn) void load(""); }, [signedIn]); // eslint-disable-line react-hooks/exhaustive-deps
 
   async function report(e: FormEvent) {
     e.preventDefault();

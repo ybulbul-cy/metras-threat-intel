@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useState } from "react";
 import type { Analysis } from "@/components/Result";
 import { ErrorNote, RiskBadge, Shell } from "@/components/ui";
+import { useSignedIn } from "@/components/auth";
 import { useI18n } from "@/i18n";
 import type { Key } from "@/i18n/en";
 import { api } from "@/lib/api";
@@ -10,6 +11,7 @@ type Page = { items: Analysis[]; next_cursor: string | null };
 
 export default function HistoryPage() {
   const { t, lang } = useI18n();
+  const signedIn = useSignedIn();
   const [items, setItems] = useState<Analysis[]>([]);
   const [cursor, setCursor] = useState<string | null>(null);
   const [loaded, setLoaded] = useState(false);
@@ -23,7 +25,7 @@ export default function HistoryPage() {
       setCursor(p.next_cursor);
     } catch (e) { setError(e); } finally { setLoaded(true); }
   }, []);
-  useEffect(() => { void load(null); }, [load]);
+  useEffect(() => { if (signedIn) void load(null); }, [load, signedIn]);
   return (
     <Shell title={t("history.title")}>
       <ErrorNote error={error} />

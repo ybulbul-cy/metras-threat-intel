@@ -46,6 +46,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     {children}</AuthCtx.Provider>;
 }
 
+/** True once the session has been restored and an account is loaded. Pages load their data only after this, so a
+ * direct visit or a reload never calls the API before the access token and the organization are known. */
+export function useSignedIn(): boolean {
+  const { ready, account } = useAuth();
+  return ready && account !== null;
+}
+
 export function useAuth(): AuthState {
   const c = useContext(AuthCtx);
   if (!c) throw new Error("useAuth outside AuthProvider");
