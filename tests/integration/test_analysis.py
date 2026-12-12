@@ -327,9 +327,19 @@ def test_tc16_feedback_without_consent_never_reaches_training(st, reviewer, tmp_
     other = st.new_user()
     assert other["api"].post("/v1/feedback", {"analysis_id": a1, "label": "scam", "consent": True}).status_code == 404
     # Reviewer queue shows metadata only; both are approved.
-    q = reviewer["api"].get("/v1/feedback/review-queue?limit=100", org=False)
-    assert q.status_code == 200 and PHISH not in q.text
     ids = [r1.json()["data"]["id"], r2.json()["data"]["id"]]
+    pages, cursor = [], None
+    while True:
+        q = reviewer["api"].get("/v1/feedback/review-queue?limit=20" + (f"&cursor={cursor}" if cursor else ""), org=False)
+        assert q.status_code == 200 and PHISH not in q.text
+        pages.append(q.json()["data"])
+        cursor = pages[-1]["next_cursor"]
+        if not cursor:
+            break
+    queued = [x["id"] for pg in pages for x in pg["items"]]
+    assert set(ids) <= set(queued) and len(queued) == len(set(queued))      # every item once, none lost between pages
+    bad = reviewer["api"].get("/v1/feedback/review-queue?cursor=not-a-cursor", org=False)
+    assert bad.status_code == 422
     for fid in ids:
         r = reviewer["api"].patch(f"/v1/feedback/{fid}/review", {"decision": "approved", "reason": "label checked"}, org=False)
         assert r.status_code == 200, r.text

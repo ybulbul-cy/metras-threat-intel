@@ -31,6 +31,9 @@ Completed on 2026-12-12, before the release was tagged and published:
   deployment from a clean checkout.
 - Playwright browser journey in Arabic and English (TC-21) with screenshots in `docs/screenshots/`.
 - Fix: pages opened directly or reloaded no longer call the API before the session is restored.
+- Fix: the IoC and feedback review queues are paged with `next_cursor`; before, only the oldest page of
+  pending items could ever be reached. Recent-threat campaigns break ties by newest activity.
+- UI: report heading, dashboard tiles, and bidirectional text in the framework list.
 - Compose setup must run as root so each service's secret files are owned by that service's uid.
 
 Acceptance: 44 of 48 requirements PASS (91.67%); test results in `docs/TEST_REPORT.md`. Known limitations

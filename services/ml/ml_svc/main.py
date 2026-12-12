@@ -250,14 +250,26 @@ def list_feedback(request: Request, limit: int | None = Query(None), cursor: str
 
 
 @app.get("/v1/feedback/review-queue")
-def review_queue(request: Request, limit: int | None = Query(None)):
+def review_queue(request: Request, limit: int | None = Query(None),
+                 cursor: str | None = Query(default=None, max_length=200)):
+    """Pending feedback, oldest first, in pages (next_cursor), so every item stays reachable."""
     rt.auth.require(request, org=False, allow_api_key=False, platform_role="intel_reviewer")
     n = page_params(limit)
+    where, params = ["status='pending_review'"], []
+    cur = decode_cursor(cursor)
+    if cur:
+        try:
+            params += [cur[0], str(uuid.UUID(str(cur[1])))]
+        except ValueError:
+            raise unprocessable("invalid_cursor", "Cursor is not valid")
+        where.append("(created_at, id) > (%s, %s)")
     with db.tx() as conn:
-        rows = db.all_rows(conn, """SELECT id, org_id, analysis_id, label, predicted_label, model_version, consent,
-                status, created_at FROM feedback WHERE status='pending_review' ORDER BY created_at LIMIT %s""", (n,))
+        rows = db.all_rows(conn, f"""SELECT id, org_id, analysis_id, label, predicted_label, model_version, consent,
+                status, created_at FROM feedback WHERE {' AND '.join(where)} ORDER BY created_at, id LIMIT %s""",
+                           tuple(params + [n + 1]))
+    page = paged(rows, n)
     # Reviewers see labels and metadata only; text never leaves the service through the API.
-    return ok(request, [jsonable(r) for r in rows])
+    return ok(request, {"items": [jsonable(r) for r in page["items"]], "next_cursor": page["next_cursor"]})
 
 
 class ReviewIn(BaseModel):

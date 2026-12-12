@@ -82,7 +82,7 @@ export default function AssessmentPage() {
       </p>
       {report ? (
         <section aria-labelledby="rep-h" className="card">
-          <h2 id="rep-h">{t("comp.report")} v{report.version}{report.final ? ` · ${t("comp.final")}` : ""}</h2>
+          <h2 id="rep-h">{t("comp.report_title")} v{report.version}{report.final ? ` · ${t("comp.final")}` : ""}</h2>
           <p>{t("comp.score")}: <strong>{report.content.score_percent === null ? "—" : `${report.content.score_percent}%`}</strong></p>
           {report.hash_verified ? null : <p className="error" role="alert">{t("comp.hash_bad")}</p>}
           <h3>{t("comp.gaps")}</h3>

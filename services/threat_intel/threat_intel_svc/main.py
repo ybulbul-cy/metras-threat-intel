@@ -20,7 +20,7 @@ from mtr_common.api import create_app, ok
 from mtr_common.authz import READ_ROLES, WRITE_ROLES
 from mtr_common.config import env_bool
 from mtr_common.errors import ApiError, conflict, not_found, unprocessable
-from mtr_common.runtime import Runtime, jsonable, page_params
+from mtr_common.runtime import Runtime, decode_cursor, encode_cursor, jsonable, page_params
 
 from .ingest import (LEVEL_SCORE, FeedError, add_source, emit_verified, ingest_batch, public_view, upsert_ioc)
 from .normalize import TYPES, InvalidIoc, normalize
@@ -215,11 +215,25 @@ def _reviewer(request: Request):
 
 
 @app.get("/v1/intelligence/review-queue")
-def review_queue(request: Request, limit: int | None = None):
+def review_queue(request: Request, limit: int | None = None,
+                 cursor: str | None = Query(default=None, max_length=200)):
+    """Pending IoCs, oldest first, in pages: next_cursor continues after the last item, so no report is ever
+    out of a reviewer's reach however long the queue grows."""
     _reviewer(request)
     n = page_params(limit)
+    where, params = ["status='PENDING'"], []
+    cur = decode_cursor(cursor)
+    if cur:
+        try:
+            where.append("(created_at, id) > (%s, %s)")
+            params += [cur[0], str(uuid.UUID(str(cur[1])))]
+        except ValueError:
+            raise unprocessable("invalid_cursor", "Cursor is not valid")
     with db.tx() as conn:
-        rows = db.all_rows(conn, "SELECT * FROM iocs WHERE status='PENDING' ORDER BY created_at LIMIT %s", (n,))
+        rows = db.all_rows(conn, f"SELECT * FROM iocs WHERE {' AND '.join(where)} ORDER BY created_at, id LIMIT %s",
+                           tuple(params + [n + 1]))
+        more = len(rows) > n
+        rows = rows[:n]
         ids = [r["id"] for r in rows]
         reports = db.all_rows(conn, """SELECT ioc_id, org_id, note, created_at FROM ioc_reports WHERE ioc_id = ANY(%s)
                 ORDER BY created_at""", (ids,)) if ids else []
@@ -229,7 +243,8 @@ def review_queue(request: Request, limit: int | None = None):
         by_ioc.setdefault(str(r["ioc_id"]), []).append({"org_id": str(r["org_id"]), "note": r["note"],
                                                         "created_at": r["created_at"].isoformat()})
     return ok(request, {"items": [public_view(r) | {"sources": srcs.get(str(r["id"]), []),
-                                                    "reports": by_ioc.get(str(r["id"]), [])} for r in rows]})
+                                                    "reports": by_ioc.get(str(r["id"]), [])} for r in rows],
+                        "next_cursor": encode_cursor(rows[-1]["created_at"], rows[-1]["id"]) if more and rows else None})
 
 
 @app.get("/v1/intelligence/iocs/{ioc_id}")
@@ -351,7 +366,7 @@ def recent_threats(request: Request, days: int = Query(default=7, ge=1, le=90),
         cwhere = "i.status='VERIFIED' AND i.last_seen >= %s" + (" AND i.region=%s" if region else "")
         camps = db.all_rows(conn, f"""SELECT c.id, c.name, c.evidence, count(*) AS indicators FROM campaigns c
                 JOIN campaign_iocs ci ON ci.campaign_id=c.id JOIN iocs i ON i.id=ci.ioc_id WHERE {cwhere}
-                GROUP BY c.id, c.name, c.evidence ORDER BY count(*) DESC LIMIT 5""", tuple(params))
+                GROUP BY c.id, c.name, c.evidence ORDER BY count(*) DESC, max(i.last_seen) DESC, c.id LIMIT 5""", tuple(params))
     return ok(request, {
         "as_of": now.isoformat(), "window": {"from": since.isoformat(), "to": now.isoformat(), "days": days},
         "region": region, "basis": "verified_indicators_only",

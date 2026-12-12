@@ -558,6 +558,7 @@
     },
     "/v1/feedback/review-queue": {
       "get": {
+        "description": "Pending feedback, oldest first, in pages (next_cursor), so every item stays reachable.",
         "operationId": "review_queue_v1_feedback_review_queue_get",
         "parameters": [
           {
@@ -574,6 +575,23 @@
                 }
               ],
               "title": "Limit"
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 200,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Cursor"
             }
           }
         ],

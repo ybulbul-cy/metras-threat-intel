@@ -39,7 +39,7 @@ export default function CompliancePage() {
       <h2>{t("comp.frameworks")}</h2>
       {fws === null ? <p role="status">{t("common.loading")}</p> : (
         <ul>{fws.map((f) => (
-          <li key={f.id}>{lang === "ar" ? f.title_ar : f.title_en} <span dir="ltr">({f.code} {f.version})</span>
+          <li key={f.id}><bdi>{lang === "ar" ? f.title_ar : f.title_en}</bdi> <bdi dir="ltr">({f.code} {f.version})</bdi>
             {f.is_demo ? <> <span className="tag">{t("comp.demo")}</span></> : null}{" "}
             <button type="button" onClick={() => start(f)}>{t("comp.start")}</button></li>))}
         </ul>)}

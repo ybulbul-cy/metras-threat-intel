@@ -35,7 +35,7 @@ export const en = {
   "intel.note": "Note (only your organization and reviewers see it)",
   "comp.title": "Compliance self-assessment", "comp.frameworks": "Frameworks", "comp.start": "Start assessment",
   "comp.assessments": "Your assessments", "comp.state": "State", "comp.progress": "Answered {a} of {n}",
-  "comp.save": "Save answers", "comp.complete": "Complete and lock", "comp.report": "Generate report",
+  "comp.save": "Save answers", "comp.complete": "Complete and lock", "comp.report": "Generate report", "comp.report_title": "Report",
   "comp.score": "Score", "comp.gaps": "Gaps", "comp.demo": "Demonstration catalogue, not an official framework",
   "comp.status.compliant": "Compliant", "comp.status.partial": "Partial", "comp.status.non_compliant": "Not compliant",
   "comp.status.not_applicable": "Not applicable", "comp.saved": "Saved.", "comp.completed": "Completed and locked.",

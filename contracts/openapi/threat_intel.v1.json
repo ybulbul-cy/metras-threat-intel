@@ -1433,6 +1433,7 @@
     },
     "/v1/intelligence/review-queue": {
       "get": {
+        "description": "Pending IoCs, oldest first, in pages: next_cursor continues after the last item, so no report is ever\nout of a reviewer's reach however long the queue grows.",
         "operationId": "review_queue_v1_intelligence_review_queue_get",
         "parameters": [
           {
@@ -1449,6 +1450,23 @@
                 }
               ],
               "title": "Limit"
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 200,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Cursor"
             }
           }
         ],

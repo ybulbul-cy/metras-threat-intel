@@ -37,7 +37,7 @@ export const ar: Record<Key, string> = {
   "intel.note": "ملاحظة (تراها مؤسستك والمراجعون فقط)",
   "comp.title": "التقييم الذاتي للامتثال", "comp.frameworks": "الأطر", "comp.start": "ابدأ تقييمًا",
   "comp.assessments": "تقييماتك", "comp.state": "الحالة", "comp.progress": "تمت الإجابة عن {a} من {n}",
-  "comp.save": "احفظ الإجابات", "comp.complete": "أكمل واقفل", "comp.report": "أنشئ تقريرًا",
+  "comp.save": "احفظ الإجابات", "comp.complete": "أكمل واقفل", "comp.report": "أنشئ تقريرًا", "comp.report_title": "التقرير",
   "comp.score": "النتيجة", "comp.gaps": "الفجوات", "comp.demo": "كتالوج تجريبي، وليس إطارًا رسميًا",
   "comp.status.compliant": "ممتثل", "comp.status.partial": "جزئي", "comp.status.non_compliant": "غير ممتثل",
   "comp.status.not_applicable": "لا ينطبق", "comp.saved": "تم الحفظ.", "comp.completed": "اكتمل وأُقفل.",

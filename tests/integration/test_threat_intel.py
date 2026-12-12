@@ -33,6 +33,21 @@ def search(api, q: str, **params) -> list[dict]:
     return r.json()["data"]["items"]
 
 
+def review_queue(reviewer, path: str = "/v1/intelligence/review-queue", page: int = 50):
+    """Every pending item, following next_cursor page by page."""
+    items, cursor = [], None
+    while True:
+        r = reviewer["api"].get(f"{path}?limit={page}" + (f"&cursor={cursor}" if cursor else ""), org=False)
+        assert r.status_code == 200, r.text
+        data = r.json()["data"]
+        assert len(data["items"]) <= page
+        items += data["items"]
+        cursor = data["next_cursor"]
+        if not cursor:
+            assert len({x["id"] for x in items}) == len(items)     # no item twice across pages
+            return items
+
+
 def make_feed(admin, *, review_required: bool, region: str = "GLOBAL", licensed: bool = True) -> dict:
     api = admin["api"]
     r = api.post("/v1/admin/feeds", {"code": f"fx-{secrets.token_hex(4)}", "name": "Synthetic test feed",
@@ -92,8 +107,8 @@ def test_tc13_report_is_pending_and_not_shared_until_reviewed(st, reviewer, revi
     again = a.post("/v1/intelligence/iocs", {"type": "domain", "value": domain, "region": "PS", "level": "high"})
     assert again.status_code == 409 and again.json()["error"]["code"] == "already_reported"
     # FR-17: only reviewers may review
-    queue = reviewer["api"].get("/v1/intelligence/review-queue?limit=100", org=False).json()["data"]["items"]
-    entry = next(x for x in queue if x["value"] == domain)
+    entry = next(x for x in review_queue(reviewer) if x["value"] == domain)
+    assert reviewer["api"].get("/v1/intelligence/review-queue?cursor=not-a-cursor", org=False).status_code == 422
     assert entry["status"] == "PENDING" and entry["reports"][0]["note"] == note
     ioc_id, version = entry["id"], entry["version"]
     deny = a.patch(f"/v1/intelligence/iocs/{ioc_id}/review", {"decision": "verify", "reason": "looks bad",
@@ -271,8 +286,7 @@ def test_fr19_summaries_count_only_verified_and_campaigns_need_evidence(st, plat
     assert reg_after[region] - reg_before.get(region, 0) == 2
     # campaigns are never inferred; a reviewer creates one, and only from verified indicators
     ids = [search(api, x)[0]["id"] for x in v]
-    pending_id = next(x["id"] for x in reviewer["api"].get("/v1/intelligence/review-queue?limit=100",
-                                                           org=False).json()["data"]["items"])
+    pending_id = next(x["id"] for x in review_queue(reviewer))
     bad = reviewer["api"].post("/v1/intelligence/campaigns", {"name": "Test cluster", "evidence": "shared infra seen",
                                                               "ioc_ids": [ids[0], pending_id]}, org=False)
     assert bad.status_code == 422 and bad.json()["error"]["code"] == "unverified_indicators"
