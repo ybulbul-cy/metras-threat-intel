@@ -235,10 +235,14 @@ def test_gateway_counts_the_client_address_not_the_proxy_pod():
 EICAR = rb"X5O!P%@AP[4\PZX54(P^)7CC)7}$" + b"EICAR-STANDARD-ANTIVIRUS-" + b"TEST-FILE!$H+H*"
 SCAN_PROBE = """
 import json, os, sys
+# The service's settings arrive as a mounted file; read only the scanner address from it.
+spec = next(ln.split("=", 1)[1].strip() for ln in open(os.environ["MTR_ENV_FILE"], encoding="utf-8")
+            if ln.startswith("MTR_EVIDENCE_SCAN="))
+sys.path[:0] = ["/opt/metras/services/common", "/opt/metras/services/compliance"]
 from compliance_svc.evidence import EvidenceError, Scanner
-scanner = Scanner(os.environ["MTR_EVIDENCE_SCAN"], prod=True)
+scanner = Scanner(spec, prod=True)
 data = sys.stdin.buffer.read()
-out = {"spec": os.environ["MTR_EVIDENCE_SCAN"]}
+out = {"spec": spec}
 try:
     out["clean"] = scanner.scan(b"%PDF-1.4\\nclean evidence\\n%%EOF\\n")
     out["eicar"] = scanner.scan(data)

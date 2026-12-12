@@ -4061,7 +4061,7 @@
 {
   "apiVersion": "v1",
   "data": {
-    "clamd.conf": "# clamd for METRAS evidence uploads (NFR-06). Listens on the internal app network only; signatures are the ones\n# shipped in the pinned image (no update daemon: the internal network has no route out). Limits sit above the\n# 10 MB evidence cap so a whole file is always scanned.\nForeground yes\nLogFile /dev/stdout\nLogTime yes\nLogVerbose no\nTCPSocket 3310\nTCPAddr 0.0.0.0\nDatabaseDirectory /var/lib/clamav\nTemporaryDirectory /tmp\nStreamMaxLength 12M\nMaxFileSize 12M\nMaxScanSize 60M\nMaxThreads 4\nReadTimeout 30\nCommandReadTimeout 10\nExitOnOOM yes\nAlertExceedsMax yes\nAlertEncrypted no\nDetectPUA no\n"
+    "clamd.conf": "# clamd for METRAS evidence uploads (NFR-06). Listens on the internal app network only; signatures are the ones\n# shipped in the pinned image (no update daemon: the internal network has no route out). Limits sit above the\n# 10 MB evidence cap so a whole file is always scanned.\nForeground yes\nLogTime yes\nLogVerbose no\nTCPSocket 3310\nTCPAddr 0.0.0.0\nDatabaseDirectory /var/lib/clamav\nTemporaryDirectory /tmp\nStreamMaxLength 12M\nMaxFileSize 12M\nMaxScanSize 60M\nMaxThreads 4\nReadTimeout 30\nCommandReadTimeout 10\nExitOnOOM yes\nAlertExceedsMax yes\nAlertEncrypted no\nDetectPUA no\n"
   },
   "kind": "ConfigMap",
   "metadata": {
