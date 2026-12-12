@@ -46,7 +46,7 @@ def export(name: str, cfg: dict) -> str:
 
 def main() -> int:
     check = "--check" in sys.argv
-    cfg = stack.load()
+    cfg = stack.ensure_secrets()   # only the service settings are needed; a fresh checkout gets random ones
     OUT.mkdir(parents=True, exist_ok=True)
     drift = []
     for name in stack.SERVICES:

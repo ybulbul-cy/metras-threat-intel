@@ -132,6 +132,11 @@ def main() -> None:
                     help="DNS name the TLS edge certificate should also cover (repeatable); the first one becomes "
                          "the public address in mail links. localhost and 127.0.0.1 are always included.")
     args = ap.parse_args()
+    if os.geteuid() != 0:
+        # Each secret file is bind-mounted with its host owner and mode 0400, so it must belong to the one container
+        # user that reads it; only root can hand files to those UIDs.
+        raise SystemExit("run setup.py as root (for example with sudo): it gives each secret file to the container user "
+                         "that reads it")
     OUT.mkdir(mode=0o700, exist_ok=True)
     os.chmod(OUT, 0o700)
     cfg_path = OUT / "cfg.json"

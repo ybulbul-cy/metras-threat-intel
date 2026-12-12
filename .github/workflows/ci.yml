@@ -140,12 +140,13 @@ jobs:
           docker build -q -f infra/docker/web.Dockerfile -t metras-web:1.0.0 frontend
       - name: Generate secrets and start
         run: |
-          .venv/bin/python infra/compose/setup.py
-          docker compose --project-directory infra/compose -f infra/compose/compose.yaml up -d --wait --wait-timeout 600
+          sudo .venv/bin/python infra/compose/setup.py
+          sudo docker compose --project-directory infra/compose -f infra/compose/compose.yaml up -d --wait --wait-timeout 600
       - name: Deployment tests
-        run: METRAS_COMPOSE_DIR=$PWD .venv/bin/python -m pytest -q -rs tests/deploy/test_compose.py
+        # root reads the edge CA in the 0700 secrets directory, as an operator on the host would
+        run: sudo env METRAS_COMPOSE_DIR=$PWD PATH=$PATH .venv/bin/python -m pytest -q -rs -p no:cacheprovider tests/deploy/test_compose.py
       - name: Container logs on failure
         if: failure()
-        run: docker compose --project-directory infra/compose -f infra/compose/compose.yaml logs --no-color --tail 200
+        run: sudo docker compose --project-directory infra/compose -f infra/compose/compose.yaml logs --no-color --tail 200
       - if: always()
-        run: docker compose --project-directory infra/compose -f infra/compose/compose.yaml down -v
+        run: sudo docker compose --project-directory infra/compose -f infra/compose/compose.yaml down -v
